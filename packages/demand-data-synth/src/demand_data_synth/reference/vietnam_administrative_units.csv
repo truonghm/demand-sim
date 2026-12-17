@@ -1,0 +1,3322 @@
+province_code,province_type,province_name,commune_code,commune_type,commune_name
+01,municipality,Ha Noi,00004,ward,Ba Dinh
+01,municipality,Ha Noi,00008,ward,Ngoc Ha
+01,municipality,Ha Noi,00025,ward,Giang Vo
+01,municipality,Ha Noi,00070,ward,Hoan Kiem
+01,municipality,Ha Noi,00082,ward,Cua Nam
+01,municipality,Ha Noi,00091,ward,Phu Thuong
+01,municipality,Ha Noi,00097,ward,Hong Ha
+01,municipality,Ha Noi,00103,ward,Tay Ho
+01,municipality,Ha Noi,00118,ward,Bo De
+01,municipality,Ha Noi,00127,ward,Viet Hung
+01,municipality,Ha Noi,00136,ward,Phuc Loi
+01,municipality,Ha Noi,00145,ward,Long Bien
+01,municipality,Ha Noi,00160,ward,Nghia Do
+01,municipality,Ha Noi,00166,ward,Cau Giay
+01,municipality,Ha Noi,00175,ward,Yen Hoa
+01,municipality,Ha Noi,00190,ward,O Cho Dua
+01,municipality,Ha Noi,00199,ward,Lang
+01,municipality,Ha Noi,00226,ward,Van Mieu - Quoc Tu Giam
+01,municipality,Ha Noi,00229,ward,Kim Lien
+01,municipality,Ha Noi,00235,ward,Dong Da
+01,municipality,Ha Noi,00256,ward,Hai Ba Trung
+01,municipality,Ha Noi,00283,ward,Vinh Tuy
+01,municipality,Ha Noi,00292,ward,Bach Mai
+01,municipality,Ha Noi,00301,ward,Vinh Hung
+01,municipality,Ha Noi,00316,ward,Dinh Cong
+01,municipality,Ha Noi,00322,ward,Tuong Mai
+01,municipality,Ha Noi,00328,ward,Linh Nam
+01,municipality,Ha Noi,00331,ward,Hoang Mai
+01,municipality,Ha Noi,00337,ward,Hoang Liet
+01,municipality,Ha Noi,00340,ward,Yen So
+01,municipality,Ha Noi,00352,ward,Phuong Liet
+01,municipality,Ha Noi,00364,ward,Khuong Dinh
+01,municipality,Ha Noi,00367,ward,Thanh Xuan
+01,municipality,Ha Noi,00376,commune,Soc Son
+01,municipality,Ha Noi,00382,commune,Kim Anh
+01,municipality,Ha Noi,00385,commune,Trung Gia
+01,municipality,Ha Noi,00430,commune,Da Phuc
+01,municipality,Ha Noi,00433,commune,Noi Bai
+01,municipality,Ha Noi,00454,commune,Dong Anh
+01,municipality,Ha Noi,00466,commune,Phuc Thinh
+01,municipality,Ha Noi,00475,commune,Thu Lam
+01,municipality,Ha Noi,00493,commune,Thien Loc
+01,municipality,Ha Noi,00508,commune,Vinh Thanh
+01,municipality,Ha Noi,00541,commune,Phu Dong
+01,municipality,Ha Noi,00562,commune,Thuan An
+01,municipality,Ha Noi,00565,commune,Gia Lam
+01,municipality,Ha Noi,00577,commune,Bat Trang
+01,municipality,Ha Noi,00592,ward,Tu Liem
+01,municipality,Ha Noi,00598,ward,Thuong Cat
+01,municipality,Ha Noi,00602,ward,Dong Ngac
+01,municipality,Ha Noi,00611,ward,Xuan Dinh
+01,municipality,Ha Noi,00613,ward,Tay Tuu
+01,municipality,Ha Noi,00619,ward,Phu Dien
+01,municipality,Ha Noi,00622,ward,Xuan Phuong
+01,municipality,Ha Noi,00634,ward,Tay Mo
+01,municipality,Ha Noi,00637,ward,Dai Mo
+01,municipality,Ha Noi,00640,commune,Thanh Tri
+01,municipality,Ha Noi,00643,ward,Thanh Liet
+01,municipality,Ha Noi,00664,commune,Dai Thanh
+01,municipality,Ha Noi,00679,commune,Ngoc Hoi
+01,municipality,Ha Noi,00685,commune,Nam Phu
+01,municipality,Ha Noi,04930,commune,Yen Xuan
+01,municipality,Ha Noi,08974,commune,Quang Minh
+01,municipality,Ha Noi,08980,commune,Yen Lang
+01,municipality,Ha Noi,08995,commune,Tien Thang
+01,municipality,Ha Noi,09022,commune,Me Linh
+01,municipality,Ha Noi,09552,ward,Kien Hung
+01,municipality,Ha Noi,09556,ward,Ha Dong
+01,municipality,Ha Noi,09562,ward,Yen Nghia
+01,municipality,Ha Noi,09568,ward,Phu Luong
+01,municipality,Ha Noi,09574,ward,Son Tay
+01,municipality,Ha Noi,09604,ward,Tung Thien
+01,municipality,Ha Noi,09616,commune,Doai Phuong
+01,municipality,Ha Noi,09619,commune,Quang Oai
+01,municipality,Ha Noi,09634,commune,Co Do
+01,municipality,Ha Noi,09661,commune,Minh Chau
+01,municipality,Ha Noi,09664,commune,Vat Lai
+01,municipality,Ha Noi,09676,commune,Bat Bat
+01,municipality,Ha Noi,09694,commune,Suoi Hai
+01,municipality,Ha Noi,09700,commune,Ba Vi
+01,municipality,Ha Noi,09706,commune,Yen Bai
+01,municipality,Ha Noi,09715,commune,Phuc Tho
+01,municipality,Ha Noi,09739,commune,Phuc Loc
+01,municipality,Ha Noi,09772,commune,Hat Mon
+01,municipality,Ha Noi,09784,commune,Dan Phuong
+01,municipality,Ha Noi,09787,commune,Lien Minh
+01,municipality,Ha Noi,09817,commune,O Dien
+01,municipality,Ha Noi,09832,commune,Hoai Duc
+01,municipality,Ha Noi,09856,commune,Duong Hoa
+01,municipality,Ha Noi,09871,commune,Son Dong
+01,municipality,Ha Noi,09877,commune,An Khanh
+01,municipality,Ha Noi,09886,ward,Duong Noi
+01,municipality,Ha Noi,09895,commune,Quoc Oai
+01,municipality,Ha Noi,09910,commune,Kieu Phu
+01,municipality,Ha Noi,09931,commune,Hung Dao
+01,municipality,Ha Noi,09952,commune,Phu Cat
+01,municipality,Ha Noi,09955,commune,Thach That
+01,municipality,Ha Noi,09982,commune,Ha Bang
+01,municipality,Ha Noi,09988,commune,Hoa Lac
+01,municipality,Ha Noi,10003,commune,Tay Phuong
+01,municipality,Ha Noi,10015,ward,Chuong My
+01,municipality,Ha Noi,10030,commune,Phu Nghia
+01,municipality,Ha Noi,10045,commune,Xuan Mai
+01,municipality,Ha Noi,10072,commune,Quang Bi
+01,municipality,Ha Noi,10081,commune,Tran Phu
+01,municipality,Ha Noi,10096,commune,Hoa Phu
+01,municipality,Ha Noi,10114,commune,Thanh Oai
+01,municipality,Ha Noi,10126,commune,Binh Minh
+01,municipality,Ha Noi,10144,commune,Tam Hung
+01,municipality,Ha Noi,10180,commune,Dan Hoa
+01,municipality,Ha Noi,10183,commune,Thuong Tin
+01,municipality,Ha Noi,10210,commune,Hong Van
+01,municipality,Ha Noi,10231,commune,Thuong Phuc
+01,municipality,Ha Noi,10237,commune,Chuong Duong
+01,municipality,Ha Noi,10273,commune,Phu Xuyen
+01,municipality,Ha Noi,10279,commune,Phuong Duc
+01,municipality,Ha Noi,10330,commune,Chuyen My
+01,municipality,Ha Noi,10342,commune,Dai Xuyen
+01,municipality,Ha Noi,10354,commune,Van Dinh
+01,municipality,Ha Noi,10369,commune,Ung Thien
+01,municipality,Ha Noi,10402,commune,Ung Hoa
+01,municipality,Ha Noi,10417,commune,Hoa Xa
+01,municipality,Ha Noi,10441,commune,My Duc
+01,municipality,Ha Noi,10459,commune,Phuc Son
+01,municipality,Ha Noi,10465,commune,Hong Son
+01,municipality,Ha Noi,10489,commune,Huong Son
+04,province,Cao Bang,01273,ward,Thuc Phan
+04,province,Cao Bang,01279,ward,Nung Tri Cao
+04,province,Cao Bang,01288,ward,Tan Giang
+04,province,Cao Bang,01290,commune,Bao Lam
+04,province,Cao Bang,01294,commune,Ly Bon
+04,province,Cao Bang,01297,commune,Nam Quang
+04,province,Cao Bang,01304,commune,Quang Lam
+04,province,Cao Bang,01318,commune,Yen Tho
+04,province,Cao Bang,01321,commune,Bao Lac
+04,province,Cao Bang,01324,commune,Coc Pang
+04,province,Cao Bang,01327,commune,Co Ba
+04,province,Cao Bang,01336,commune,Khanh Xuan
+04,province,Cao Bang,01339,commune,Xuan Truong
+04,province,Cao Bang,01351,commune,Hung Dao
+04,province,Cao Bang,01354,commune,Huy Giap
+04,province,Cao Bang,01360,commune,Son Lo
+04,province,Cao Bang,01363,commune,Thong Nong
+04,province,Cao Bang,01366,commune,Can Yen
+04,province,Cao Bang,01387,commune,Thanh Long
+04,province,Cao Bang,01392,commune,Truong Ha
+04,province,Cao Bang,01393,commune,Lung Nam
+04,province,Cao Bang,01414,commune,Tong Cot
+04,province,Cao Bang,01438,commune,Ha Quang
+04,province,Cao Bang,01447,commune,Tra Linh
+04,province,Cao Bang,01456,commune,Quang Han
+04,province,Cao Bang,01465,commune,Quang Trung
+04,province,Cao Bang,01477,commune,Trung Khanh
+04,province,Cao Bang,01489,commune,Dinh Phong
+04,province,Cao Bang,01501,commune,Dam Thuy
+04,province,Cao Bang,01525,commune,Doai Duong
+04,province,Cao Bang,01537,commune,Ly Quoc
+04,province,Cao Bang,01552,commune,Quang Long
+04,province,Cao Bang,01558,commune,Ha Lang
+04,province,Cao Bang,01561,commune,Vinh Quy
+04,province,Cao Bang,01576,commune,Quang Uyen
+04,province,Cao Bang,01594,commune,Doc Lap
+04,province,Cao Bang,01618,commune,Hanh Phuc
+04,province,Cao Bang,01636,commune,Be Van Dan
+04,province,Cao Bang,01648,commune,Phuc Hoa
+04,province,Cao Bang,01654,commune,Hoa An
+04,province,Cao Bang,01660,commune,Nam Tuan
+04,province,Cao Bang,01699,commune,Nguyen Hue
+04,province,Cao Bang,01708,commune,Bach Dang
+04,province,Cao Bang,01726,commune,Nguyen Binh
+04,province,Cao Bang,01729,commune,Tinh Tuc
+04,province,Cao Bang,01738,commune,Ca Thanh
+04,province,Cao Bang,01747,commune,Minh Tam
+04,province,Cao Bang,01768,commune,Phan Thanh
+04,province,Cao Bang,01774,commune,Tam Kim
+04,province,Cao Bang,01777,commune,Thanh Cong
+04,province,Cao Bang,01786,commune,Dong Khe
+04,province,Cao Bang,01789,commune,Canh Tan
+04,province,Cao Bang,01792,commune,Kim Dong
+04,province,Cao Bang,01795,commune,Minh Khai
+04,province,Cao Bang,01807,commune,Thach An
+04,province,Cao Bang,01822,commune,Duc Long
+08,province,Tuyen Quang,00691,ward,Ha Giang 2
+08,province,Tuyen Quang,00694,ward,Ha Giang 1
+08,province,Tuyen Quang,00700,commune,Ngoc Duong
+08,province,Tuyen Quang,00706,commune,Phu Linh
+08,province,Tuyen Quang,00715,commune,Lung Cu
+08,province,Tuyen Quang,00721,commune,Dong Van
+08,province,Tuyen Quang,00733,commune,Sa Phin
+08,province,Tuyen Quang,00745,commune,Pho Bang
+08,province,Tuyen Quang,00763,commune,Lung Phin
+08,province,Tuyen Quang,00769,commune,Meo Vac
+08,province,Tuyen Quang,00778,commune,Son Vi
+08,province,Tuyen Quang,00787,commune,Sung Mang
+08,province,Tuyen Quang,00802,commune,Khau Vai
+08,province,Tuyen Quang,00808,commune,Tat Nga
+08,province,Tuyen Quang,00817,commune,Niem Son
+08,province,Tuyen Quang,00820,commune,Yen Minh
+08,province,Tuyen Quang,00829,commune,Thang Mo
+08,province,Tuyen Quang,00832,commune,Bach Dich
+08,province,Tuyen Quang,00847,commune,Mau Due
+08,province,Tuyen Quang,00859,commune,Ngoc Long
+08,province,Tuyen Quang,00865,commune,Duong Thuong
+08,province,Tuyen Quang,00871,commune,Du Gia
+08,province,Tuyen Quang,00874,commune,Quan Ba
+08,province,Tuyen Quang,00883,commune,Can Ty
+08,province,Tuyen Quang,00889,commune,Nghia Thuan
+08,province,Tuyen Quang,00892,commune,Tung Vai
+08,province,Tuyen Quang,00901,commune,Lung Tam
+08,province,Tuyen Quang,00913,commune,Vi Xuyen
+08,province,Tuyen Quang,00919,commune,Minh Tan
+08,province,Tuyen Quang,00922,commune,Thuan Hoa
+08,province,Tuyen Quang,00925,commune,Tung Ba
+08,province,Tuyen Quang,00928,commune,Thanh Thuy
+08,province,Tuyen Quang,00937,commune,Lao Chai
+08,province,Tuyen Quang,00952,commune,Cao Bo
+08,province,Tuyen Quang,00958,commune,Thuong Son
+08,province,Tuyen Quang,00967,commune,Viet Lam
+08,province,Tuyen Quang,00970,commune,Linh Ho
+08,province,Tuyen Quang,00976,commune,Bach Ngoc
+08,province,Tuyen Quang,00982,commune,Minh Son
+08,province,Tuyen Quang,00985,commune,Giap Trung
+08,province,Tuyen Quang,00991,commune,Bac Me
+08,province,Tuyen Quang,00994,commune,Minh Ngoc
+08,province,Tuyen Quang,01006,commune,Yen Cuong
+08,province,Tuyen Quang,01012,commune,Duong Hong
+08,province,Tuyen Quang,01021,commune,Hoang Su Phi
+08,province,Tuyen Quang,01024,commune,Ban May
+08,province,Tuyen Quang,01033,commune,Thang Tin
+08,province,Tuyen Quang,01051,commune,Tan Tien
+08,province,Tuyen Quang,01057,commune,Po Ly Ngai
+08,province,Tuyen Quang,01075,commune,Nam Dich
+08,province,Tuyen Quang,01084,commune,Ho Thau
+08,province,Tuyen Quang,01090,commune,Thong Nguyen
+08,province,Tuyen Quang,01096,commune,Pa Vay Su
+08,province,Tuyen Quang,01108,commune,Xin Man
+08,province,Tuyen Quang,01117,commune,Trung Thinh
+08,province,Tuyen Quang,01141,commune,Nam Dan
+08,province,Tuyen Quang,01144,commune,Quang Nguyen
+08,province,Tuyen Quang,01147,commune,Khuon Lung
+08,province,Tuyen Quang,01153,commune,Bac Quang
+08,province,Tuyen Quang,01156,commune,Vinh Tuy
+08,province,Tuyen Quang,01165,commune,Dong Tam
+08,province,Tuyen Quang,01171,commune,Tan Quang
+08,province,Tuyen Quang,01180,commune,Bang Hanh
+08,province,Tuyen Quang,01192,commune,Lien Hiep
+08,province,Tuyen Quang,01201,commune,Hung An
+08,province,Tuyen Quang,01216,commune,Dong Yen
+08,province,Tuyen Quang,01225,commune,Tien Nguyen
+08,province,Tuyen Quang,01234,commune,Yen Thanh
+08,province,Tuyen Quang,01237,commune,Quang Binh
+08,province,Tuyen Quang,01243,commune,Tan Trinh
+08,province,Tuyen Quang,01246,commune,Bang Lang
+08,province,Tuyen Quang,01255,commune,Xuan Giang
+08,province,Tuyen Quang,01261,commune,Tien Yen
+08,province,Tuyen Quang,02212,ward,Nong Tien
+08,province,Tuyen Quang,02215,ward,Minh Xuan
+08,province,Tuyen Quang,02221,commune,Na Hang
+08,province,Tuyen Quang,02239,commune,Thuong Nong
+08,province,Tuyen Quang,02245,commune,Con Lon
+08,province,Tuyen Quang,02248,commune,Yen Hoa
+08,province,Tuyen Quang,02260,commune,Hong Thai
+08,province,Tuyen Quang,02266,commune,Lam Binh
+08,province,Tuyen Quang,02269,commune,Thuong Lam
+08,province,Tuyen Quang,02287,commune,Chiem Hoa
+08,province,Tuyen Quang,02296,commune,Binh An
+08,province,Tuyen Quang,02302,commune,Minh Quang
+08,province,Tuyen Quang,02305,commune,Trung Ha
+08,province,Tuyen Quang,02308,commune,Tan My
+08,province,Tuyen Quang,02317,commune,Yen Lap
+08,province,Tuyen Quang,02320,commune,Tan An
+08,province,Tuyen Quang,02332,commune,Kien Dai
+08,province,Tuyen Quang,02350,commune,Kim Binh
+08,province,Tuyen Quang,02353,commune,Hoa An
+08,province,Tuyen Quang,02359,commune,Tri Phu
+08,province,Tuyen Quang,02365,commune,Yen Nguyen
+08,province,Tuyen Quang,02374,commune,Ham Yen
+08,province,Tuyen Quang,02380,commune,Bach Xa
+08,province,Tuyen Quang,02392,commune,Phu Luu
+08,province,Tuyen Quang,02398,commune,Yen Phu
+08,province,Tuyen Quang,02404,commune,Binh Xa
+08,province,Tuyen Quang,02407,commune,Thai Son
+08,province,Tuyen Quang,02419,commune,Thai Hoa
+08,province,Tuyen Quang,02425,commune,Hung Duc
+08,province,Tuyen Quang,02434,commune,Luc Hanh
+08,province,Tuyen Quang,02437,commune,Kien Thiet
+08,province,Tuyen Quang,02449,commune,Xuan Van
+08,province,Tuyen Quang,02455,commune,Hung Loi
+08,province,Tuyen Quang,02458,commune,Trung Son
+08,province,Tuyen Quang,02470,commune,Tan Long
+08,province,Tuyen Quang,02473,commune,Yen Son
+08,province,Tuyen Quang,02494,commune,Thai Binh
+08,province,Tuyen Quang,02509,ward,My Lam
+08,province,Tuyen Quang,02512,ward,An Tuong
+08,province,Tuyen Quang,02524,ward,Binh Thuan
+08,province,Tuyen Quang,02530,commune,Nhu Khe
+08,province,Tuyen Quang,02536,commune,Son Duong
+08,province,Tuyen Quang,02545,commune,Tan Trao
+08,province,Tuyen Quang,02548,commune,Binh Ca
+08,province,Tuyen Quang,02554,commune,Minh Thanh
+08,province,Tuyen Quang,02572,commune,Dong Tho
+08,province,Tuyen Quang,02578,commune,Tan Thanh
+08,province,Tuyen Quang,02608,commune,Hong Son
+08,province,Tuyen Quang,02611,commune,Phu Luong
+08,province,Tuyen Quang,02620,commune,Son Thuy
+08,province,Tuyen Quang,02623,commune,Truong Sinh
+11,province,Dien Bien,03127,ward,Dien Bien Phu
+11,province,Dien Bien,03151,ward,Muong Lay
+11,province,Dien Bien,03158,commune,Sin Thau
+11,province,Dien Bien,03160,commune,Muong Nhe
+11,province,Dien Bien,03162,commune,Nam Ke
+11,province,Dien Bien,03163,commune,Muong Toong
+11,province,Dien Bien,03164,commune,Quang Lam
+11,province,Dien Bien,03166,commune,Muong Cha
+11,province,Dien Bien,03169,commune,Na Hy
+11,province,Dien Bien,03172,commune,Na Sang
+11,province,Dien Bien,03175,commune,Cha To
+11,province,Dien Bien,03176,commune,Na Bung
+11,province,Dien Bien,03181,commune,Muong Tung
+11,province,Dien Bien,03193,commune,Pa Ham
+11,province,Dien Bien,03194,commune,Nam Nen
+11,province,Dien Bien,03199,commune,Si Pa Phin
+11,province,Dien Bien,03202,commune,Muong Pon
+11,province,Dien Bien,03203,commune,Na Son
+11,province,Dien Bien,03208,commune,Xa Dung
+11,province,Dien Bien,03214,commune,Muong Luan
+11,province,Dien Bien,03217,commune,Tua Chua
+11,province,Dien Bien,03220,commune,Tua Thang
+11,province,Dien Bien,03226,commune,Sin Chai
+11,province,Dien Bien,03241,commune,Sinh Phinh
+11,province,Dien Bien,03244,commune,Sang Nhe
+11,province,Dien Bien,03253,commune,Tuan Giao
+11,province,Dien Bien,03256,commune,Muong Ang
+11,province,Dien Bien,03260,commune,Pu Nhung
+11,province,Dien Bien,03268,commune,Muong Mun
+11,province,Dien Bien,03283,commune,Chieng Sinh
+11,province,Dien Bien,03295,commune,Quai To
+11,province,Dien Bien,03301,commune,Bung Lao
+11,province,Dien Bien,03313,commune,Muong Lan
+11,province,Dien Bien,03316,commune,Na Tau
+11,province,Dien Bien,03325,commune,Muong Phang
+11,province,Dien Bien,03328,commune,Thanh Nua
+11,province,Dien Bien,03334,ward,Muong Thanh
+11,province,Dien Bien,03349,commune,Thanh Yen
+11,province,Dien Bien,03352,commune,Thanh An
+11,province,Dien Bien,03356,commune,Sam Mun
+11,province,Dien Bien,03358,commune,Nua Ngam
+11,province,Dien Bien,03368,commune,Muong Nha
+11,province,Dien Bien,03370,commune,Pu Nhi
+11,province,Dien Bien,03382,commune,Phinh Giang
+11,province,Dien Bien,03385,commune,Tia Dinh
+12,province,Lai Chau,03388,ward,Doan Ket
+12,province,Lai Chau,03390,commune,Binh Lu
+12,province,Lai Chau,03394,commune,Sin Suoi Ho
+12,province,Lai Chau,03405,commune,Ta Leng
+12,province,Lai Chau,03408,ward,Tan Phong
+12,province,Lai Chau,03424,commune,Ban Bo
+12,province,Lai Chau,03430,commune,Khun Ha
+12,province,Lai Chau,03433,commune,Bum To
+12,province,Lai Chau,03434,commune,Nam Hang
+12,province,Lai Chau,03439,commune,Thu Lum
+12,province,Lai Chau,03442,commune,Pa U
+12,province,Lai Chau,03445,commune,Muong Te
+12,province,Lai Chau,03451,commune,Mu Ca
+12,province,Lai Chau,03460,commune,Hua Bum
+12,province,Lai Chau,03463,commune,Ta Tong
+12,province,Lai Chau,03466,commune,Bum Nua
+12,province,Lai Chau,03472,commune,Muong Mo
+12,province,Lai Chau,03478,commune,Sin Ho
+12,province,Lai Chau,03487,commune,Le Loi
+12,province,Lai Chau,03503,commune,Pa Tan
+12,province,Lai Chau,03508,commune,Hong Thu
+12,province,Lai Chau,03517,commune,Nam Tam
+12,province,Lai Chau,03529,commune,Tua Sin Chai
+12,province,Lai Chau,03532,commune,Pu Sam Cap
+12,province,Lai Chau,03538,commune,Nam Ma
+12,province,Lai Chau,03544,commune,Nam Cuoi
+12,province,Lai Chau,03549,commune,Phong Tho
+12,province,Lai Chau,03562,commune,Si Lo Lau
+12,province,Lai Chau,03571,commune,Dao San
+12,province,Lai Chau,03583,commune,Khong Lao
+12,province,Lai Chau,03595,commune,Than Uyen
+12,province,Lai Chau,03598,commune,Tan Uyen
+12,province,Lai Chau,03601,commune,Muong Khoa
+12,province,Lai Chau,03613,commune,Nam So
+12,province,Lai Chau,03616,commune,Pac Ta
+12,province,Lai Chau,03618,commune,Muong Than
+12,province,Lai Chau,03637,commune,Muong Kim
+12,province,Lai Chau,03640,commune,Khoen On
+14,province,Son La,03646,ward,To Hieu
+14,province,Son La,03664,ward,Chieng An
+14,province,Son La,03670,ward,Chieng Coi
+14,province,Son La,03679,ward,Chieng Sinh
+14,province,Son La,03688,commune,Muong Chien
+14,province,Son La,03694,commune,Muong Gion
+14,province,Son La,03703,commune,Quynh Nhai
+14,province,Son La,03712,commune,Muong Sai
+14,province,Son La,03721,commune,Thuan Chau
+14,province,Son La,03724,commune,Binh Thuan
+14,province,Son La,03727,commune,Muong E
+14,province,Son La,03754,commune,Chieng La
+14,province,Son La,03757,commune,Muong Khieng
+14,province,Son La,03760,commune,Muong Bam
+14,province,Son La,03763,commune,Long He
+14,province,Son La,03781,commune,Co Ma
+14,province,Son La,03784,commune,Nam Lau
+14,province,Son La,03799,commune,Muoi Noi
+14,province,Son La,03808,commune,Muong La
+14,province,Son La,03814,commune,Chieng Lao
+14,province,Son La,03820,commune,Ngoc Chien
+14,province,Son La,03847,commune,Muong Bu
+14,province,Son La,03850,commune,Chieng Hoa
+14,province,Son La,03856,commune,Bac Yen
+14,province,Son La,03862,commune,Xim Vang
+14,province,Son La,03868,commune,Ta Xua
+14,province,Son La,03871,commune,Pac Nga
+14,province,Son La,03880,commune,Ta Khoa
+14,province,Son La,03892,commune,Chieng Sai
+14,province,Son La,03901,commune,Suoi To
+14,province,Son La,03907,commune,Muong Coi
+14,province,Son La,03910,commune,Phu Yen
+14,province,Son La,03922,commune,Gia Phu
+14,province,Son La,03943,commune,Muong Bang
+14,province,Son La,03958,commune,Tuong Ha
+14,province,Son La,03961,commune,Kim Bon
+14,province,Son La,03970,commune,Tan Phong
+14,province,Son La,03979,ward,Moc Son
+14,province,Son La,03980,ward,Moc Chau
+14,province,Son La,03982,ward,Thao Nguyen
+14,province,Son La,03985,commune,Chieng Son
+14,province,Son La,03997,commune,Tan Yen
+14,province,Son La,04000,commune,Doan Ket
+14,province,Son La,04006,commune,Song Khua
+14,province,Son La,04018,commune,To Mua
+14,province,Son La,04033,ward,Van Son
+14,province,Son La,04045,commune,Long Sap
+14,province,Son La,04048,commune,Van Ho
+14,province,Son La,04057,commune,Xuan Nha
+14,province,Son La,04075,commune,Yen Chau
+14,province,Son La,04078,commune,Chieng Hac
+14,province,Son La,04087,commune,Yen Son
+14,province,Son La,04096,commune,Long Phieng
+14,province,Son La,04099,commune,Phieng Khoai
+14,province,Son La,04105,commune,Mai Son
+14,province,Son La,04108,commune,Chieng Sung
+14,province,Son La,04117,commune,Muong Chanh
+14,province,Son La,04123,commune,Chieng Mung
+14,province,Son La,04132,commune,Chieng Mai
+14,province,Son La,04136,commune,Ta Hoc
+14,province,Son La,04144,commune,Phieng Cam
+14,province,Son La,04159,commune,Phieng Pan
+14,province,Son La,04168,commune,Song Ma
+14,province,Son La,04171,commune,Bo Sinh
+14,province,Son La,04183,commune,Muong Lam
+14,province,Son La,04186,commune,Nam Ty
+14,province,Son La,04195,commune,Chieng So
+14,province,Son La,04204,commune,Chieng Khoong
+14,province,Son La,04210,commune,Huoi Mot
+14,province,Son La,04219,commune,Muong Hung
+14,province,Son La,04222,commune,Chieng Khuong
+14,province,Son La,04228,commune,Pung Banh
+14,province,Son La,04231,commune,Sop Cop
+14,province,Son La,04240,commune,Muong Leo
+14,province,Son La,04246,commune,Muong Lan
+15,province,Lao Cai,02647,ward,Lao Cai
+15,province,Lao Cai,02671,ward,Cam Duong
+15,province,Lao Cai,02680,commune,Hop Thanh
+15,province,Lao Cai,02683,commune,Bat Xat
+15,province,Lao Cai,02686,commune,A Mu Sung
+15,province,Lao Cai,02695,commune,Trinh Tuong
+15,province,Lao Cai,02701,commune,Y Ty
+15,province,Lao Cai,02707,commune,Den Sang
+15,province,Lao Cai,02725,commune,Ban Xeo
+15,province,Lao Cai,02728,commune,Muong Hum
+15,province,Lao Cai,02746,commune,Coc San
+15,province,Lao Cai,02752,commune,Pha Long
+15,province,Lao Cai,02761,commune,Muong Khuong
+15,province,Lao Cai,02782,commune,Cao Son
+15,province,Lao Cai,02788,commune,Ban Lau
+15,province,Lao Cai,02809,commune,Si Ma Cai
+15,province,Lao Cai,02824,commune,Sin Cheng
+15,province,Lao Cai,02839,commune,Bac Ha
+15,province,Lao Cai,02842,commune,Ta Cu Ty
+15,province,Lao Cai,02848,commune,Lung Phinh
+15,province,Lao Cai,02869,commune,Ban Lien
+15,province,Lao Cai,02890,commune,Bao Nhai
+15,province,Lao Cai,02896,commune,Coc Lau
+15,province,Lao Cai,02902,commune,Phong Hai
+15,province,Lao Cai,02905,commune,Bao Thang
+15,province,Lao Cai,02908,commune,Tang Loong
+15,province,Lao Cai,02923,commune,Gia Phu
+15,province,Lao Cai,02926,commune,Xuan Quang
+15,province,Lao Cai,02947,commune,Bao Yen
+15,province,Lao Cai,02953,commune,Nghia Do
+15,province,Lao Cai,02962,commune,Xuan Hoa
+15,province,Lao Cai,02968,commune,Thuong Ha
+15,province,Lao Cai,02989,commune,Bao Ha
+15,province,Lao Cai,02998,commune,Phuc Khanh
+15,province,Lao Cai,03004,commune,Ngu Chi Son
+15,province,Lao Cai,03006,ward,Sa Pa
+15,province,Lao Cai,03013,commune,Ta Phin
+15,province,Lao Cai,03037,commune,Ta Van
+15,province,Lao Cai,03043,commune,Muong Bo
+15,province,Lao Cai,03046,commune,Ban Ho
+15,province,Lao Cai,03061,commune,Vo Lao
+15,province,Lao Cai,03076,commune,Nam Chay
+15,province,Lao Cai,03082,commune,Van Ban
+15,province,Lao Cai,03085,commune,Nam Xe
+15,province,Lao Cai,03091,commune,Chieng Ken
+15,province,Lao Cai,03103,commune,Khanh Yen
+15,province,Lao Cai,03106,commune,Duong Quy
+15,province,Lao Cai,03121,commune,Minh Luong
+15,province,Lao Cai,04252,ward,Yen Bai
+15,province,Lao Cai,04273,ward,Nam Cuong
+15,province,Lao Cai,04279,ward,Van Phu
+15,province,Lao Cai,04288,ward,Nghia Lo
+15,province,Lao Cai,04303,commune,Luc Yen
+15,province,Lao Cai,04309,commune,Lam Thuong
+15,province,Lao Cai,04336,commune,Tan Linh
+15,province,Lao Cai,04342,commune,Khanh Hoa
+15,province,Lao Cai,04345,commune,Muong Lai
+15,province,Lao Cai,04363,commune,Phuc Loi
+15,province,Lao Cai,04375,commune,Mau A
+15,province,Lao Cai,04381,commune,Lam Giang
+15,province,Lao Cai,04387,commune,Chau Que
+15,province,Lao Cai,04399,commune,Dong Cuong
+15,province,Lao Cai,04402,commune,Phong Du Ha
+15,province,Lao Cai,04423,commune,Phong Du Thuong
+15,province,Lao Cai,04429,commune,Tan Hop
+15,province,Lao Cai,04441,commune,Xuan Ai
+15,province,Lao Cai,04450,commune,Mo Vang
+15,province,Lao Cai,04456,commune,Mu Cang Chai
+15,province,Lao Cai,04462,commune,Nam Co
+15,province,Lao Cai,04465,commune,Khao Mang
+15,province,Lao Cai,04474,commune,Lao Chai
+15,province,Lao Cai,04489,commune,Che Tao
+15,province,Lao Cai,04492,commune,Pung Luong
+15,province,Lao Cai,04498,commune,Tran Yen
+15,province,Lao Cai,04531,commune,Quy Mong
+15,province,Lao Cai,04537,commune,Luong Thinh
+15,province,Lao Cai,04543,ward,Au Lau
+15,province,Lao Cai,04564,commune,Viet Hong
+15,province,Lao Cai,04576,commune,Hung Khanh
+15,province,Lao Cai,04585,commune,Hanh Phuc
+15,province,Lao Cai,04603,commune,Ta Xi Lang
+15,province,Lao Cai,04606,commune,Tram Tau
+15,province,Lao Cai,04609,commune,Phinh Ho
+15,province,Lao Cai,04630,commune,Tu Le
+15,province,Lao Cai,04636,commune,Gia Hoi
+15,province,Lao Cai,04651,commune,Son Luong
+15,province,Lao Cai,04660,commune,Lien Son
+15,province,Lao Cai,04663,ward,Trung Tam
+15,province,Lao Cai,04672,commune,Van Chan
+15,province,Lao Cai,04681,ward,Cau Thia
+15,province,Lao Cai,04693,commune,Cat Thinh
+15,province,Lao Cai,04699,commune,Chan Thinh
+15,province,Lao Cai,04705,commune,Thuong Bang La
+15,province,Lao Cai,04711,commune,Nghia Tam
+15,province,Lao Cai,04714,commune,Yen Binh
+15,province,Lao Cai,04717,commune,Thac Ba
+15,province,Lao Cai,04726,commune,Cam Nhan
+15,province,Lao Cai,04744,commune,Yen Thanh
+15,province,Lao Cai,04750,commune,Bao Ai
+19,province,Thai Nguyen,01840,ward,Duc Xuan
+19,province,Thai Nguyen,01843,ward,Bac Kan
+19,province,Thai Nguyen,01849,commune,Phong Quang
+19,province,Thai Nguyen,01864,commune,Bang Thanh
+19,province,Thai Nguyen,01879,commune,Cao Minh
+19,province,Thai Nguyen,01882,commune,Nghien Loan
+19,province,Thai Nguyen,01894,commune,Phuc Loc
+19,province,Thai Nguyen,01906,commune,Ba Be
+19,province,Thai Nguyen,01912,commune,Cho Ra
+19,province,Thai Nguyen,01921,commune,Thuong Minh
+19,province,Thai Nguyen,01933,commune,Dong Phuc
+19,province,Thai Nguyen,01936,commune,Na Phac
+19,province,Thai Nguyen,01942,commune,Bang Van
+19,province,Thai Nguyen,01954,commune,Ngan Son
+19,province,Thai Nguyen,01957,commune,Thuong Quan
+19,province,Thai Nguyen,01960,commune,Hiep Luc
+19,province,Thai Nguyen,01969,commune,Phu Thong
+19,province,Thai Nguyen,01981,commune,Vinh Thong
+19,province,Thai Nguyen,02008,commune,Cam Giang
+19,province,Thai Nguyen,02014,commune,Bach Thong
+19,province,Thai Nguyen,02020,commune,Cho Don
+19,province,Thai Nguyen,02026,commune,Nam Cuong
+19,province,Thai Nguyen,02038,commune,Quang Bach
+19,province,Thai Nguyen,02044,commune,Yen Thinh
+19,province,Thai Nguyen,02071,commune,Nghia Ta
+19,province,Thai Nguyen,02083,commune,Yen Phong
+19,province,Thai Nguyen,02086,commune,Cho Moi
+19,province,Thai Nguyen,02101,commune,Thanh Mai
+19,province,Thai Nguyen,02104,commune,Tan Ky
+19,province,Thai Nguyen,02107,commune,Thanh Thinh
+19,province,Thai Nguyen,02116,commune,Yen Binh
+19,province,Thai Nguyen,02143,commune,Van Lang
+19,province,Thai Nguyen,02152,commune,Cuong Loi
+19,province,Thai Nguyen,02155,commune,Na Ri
+19,province,Thai Nguyen,02176,commune,Tran Phu
+19,province,Thai Nguyen,02185,commune,Con Minh
+19,province,Thai Nguyen,02191,commune,Xuan Duong
+19,province,Thai Nguyen,05443,ward,Phan Dinh Phung
+19,province,Thai Nguyen,05455,ward,Quyet Thang
+19,province,Thai Nguyen,05467,ward,Gia Sang
+19,province,Thai Nguyen,05482,ward,Quan Trieu
+19,province,Thai Nguyen,05488,commune,Dai Phuc
+19,province,Thai Nguyen,05500,ward,Tich Luong
+19,province,Thai Nguyen,05503,commune,Tan Cuong
+19,province,Thai Nguyen,05518,ward,Song Cong
+19,province,Thai Nguyen,05528,ward,Bach Quang
+19,province,Thai Nguyen,05533,ward,Ba Xuyen
+19,province,Thai Nguyen,05542,commune,Lam Vy
+19,province,Thai Nguyen,05551,commune,Kim Phuong
+19,province,Thai Nguyen,05563,commune,Phuong Tien
+19,province,Thai Nguyen,05569,commune,Dinh Hoa
+19,province,Thai Nguyen,05581,commune,Trung Hoi
+19,province,Thai Nguyen,05587,commune,Binh Yen
+19,province,Thai Nguyen,05602,commune,Phu Dinh
+19,province,Thai Nguyen,05605,commune,Binh Thanh
+19,province,Thai Nguyen,05611,commune,Phu Luong
+19,province,Thai Nguyen,05620,commune,Yen Trach
+19,province,Thai Nguyen,05632,commune,Hop Thanh
+19,province,Thai Nguyen,05641,commune,Vo Tranh
+19,province,Thai Nguyen,05662,commune,Trai Cau
+19,province,Thai Nguyen,05665,commune,Van Lang
+19,province,Thai Nguyen,05674,commune,Quang Son
+19,province,Thai Nguyen,05680,commune,Van Han
+19,province,Thai Nguyen,05692,commune,Dong Hy
+19,province,Thai Nguyen,05707,commune,Nam Hoa
+19,province,Thai Nguyen,05710,ward,Linh Son
+19,province,Thai Nguyen,05716,commune,Vo Nhai
+19,province,Thai Nguyen,05719,commune,Sang Moc
+19,province,Thai Nguyen,05722,commune,Nghinh Tuong
+19,province,Thai Nguyen,05725,commune,Than Sa
+19,province,Thai Nguyen,05740,commune,La Hien
+19,province,Thai Nguyen,05746,commune,Trang Xa
+19,province,Thai Nguyen,05755,commune,Dan Tien
+19,province,Thai Nguyen,05773,commune,Phu Xuyen
+19,province,Thai Nguyen,05776,commune,Duc Luong
+19,province,Thai Nguyen,05788,commune,Phu Lac
+19,province,Thai Nguyen,05800,commune,Phu Thinh
+19,province,Thai Nguyen,05809,commune,An Khanh
+19,province,Thai Nguyen,05818,commune,La Bang
+19,province,Thai Nguyen,05830,commune,Dai Tu
+19,province,Thai Nguyen,05845,commune,Van Phu
+19,province,Thai Nguyen,05851,commune,Quan Chu
+19,province,Thai Nguyen,05857,ward,Phuc Thuan
+19,province,Thai Nguyen,05860,ward,Pho Yen
+19,province,Thai Nguyen,05881,commune,Thanh Cong
+19,province,Thai Nguyen,05890,ward,Van Xuan
+19,province,Thai Nguyen,05899,ward,Trung Thanh
+19,province,Thai Nguyen,05908,commune,Phu Binh
+19,province,Thai Nguyen,05917,commune,Tan Khanh
+19,province,Thai Nguyen,05923,commune,Tan Thanh
+19,province,Thai Nguyen,05941,commune,Diem Thuy
+19,province,Thai Nguyen,05953,commune,Kha Son
+20,province,Lang Son,05977,ward,Dong Kinh
+20,province,Lang Son,05983,ward,Luong Van Tri
+20,province,Lang Son,05986,ward,Tam Thanh
+20,province,Lang Son,06001,commune,Doan Ket
+20,province,Lang Son,06004,commune,Quoc Khanh
+20,province,Lang Son,06019,commune,Tan Tien
+20,province,Lang Son,06037,commune,Khang Chien
+20,province,Lang Son,06040,commune,That Khe
+20,province,Lang Son,06046,commune,Trang Dinh
+20,province,Lang Son,06058,commune,Quoc Viet
+20,province,Lang Son,06073,commune,Hoa Tham
+20,province,Lang Son,06076,commune,Quy Hoa
+20,province,Lang Son,06079,commune,Hong Phong
+20,province,Lang Son,06085,commune,Thien Hoa
+20,province,Lang Son,06091,commune,Thien Thuat
+20,province,Lang Son,06103,commune,Thien Long
+20,province,Lang Son,06112,commune,Binh Gia
+20,province,Lang Son,06115,commune,Tan Van
+20,province,Lang Son,06124,commune,Na Sam
+20,province,Lang Son,06148,commune,Thuy Hung
+20,province,Lang Son,06151,commune,Hoi Hoan
+20,province,Lang Son,06154,commune,Van Lang
+20,province,Lang Son,06172,commune,Hoang Van Thu
+20,province,Lang Son,06184,commune,Dong Dang
+20,province,Lang Son,06187,ward,Ky Lua
+20,province,Lang Son,06196,commune,Ba Son
+20,province,Lang Son,06211,commune,Cao Loc
+20,province,Lang Son,06220,commune,Cong Son
+20,province,Lang Son,06253,commune,Van Quan
+20,province,Lang Son,06280,commune,Diem He
+20,province,Lang Son,06286,commune,Khanh Khe
+20,province,Lang Son,06298,commune,Yen Phuc
+20,province,Lang Son,06313,commune,Tri Le
+20,province,Lang Son,06316,commune,Tan Doan
+20,province,Lang Son,06325,commune,Bac Son
+20,province,Lang Son,06337,commune,Tan Tri
+20,province,Lang Son,06349,commune,Hung Vu
+20,province,Lang Son,06364,commune,Vu Le
+20,province,Lang Son,06367,commune,Vu Lang
+20,province,Lang Son,06376,commune,Nhat Hoa
+20,province,Lang Son,06385,commune,Huu Lung
+20,province,Lang Son,06391,commune,Yen Binh
+20,province,Lang Son,06400,commune,Huu Lien
+20,province,Lang Son,06415,commune,Van Nham
+20,province,Lang Son,06427,commune,Cai Kinh
+20,province,Lang Son,06436,commune,Thien Tan
+20,province,Lang Son,06445,commune,Tan Thanh
+20,province,Lang Son,06457,commune,Tuan Son
+20,province,Lang Son,06463,commune,Chi Lang
+20,province,Lang Son,06475,commune,Bang Mac
+20,province,Lang Son,06481,commune,Chien Thang
+20,province,Lang Son,06496,commune,Nhan Ly
+20,province,Lang Son,06505,commune,Van Linh
+20,province,Lang Son,06517,commune,Quan Son
+20,province,Lang Son,06526,commune,Na Duong
+20,province,Lang Son,06529,commune,Loc Binh
+20,province,Lang Son,06541,commune,Mau Son
+20,province,Lang Son,06565,commune,Khuat Xa
+20,province,Lang Son,06577,commune,Thong Nhat
+20,province,Lang Son,06601,commune,Loi Bac
+20,province,Lang Son,06607,commune,Xuan Duong
+20,province,Lang Son,06613,commune,Dinh Lap
+20,province,Lang Son,06616,commune,Thai Binh
+20,province,Lang Son,06625,commune,Kien Moc
+20,province,Lang Son,06637,commune,Chau Son
+22,municipality,Quang Ninh,06652,ward,Ha Tu
+22,municipality,Quang Ninh,06658,ward,Cao Xanh
+22,municipality,Quang Ninh,06661,ward,Viet Hung
+22,municipality,Quang Ninh,06673,ward,Bai Chay
+22,municipality,Quang Ninh,06676,ward,Ha Lam
+22,municipality,Quang Ninh,06685,ward,Hong Gai
+22,municipality,Quang Ninh,06688,ward,Ha Long
+22,municipality,Quang Ninh,06706,ward,Tuan Chau
+22,municipality,Quang Ninh,06709,ward,Mong Cai 2
+22,municipality,Quang Ninh,06712,ward,Mong Cai 1
+22,municipality,Quang Ninh,06724,commune,Hai Son
+22,municipality,Quang Ninh,06733,commune,Hai Ninh
+22,municipality,Quang Ninh,06736,ward,Mong Cai 3
+22,municipality,Quang Ninh,06757,commune,Vinh Thuc
+22,municipality,Quang Ninh,06760,ward,Mong Duong
+22,municipality,Quang Ninh,06778,ward,Quang Hanh
+22,municipality,Quang Ninh,06781,ward,Cua Ong
+22,municipality,Quang Ninh,06793,ward,Cam Pha
+22,municipality,Quang Ninh,06799,commune,Hai Hoa
+22,municipality,Quang Ninh,06811,ward,Uong Bi
+22,municipality,Quang Ninh,06820,ward,Vang Danh
+22,municipality,Quang Ninh,06832,ward,Yen Tu
+22,municipality,Quang Ninh,06838,commune,Binh Lieu
+22,municipality,Quang Ninh,06841,commune,Hoanh Mo
+22,municipality,Quang Ninh,06856,commune,Luc Hon
+22,municipality,Quang Ninh,06862,commune,Tien Yen
+22,municipality,Quang Ninh,06874,commune,Dien Xa
+22,municipality,Quang Ninh,06877,commune,Dong Ngu
+22,municipality,Quang Ninh,06886,commune,Hai Lang
+22,municipality,Quang Ninh,06895,commune,Dam Ha
+22,municipality,Quang Ninh,06913,commune,Quang Tan
+22,municipality,Quang Ninh,06922,commune,Quang Ha
+22,municipality,Quang Ninh,06931,commune,Quang Duc
+22,municipality,Quang Ninh,06946,commune,Duong Hoa
+22,municipality,Quang Ninh,06967,commune,Cai Chien
+22,municipality,Quang Ninh,06970,commune,Ba Che
+22,municipality,Quang Ninh,06979,commune,Ky Thuong
+22,municipality,Quang Ninh,06985,commune,Luong Minh
+22,municipality,Quang Ninh,06994,special_zone,Van Don
+22,municipality,Quang Ninh,07030,ward,Hoanh Bo
+22,municipality,Quang Ninh,07054,commune,Quang La
+22,municipality,Quang Ninh,07060,commune,Thong Nhat
+22,municipality,Quang Ninh,07069,ward,Mao Khe
+22,municipality,Quang Ninh,07081,ward,Binh Khe
+22,municipality,Quang Ninh,07090,ward,An Sinh
+22,municipality,Quang Ninh,07093,ward,Dong Trieu
+22,municipality,Quang Ninh,07114,ward,Hoang Que
+22,municipality,Quang Ninh,07132,ward,Quang Yen
+22,municipality,Quang Ninh,07135,ward,Dong Mai
+22,municipality,Quang Ninh,07147,ward,Hiep Hoa
+22,municipality,Quang Ninh,07168,ward,Ha An
+22,municipality,Quang Ninh,07180,ward,Lien Hoa
+22,municipality,Quang Ninh,07183,ward,Phong Coc
+22,municipality,Quang Ninh,07192,special_zone,Co To
+24,municipality,Bac Ninh,07210,ward,Bac Giang
+24,municipality,Bac Ninh,07228,ward,Da Mai
+24,municipality,Bac Ninh,07246,commune,Xuan Luong
+24,municipality,Bac Ninh,07264,commune,Tam Tien
+24,municipality,Bac Ninh,07282,commune,Dong Ky
+24,municipality,Bac Ninh,07288,commune,Yen The
+24,municipality,Bac Ninh,07294,commune,Bo Ha
+24,municipality,Bac Ninh,07306,commune,Nha Nam
+24,municipality,Bac Ninh,07330,commune,Phuc Hoa
+24,municipality,Bac Ninh,07333,commune,Quang Trung
+24,municipality,Bac Ninh,07339,commune,Tan Yen
+24,municipality,Bac Ninh,07351,commune,Ngoc Thien
+24,municipality,Bac Ninh,07375,commune,Lang Giang
+24,municipality,Bac Ninh,07381,commune,Tien Luc
+24,municipality,Bac Ninh,07399,commune,Kep
+24,municipality,Bac Ninh,07420,commune,My Thai
+24,municipality,Bac Ninh,07432,commune,Tan Dinh
+24,municipality,Bac Ninh,07444,commune,Luc Nam
+24,municipality,Bac Ninh,07450,commune,Dong Phu
+24,municipality,Bac Ninh,07462,commune,Bao Dai
+24,municipality,Bac Ninh,07486,commune,Nghia Phuong
+24,municipality,Bac Ninh,07489,commune,Truong Son
+24,municipality,Bac Ninh,07492,commune,Luc Son
+24,municipality,Bac Ninh,07498,commune,Bac Lung
+24,municipality,Bac Ninh,07519,commune,Cam Ly
+24,municipality,Bac Ninh,07525,ward,Chu
+24,municipality,Bac Ninh,07531,commune,Tan Son
+24,municipality,Bac Ninh,07534,commune,Sa Ly
+24,municipality,Bac Ninh,07537,commune,Bien Son
+24,municipality,Bac Ninh,07543,commune,Son Hai
+24,municipality,Bac Ninh,07552,commune,Kien Lao
+24,municipality,Bac Ninh,07573,commune,Bien Dong
+24,municipality,Bac Ninh,07582,commune,Luc Ngan
+24,municipality,Bac Ninh,07594,commune,Deo Gia
+24,municipality,Bac Ninh,07603,commune,Nam Duong
+24,municipality,Bac Ninh,07612,ward,Phuong Son
+24,municipality,Bac Ninh,07615,commune,Son Dong
+24,municipality,Bac Ninh,07616,commune,Tay Yen Tu
+24,municipality,Bac Ninh,07621,commune,Van Son
+24,municipality,Bac Ninh,07627,commune,Dai Son
+24,municipality,Bac Ninh,07642,commune,Yen Dinh
+24,municipality,Bac Ninh,07654,commune,An Lac
+24,municipality,Bac Ninh,07663,commune,Tuan Dao
+24,municipality,Bac Ninh,07672,commune,Duong Huu
+24,municipality,Bac Ninh,07681,ward,Yen Dung
+24,municipality,Bac Ninh,07682,ward,Tan An
+24,municipality,Bac Ninh,07696,ward,Tien Phong
+24,municipality,Bac Ninh,07699,ward,Tan Tien
+24,municipality,Bac Ninh,07735,commune,Dong Viet
+24,municipality,Bac Ninh,07738,ward,Canh Thuy
+24,municipality,Bac Ninh,07774,ward,Tu Lan
+24,municipality,Bac Ninh,07777,ward,Viet Yen
+24,municipality,Bac Ninh,07795,ward,Nenh
+24,municipality,Bac Ninh,07798,ward,Van Ha
+24,municipality,Bac Ninh,07822,commune,Hoang Van
+24,municipality,Bac Ninh,07840,commune,Hiep Hoa
+24,municipality,Bac Ninh,07864,commune,Hop Thinh
+24,municipality,Bac Ninh,07870,commune,Xuan Cam
+24,municipality,Bac Ninh,09169,ward,Vu Ninh
+24,municipality,Bac Ninh,09187,ward,Kinh Bac
+24,municipality,Bac Ninh,09190,ward,Vo Cuong
+24,municipality,Bac Ninh,09193,commune,Yen Phong
+24,municipality,Bac Ninh,09202,commune,Tam Giang
+24,municipality,Bac Ninh,09205,commune,Yen Trung
+24,municipality,Bac Ninh,09208,commune,Tam Da
+24,municipality,Bac Ninh,09238,commune,Van Mon
+24,municipality,Bac Ninh,09247,ward,Que Vo
+24,municipality,Bac Ninh,09253,ward,Nhan Hoa
+24,municipality,Bac Ninh,09265,ward,Phuong Lieu
+24,municipality,Bac Ninh,09286,ward,Nam Son
+24,municipality,Bac Ninh,09292,commune,Phu Lang
+24,municipality,Bac Ninh,09295,ward,Bong Lai
+24,municipality,Bac Ninh,09301,ward,Dao Vien
+24,municipality,Bac Ninh,09313,commune,Chi Lang
+24,municipality,Bac Ninh,09319,commune,Tien Du
+24,municipality,Bac Ninh,09325,ward,Hap Linh
+24,municipality,Bac Ninh,09334,commune,Lien Bao
+24,municipality,Bac Ninh,09340,commune,Dai Dong
+24,municipality,Bac Ninh,09343,commune,Tan Chi
+24,municipality,Bac Ninh,09349,commune,Phat Tich
+24,municipality,Bac Ninh,09367,ward,Tu Son
+24,municipality,Bac Ninh,09370,ward,Tam Son
+24,municipality,Bac Ninh,09379,ward,Phu Khe
+24,municipality,Bac Ninh,09385,ward,Dong Nguyen
+24,municipality,Bac Ninh,09400,ward,Thuan Thanh
+24,municipality,Bac Ninh,09409,ward,Mao Dien
+24,municipality,Bac Ninh,09427,ward,Tri Qua
+24,municipality,Bac Ninh,09430,ward,Tram Lo
+24,municipality,Bac Ninh,09433,ward,Song Lieu
+24,municipality,Bac Ninh,09445,ward,Ninh Xa
+24,municipality,Bac Ninh,09454,commune,Gia Binh
+24,municipality,Bac Ninh,09466,commune,Cao Duc
+24,municipality,Bac Ninh,09469,commune,Dai Lai
+24,municipality,Bac Ninh,09475,commune,Nhan Thang
+24,municipality,Bac Ninh,09487,commune,Dong Cuu
+24,municipality,Bac Ninh,09496,commune,Luong Tai
+24,municipality,Bac Ninh,09499,commune,Trung Kenh
+24,municipality,Bac Ninh,09523,commune,Trung Chinh
+24,municipality,Bac Ninh,09529,commune,Lam Thao
+25,province,Phu Tho,04792,ward,Tan Hoa
+25,province,Phu Tho,04795,ward,Hoa Binh
+25,province,Phu Tho,04828,ward,Thong Nhat
+25,province,Phu Tho,04831,commune,Da Bac
+25,province,Phu Tho,04846,commune,Duc Nhan
+25,province,Phu Tho,04849,commune,Tan Pheo
+25,province,Phu Tho,04873,commune,Quy Duc
+25,province,Phu Tho,04876,commune,Cao Son
+25,province,Phu Tho,04891,commune,Tien Phong
+25,province,Phu Tho,04894,ward,Ky Son
+25,province,Phu Tho,04897,commune,Thinh Minh
+25,province,Phu Tho,04924,commune,Luong Son
+25,province,Phu Tho,04960,commune,Lien Son
+25,province,Phu Tho,04978,commune,Kim Boi
+25,province,Phu Tho,04990,commune,Nat Son
+25,province,Phu Tho,05014,commune,Muong Dong
+25,province,Phu Tho,05047,commune,Cao Duong
+25,province,Phu Tho,05068,commune,Hop Kim
+25,province,Phu Tho,05086,commune,Dung Tien
+25,province,Phu Tho,05089,commune,Cao Phong
+25,province,Phu Tho,05092,commune,Thung Nai
+25,province,Phu Tho,05116,commune,Muong Thang
+25,province,Phu Tho,05128,commune,Tan Lac
+25,province,Phu Tho,05134,commune,Muong Hoa
+25,province,Phu Tho,05152,commune,Van Son
+25,province,Phu Tho,05158,commune,Muong Bi
+25,province,Phu Tho,05191,commune,Toan Thang
+25,province,Phu Tho,05200,commune,Mai Chau
+25,province,Phu Tho,05206,commune,Tan Mai
+25,province,Phu Tho,05212,commune,Pa Co
+25,province,Phu Tho,05245,commune,Bao La
+25,province,Phu Tho,05251,commune,Mai Ha
+25,province,Phu Tho,05266,commune,Lac Son
+25,province,Phu Tho,05287,commune,Muong Vang
+25,province,Phu Tho,05290,commune,Nhan Nghia
+25,province,Phu Tho,05293,commune,Thuong Coc
+25,province,Phu Tho,05305,commune,Yen Phu
+25,province,Phu Tho,05323,commune,Quyet Thang
+25,province,Phu Tho,05329,commune,Ngoc Son
+25,province,Phu Tho,05347,commune,Dai Dong
+25,province,Phu Tho,05353,commune,Yen Thuy
+25,province,Phu Tho,05362,commune,Lac Luong
+25,province,Phu Tho,05386,commune,Yen Tri
+25,province,Phu Tho,05392,commune,Lac Thuy
+25,province,Phu Tho,05395,commune,An Nghia
+25,province,Phu Tho,05425,commune,An Binh
+25,province,Phu Tho,07894,ward,Nong Trang
+25,province,Phu Tho,07900,ward,Viet Tri
+25,province,Phu Tho,07909,ward,Thanh Mieu
+25,province,Phu Tho,07918,ward,Van Phu
+25,province,Phu Tho,07942,ward,Phu Tho
+25,province,Phu Tho,07948,ward,Au Co
+25,province,Phu Tho,07954,ward,Phong Chau
+25,province,Phu Tho,07969,commune,Doan Hung
+25,province,Phu Tho,07996,commune,Bang Luan
+25,province,Phu Tho,07999,commune,Chi Dam
+25,province,Phu Tho,08023,commune,Tay Coc
+25,province,Phu Tho,08038,commune,Chan Mong
+25,province,Phu Tho,08053,commune,Ha Hoa
+25,province,Phu Tho,08071,commune,Dan Thuong
+25,province,Phu Tho,08110,commune,Hien Luong
+25,province,Phu Tho,08113,commune,Yen Ky
+25,province,Phu Tho,08134,commune,Van Lang
+25,province,Phu Tho,08143,commune,Vinh Chan
+25,province,Phu Tho,08152,commune,Thanh Ba
+25,province,Phu Tho,08173,commune,Quang Yen
+25,province,Phu Tho,08203,commune,Hoang Cuong
+25,province,Phu Tho,08209,commune,Dong Thanh
+25,province,Phu Tho,08218,commune,Chi Tien
+25,province,Phu Tho,08227,commune,Lien Minh
+25,province,Phu Tho,08230,commune,Phu Ninh
+25,province,Phu Tho,08236,commune,Phu My
+25,province,Phu Tho,08245,commune,Tram Than
+25,province,Phu Tho,08254,commune,Dan Chu
+25,province,Phu Tho,08275,commune,Binh Phu
+25,province,Phu Tho,08290,commune,Yen Lap
+25,province,Phu Tho,08296,commune,Son Luong
+25,province,Phu Tho,08305,commune,Xuan Vien
+25,province,Phu Tho,08311,commune,Trung Son
+25,province,Phu Tho,08323,commune,Thuong Long
+25,province,Phu Tho,08338,commune,Minh Hoa
+25,province,Phu Tho,08341,commune,Cam Khe
+25,province,Phu Tho,08344,commune,Tien Luong
+25,province,Phu Tho,08377,commune,Van Ban
+25,province,Phu Tho,08398,commune,Phu Khe
+25,province,Phu Tho,08416,commune,Hung Viet
+25,province,Phu Tho,08431,commune,Dong Luong
+25,province,Phu Tho,08434,commune,Tam Nong
+25,province,Phu Tho,08443,commune,Hien Quan
+25,province,Phu Tho,08467,commune,Van Xuan
+25,province,Phu Tho,08479,commune,Tho Van
+25,province,Phu Tho,08494,commune,Lam Thao
+25,province,Phu Tho,08500,commune,Xuan Lung
+25,province,Phu Tho,08515,commune,Hy Cuong
+25,province,Phu Tho,08521,commune,Phung Nguyen
+25,province,Phu Tho,08527,commune,Ban Nguyen
+25,province,Phu Tho,08542,commune,Thanh Son
+25,province,Phu Tho,08545,commune,Thu Cuc
+25,province,Phu Tho,08560,commune,Lai Dong
+25,province,Phu Tho,08566,commune,Tan Son
+25,province,Phu Tho,08584,commune,Vo Mieu
+25,province,Phu Tho,08590,commune,Xuan Dai
+25,province,Phu Tho,08593,commune,Minh Dai
+25,province,Phu Tho,08611,commune,Van Mieu
+25,province,Phu Tho,08614,commune,Cu Dong
+25,province,Phu Tho,08620,commune,Long Coc
+25,province,Phu Tho,08632,commune,Huong Can
+25,province,Phu Tho,08635,commune,Kha Cuu
+25,province,Phu Tho,08656,commune,Yen Son
+25,province,Phu Tho,08662,commune,Dao Xa
+25,province,Phu Tho,08674,commune,Thanh Thuy
+25,province,Phu Tho,08686,commune,Tu Vu
+25,province,Phu Tho,08707,ward,Vinh Yen
+25,province,Phu Tho,08716,ward,Vinh Phuc
+25,province,Phu Tho,08740,ward,Phuc Yen
+25,province,Phu Tho,08746,ward,Xuan Hoa
+25,province,Phu Tho,08761,commune,Lap Thach
+25,province,Phu Tho,08770,commune,Hop Ly
+25,province,Phu Tho,08773,commune,Yen Lang
+25,province,Phu Tho,08782,commune,Hai Luu
+25,province,Phu Tho,08788,commune,Thai Hoa
+25,province,Phu Tho,08812,commune,Lien Hoa
+25,province,Phu Tho,08824,commune,Tam Son
+25,province,Phu Tho,08842,commune,Tien Lu
+25,province,Phu Tho,08848,commune,Song Lo
+25,province,Phu Tho,08866,commune,Son Dong
+25,province,Phu Tho,08869,commune,Tam Duong
+25,province,Phu Tho,08872,commune,Tam Duong Bac
+25,province,Phu Tho,08896,commune,Hoang An
+25,province,Phu Tho,08905,commune,Hoi Thinh
+25,province,Phu Tho,08911,commune,Tam Dao
+25,province,Phu Tho,08914,commune,Dao Tru
+25,province,Phu Tho,08923,commune,Dai Dinh
+25,province,Phu Tho,08935,commune,Binh Nguyen
+25,province,Phu Tho,08944,commune,Binh Tuyen
+25,province,Phu Tho,08950,commune,Binh Xuyen
+25,province,Phu Tho,08971,commune,Xuan Lang
+25,province,Phu Tho,09025,commune,Yen Lac
+25,province,Phu Tho,09040,commune,Te Lo
+25,province,Phu Tho,09043,commune,Tam Hong
+25,province,Phu Tho,09052,commune,Nguyet Duc
+25,province,Phu Tho,09064,commune,Lien Chau
+25,province,Phu Tho,09076,commune,Vinh Tuong
+25,province,Phu Tho,09079,commune,Vinh An
+25,province,Phu Tho,09100,commune,Vinh Hung
+25,province,Phu Tho,09106,commune,Vinh Thanh
+25,province,Phu Tho,09112,commune,Tho Tang
+25,province,Phu Tho,09154,commune,Vinh Phu
+31,municipality,Hai Phong,10507,ward,Thanh Dong
+31,municipality,Hai Phong,10525,ward,Hai Duong
+31,municipality,Hai Phong,10532,ward,Le Thanh Nghi
+31,municipality,Hai Phong,10537,ward,Tan Hung
+31,municipality,Hai Phong,10543,ward,Viet Hoa
+31,municipality,Hai Phong,10546,ward,Chi Linh
+31,municipality,Hai Phong,10549,ward,Chu Van An
+31,municipality,Hai Phong,10552,ward,Nguyen Trai
+31,municipality,Hai Phong,10570,ward,Tran Hung Dao
+31,municipality,Hai Phong,10573,ward,Tran Nhan Tong
+31,municipality,Hai Phong,10603,ward,Le Dai Hanh
+31,municipality,Hai Phong,10606,commune,Nam Sach
+31,municipality,Hai Phong,10615,commune,Hop Tien
+31,municipality,Hai Phong,10633,commune,Tran Phu
+31,municipality,Hai Phong,10642,commune,Thai Tan
+31,municipality,Hai Phong,10645,commune,An Phu
+31,municipality,Hai Phong,10660,ward,Ai Quoc
+31,municipality,Hai Phong,10675,ward,Kinh Mon
+31,municipality,Hai Phong,10678,ward,Bac An Phu
+31,municipality,Hai Phong,10705,commune,Nam An Phu
+31,municipality,Hai Phong,10714,ward,Nhi Chieu
+31,municipality,Hai Phong,10726,ward,Pham Su Manh
+31,municipality,Hai Phong,10729,ward,Tran Lieu
+31,municipality,Hai Phong,10744,ward,Nguyen Dai Nang
+31,municipality,Hai Phong,10750,commune,Phu Thai
+31,municipality,Hai Phong,10756,commune,Lai Khe
+31,municipality,Hai Phong,10792,commune,An Thanh
+31,municipality,Hai Phong,10804,commune,Kim Thanh
+31,municipality,Hai Phong,10813,commune,Thanh Ha
+31,municipality,Hai Phong,10816,commune,Ha Bac
+31,municipality,Hai Phong,10837,ward,Nam Dong
+31,municipality,Hai Phong,10843,commune,Ha Nam
+31,municipality,Hai Phong,10846,commune,Ha Tay
+31,municipality,Hai Phong,10882,commune,Ha Dong
+31,municipality,Hai Phong,10888,commune,Cam Giang
+31,municipality,Hai Phong,10891,ward,Tu Minh
+31,municipality,Hai Phong,10903,commune,Cam Giang
+31,municipality,Hai Phong,10909,commune,Tue Tinh
+31,municipality,Hai Phong,10930,commune,Mao Dien
+31,municipality,Hai Phong,10945,commune,Ke Sat
+31,municipality,Hai Phong,10966,commune,Binh Giang
+31,municipality,Hai Phong,10972,commune,Duong An
+31,municipality,Hai Phong,10993,commune,Thuong Hong
+31,municipality,Hai Phong,10999,commune,Gia Loc
+31,municipality,Hai Phong,11002,ward,Thach Khoi
+31,municipality,Hai Phong,11020,commune,Yet Kieu
+31,municipality,Hai Phong,11050,commune,Gia Phuc
+31,municipality,Hai Phong,11065,commune,Truong Tan
+31,municipality,Hai Phong,11074,commune,Tu Ky
+31,municipality,Hai Phong,11086,commune,Dai Son
+31,municipality,Hai Phong,11113,commune,Tan Ky
+31,municipality,Hai Phong,11131,commune,Chi Minh
+31,municipality,Hai Phong,11140,commune,Lac Phuong
+31,municipality,Hai Phong,11146,commune,Nguyen Giap
+31,municipality,Hai Phong,11164,commune,Vinh Lai
+31,municipality,Hai Phong,11167,commune,Tan An
+31,municipality,Hai Phong,11203,commune,Ninh Giang
+31,municipality,Hai Phong,11218,commune,Hong Chau
+31,municipality,Hai Phong,11224,commune,Khuc Thua Du
+31,municipality,Hai Phong,11239,commune,Thanh Mien
+31,municipality,Hai Phong,11242,commune,Nguyen Luong Bang
+31,municipality,Hai Phong,11254,commune,Bac Thanh Mien
+31,municipality,Hai Phong,11257,commune,Hai Hung
+31,municipality,Hai Phong,11284,commune,Nam Thanh Mien
+31,municipality,Hai Phong,11311,ward,Hong Bang
+31,municipality,Hai Phong,11329,ward,Ngo Quyen
+31,municipality,Hai Phong,11359,ward,Gia Vien
+31,municipality,Hai Phong,11383,ward,Le Chan
+31,municipality,Hai Phong,11407,ward,An Bien
+31,municipality,Hai Phong,11411,ward,Dong Hai
+31,municipality,Hai Phong,11413,ward,Hai An
+31,municipality,Hai Phong,11443,ward,Kien An
+31,municipality,Hai Phong,11446,ward,Phu Lien
+31,municipality,Hai Phong,11455,ward,Do Son
+31,municipality,Hai Phong,11473,ward,Bach Dang
+31,municipality,Hai Phong,11488,ward,Luu Kiem
+31,municipality,Hai Phong,11503,commune,Viet Khe
+31,municipality,Hai Phong,11506,ward,Le Ich Moc
+31,municipality,Hai Phong,11533,ward,Hoa Binh
+31,municipality,Hai Phong,11542,ward,Nam Trieu
+31,municipality,Hai Phong,11557,ward,Thien Huong
+31,municipality,Hai Phong,11560,ward,Thuy Nguyen
+31,municipality,Hai Phong,11581,ward,An Duong
+31,municipality,Hai Phong,11593,ward,An Phong
+31,municipality,Hai Phong,11602,ward,Hong An
+31,municipality,Hai Phong,11617,ward,An Hai
+31,municipality,Hai Phong,11629,commune,An Lao
+31,municipality,Hai Phong,11635,commune,An Truong
+31,municipality,Hai Phong,11647,commune,An Quang
+31,municipality,Hai Phong,11668,commune,An Khanh
+31,municipality,Hai Phong,11674,commune,An Hung
+31,municipality,Hai Phong,11680,commune,Kien Thuy
+31,municipality,Hai Phong,11689,ward,Hung Dao
+31,municipality,Hai Phong,11692,ward,Duong Kinh
+31,municipality,Hai Phong,11713,commune,Nghi Duong
+31,municipality,Hai Phong,11725,commune,Kien Minh
+31,municipality,Hai Phong,11728,commune,Kien Hung
+31,municipality,Hai Phong,11737,ward,Nam Do Son
+31,municipality,Hai Phong,11749,commune,Kien Hai
+31,municipality,Hai Phong,11755,commune,Tien Lang
+31,municipality,Hai Phong,11761,commune,Quyet Thang
+31,municipality,Hai Phong,11779,commune,Tan Minh
+31,municipality,Hai Phong,11791,commune,Tien Minh
+31,municipality,Hai Phong,11806,commune,Chan Hung
+31,municipality,Hai Phong,11809,commune,Hung Thang
+31,municipality,Hai Phong,11824,commune,Vinh Bao
+31,municipality,Hai Phong,11836,commune,Vinh Thinh
+31,municipality,Hai Phong,11842,commune,Vinh Thuan
+31,municipality,Hai Phong,11848,commune,Vinh Hoa
+31,municipality,Hai Phong,11875,commune,Vinh Hai
+31,municipality,Hai Phong,11887,commune,Vinh Am
+31,municipality,Hai Phong,11911,commune,Nguyen Binh Khiem
+31,municipality,Hai Phong,11914,special_zone,Cat Hai
+31,municipality,Hai Phong,11948,special_zone,Bach Long Vi
+33,province,Hung Yen,11953,ward,Pho Hien
+33,province,Hung Yen,11977,commune,Tan Hung
+33,province,Hung Yen,11980,ward,Hong Chau
+33,province,Hung Yen,11983,ward,Son Nam
+33,province,Hung Yen,11992,commune,Lac Dao
+33,province,Hung Yen,11995,commune,Dai Dong
+33,province,Hung Yen,12004,commune,Nhu Quynh
+33,province,Hung Yen,12019,commune,Van Giang
+33,province,Hung Yen,12025,commune,Phung Cong
+33,province,Hung Yen,12031,commune,Nghia Tru
+33,province,Hung Yen,12049,commune,Me So
+33,province,Hung Yen,12064,commune,Nguyen Van Linh
+33,province,Hung Yen,12070,commune,Hoan Long
+33,province,Hung Yen,12073,commune,Yen My
+33,province,Hung Yen,12091,commune,Viet Yen
+33,province,Hung Yen,12103,ward,My Hao
+33,province,Hung Yen,12127,ward,Thuong Hong
+33,province,Hung Yen,12133,ward,Duong Hao
+33,province,Hung Yen,12142,commune,An Thi
+33,province,Hung Yen,12148,commune,Pham Ngu Lao
+33,province,Hung Yen,12166,commune,Xuan Truc
+33,province,Hung Yen,12184,commune,Nguyen Trai
+33,province,Hung Yen,12196,commune,Hong Quang
+33,province,Hung Yen,12205,commune,Khoai Chau
+33,province,Hung Yen,12223,commune,Trieu Viet Vuong
+33,province,Hung Yen,12238,commune,Viet Tien
+33,province,Hung Yen,12247,commune,Chau Ninh
+33,province,Hung Yen,12271,commune,Chi Minh
+33,province,Hung Yen,12280,commune,Luong Bang
+33,province,Hung Yen,12286,commune,Nghia Dan
+33,province,Hung Yen,12313,commune,Duc Hop
+33,province,Hung Yen,12322,commune,Hiep Cuong
+33,province,Hung Yen,12337,commune,Hoang Hoa Tham
+33,province,Hung Yen,12361,commune,Tien Hoa
+33,province,Hung Yen,12364,commune,Tien Lu
+33,province,Hung Yen,12391,commune,Quang Hung
+33,province,Hung Yen,12406,commune,Doan Dao
+33,province,Hung Yen,12424,commune,Tien Tien
+33,province,Hung Yen,12427,commune,Tong Tran
+33,province,Hung Yen,12452,ward,Tran Hung Dao
+33,province,Hung Yen,12454,ward,Tran Lam
+33,province,Hung Yen,12466,ward,Vu Phuc
+33,province,Hung Yen,12472,commune,Quynh Phu
+33,province,Hung Yen,12499,commune,A Sao
+33,province,Hung Yen,12511,commune,Minh Tho
+33,province,Hung Yen,12517,commune,Ngoc Lam
+33,province,Hung Yen,12523,commune,Phu Duc
+33,province,Hung Yen,12526,commune,Dong Bang
+33,province,Hung Yen,12532,commune,Nguyen Du
+33,province,Hung Yen,12577,commune,Quynh An
+33,province,Hung Yen,12583,commune,Tan Tien
+33,province,Hung Yen,12586,commune,Hung Ha
+33,province,Hung Yen,12595,commune,Ngu Thien
+33,province,Hung Yen,12613,commune,Long Hung
+33,province,Hung Yen,12619,commune,Dien Ha
+33,province,Hung Yen,12631,commune,Than Khe
+33,province,Hung Yen,12634,commune,Tien La
+33,province,Hung Yen,12676,commune,Le Quy Don
+33,province,Hung Yen,12685,commune,Hong Minh
+33,province,Hung Yen,12688,commune,Dong Hung
+33,province,Hung Yen,12694,commune,Bac Dong Hung
+33,province,Hung Yen,12700,commune,Bac Tien Hung
+33,province,Hung Yen,12736,commune,Dong Tien Hung
+33,province,Hung Yen,12745,commune,Bac Dong Quan
+33,province,Hung Yen,12754,commune,Tien Hung
+33,province,Hung Yen,12763,commune,Nam Tien Hung
+33,province,Hung Yen,12775,commune,Nam Dong Hung
+33,province,Hung Yen,12793,commune,Dong Quan
+33,province,Hung Yen,12817,ward,Tra Ly
+33,province,Hung Yen,12826,commune,Thai Thuy
+33,province,Hung Yen,12850,commune,Tay Thuy Anh
+33,province,Hung Yen,12859,commune,Bac Thuy Anh
+33,province,Hung Yen,12862,commune,Dong Thuy Anh
+33,province,Hung Yen,12865,commune,Thuy Anh
+33,province,Hung Yen,12904,commune,Nam Thuy Anh
+33,province,Hung Yen,12916,commune,Bac Thai Ninh
+33,province,Hung Yen,12919,commune,Tay Thai Ninh
+33,province,Hung Yen,12922,commune,Thai Ninh
+33,province,Hung Yen,12943,commune,Dong Thai Ninh
+33,province,Hung Yen,12961,commune,Nam Thai Ninh
+33,province,Hung Yen,12970,commune,Tien Hai
+33,province,Hung Yen,12988,commune,Dong Tien Hai
+33,province,Hung Yen,13003,commune,Dong Chau
+33,province,Hung Yen,13021,commune,Ai Quoc
+33,province,Hung Yen,13039,commune,Tay Tien Hai
+33,province,Hung Yen,13057,commune,Nam Cuong
+33,province,Hung Yen,13063,commune,Nam Tien Hai
+33,province,Hung Yen,13066,commune,Hung Phu
+33,province,Hung Yen,13075,commune,Kien Xuong
+33,province,Hung Yen,13093,commune,Tra Giang
+33,province,Hung Yen,13096,commune,Binh Nguyen
+33,province,Hung Yen,13120,commune,Le Loi
+33,province,Hung Yen,13132,commune,Quang Lich
+33,province,Hung Yen,13141,commune,Vu Quy
+33,province,Hung Yen,13159,commune,Hong Vu
+33,province,Hung Yen,13183,commune,Binh Thanh
+33,province,Hung Yen,13186,commune,Binh Dinh
+33,province,Hung Yen,13192,commune,Vu Thu
+33,province,Hung Yen,13219,commune,Van Xuan
+33,province,Hung Yen,13222,commune,Thu Tri
+33,province,Hung Yen,13225,ward,Thai Binh
+33,province,Hung Yen,13246,commune,Tan Thuan
+33,province,Hung Yen,13264,commune,Thu Vu
+33,province,Hung Yen,13279,commune,Vu Tien
+37,province,Ninh Binh,13285,ward,Phu Ly
+37,province,Ninh Binh,13291,ward,Phu Van
+37,province,Ninh Binh,13318,ward,Chau Son
+37,province,Ninh Binh,13324,ward,Duy Tien
+37,province,Ninh Binh,13330,ward,Duy Tan
+37,province,Ninh Binh,13336,ward,Duy Ha
+37,province,Ninh Binh,13348,ward,Dong Van
+37,province,Ninh Binh,13363,ward,Tien Son
+37,province,Ninh Binh,13366,ward,Ha Nam
+37,province,Ninh Binh,13384,ward,Kim Bang
+37,province,Ninh Binh,13393,ward,Le Ho
+37,province,Ninh Binh,13396,ward,Nguyen Uy
+37,province,Ninh Binh,13402,ward,Kim Thanh
+37,province,Ninh Binh,13420,ward,Tam Chuc
+37,province,Ninh Binh,13435,ward,Ly Thuong Kiet
+37,province,Ninh Binh,13444,ward,Liem Tuyen
+37,province,Ninh Binh,13456,commune,Liem Ha
+37,province,Ninh Binh,13474,commune,Tan Thanh
+37,province,Ninh Binh,13483,commune,Thanh Binh
+37,province,Ninh Binh,13489,commune,Thanh Lam
+37,province,Ninh Binh,13495,commune,Thanh Liem
+37,province,Ninh Binh,13501,commune,Binh My
+37,province,Ninh Binh,13504,commune,Binh Luc
+37,province,Ninh Binh,13531,commune,Binh Giang
+37,province,Ninh Binh,13540,commune,Binh An
+37,province,Ninh Binh,13558,commune,Binh Son
+37,province,Ninh Binh,13573,commune,Ly Nhan
+37,province,Ninh Binh,13579,commune,Bac Ly
+37,province,Ninh Binh,13591,commune,Nam Xang
+37,province,Ninh Binh,13594,commune,Tran Thuong
+37,province,Ninh Binh,13597,commune,Vinh Tru
+37,province,Ninh Binh,13609,commune,Nhan Ha
+37,province,Ninh Binh,13627,commune,Nam Ly
+37,province,Ninh Binh,13669,ward,Nam Dinh
+37,province,Ninh Binh,13684,ward,Thien Truong
+37,province,Ninh Binh,13693,ward,Dong A
+37,province,Ninh Binh,13699,ward,Thanh Nam
+37,province,Ninh Binh,13708,ward,My Loc
+37,province,Ninh Binh,13741,commune,Vu Ban
+37,province,Ninh Binh,13750,commune,Minh Tan
+37,province,Ninh Binh,13753,commune,Hien Khanh
+37,province,Ninh Binh,13777,ward,Truong Thi
+37,province,Ninh Binh,13786,commune,Lien Minh
+37,province,Ninh Binh,13795,commune,Y Yen
+37,province,Ninh Binh,13807,commune,Tan Minh
+37,province,Ninh Binh,13822,commune,Phong Doanh
+37,province,Ninh Binh,13834,commune,Vu Duong
+37,province,Ninh Binh,13864,commune,Van Thang
+37,province,Ninh Binh,13870,commune,Yen Cuong
+37,province,Ninh Binh,13879,commune,Yen Dong
+37,province,Ninh Binh,13891,commune,Nghia Hung
+37,province,Ninh Binh,13894,commune,Rang Dong
+37,province,Ninh Binh,13900,commune,Dong Thinh
+37,province,Ninh Binh,13918,commune,Nghia Son
+37,province,Ninh Binh,13927,commune,Hong Phong
+37,province,Ninh Binh,13939,commune,Quy Nhat
+37,province,Ninh Binh,13957,commune,Nghia Lam
+37,province,Ninh Binh,13966,commune,Nam Truc
+37,province,Ninh Binh,13972,ward,Vi Khe
+37,province,Ninh Binh,13984,ward,Hong Quang
+37,province,Ninh Binh,13987,commune,Nam Hong
+37,province,Ninh Binh,14005,commune,Nam Ninh
+37,province,Ninh Binh,14011,commune,Nam Minh
+37,province,Ninh Binh,14014,commune,Nam Dong
+37,province,Ninh Binh,14026,commune,Co Le
+37,province,Ninh Binh,14038,commune,Ninh Giang
+37,province,Ninh Binh,14053,commune,Truc Ninh
+37,province,Ninh Binh,14056,commune,Cat Thanh
+37,province,Ninh Binh,14062,commune,Quang Hung
+37,province,Ninh Binh,14071,commune,Minh Thai
+37,province,Ninh Binh,14077,commune,Ninh Cuong
+37,province,Ninh Binh,14089,commune,Xuan Truong
+37,province,Ninh Binh,14095,commune,Xuan Hong
+37,province,Ninh Binh,14104,commune,Xuan Giang
+37,province,Ninh Binh,14122,commune,Xuan Hung
+37,province,Ninh Binh,14161,commune,Giao Minh
+37,province,Ninh Binh,14167,commune,Giao Thuy
+37,province,Ninh Binh,14179,commune,Giao Hung
+37,province,Ninh Binh,14182,commune,Giao Hoa
+37,province,Ninh Binh,14194,commune,Giao Binh
+37,province,Ninh Binh,14203,commune,Giao Phuc
+37,province,Ninh Binh,14212,commune,Giao Ninh
+37,province,Ninh Binh,14215,commune,Hai Hau
+37,province,Ninh Binh,14218,commune,Hai Tien
+37,province,Ninh Binh,14221,commune,Hai Thinh
+37,province,Ninh Binh,14236,commune,Hai Anh
+37,province,Ninh Binh,14248,commune,Hai Hung
+37,province,Ninh Binh,14281,commune,Hai An
+37,province,Ninh Binh,14287,commune,Hai Quang
+37,province,Ninh Binh,14308,commune,Hai Xuan
+37,province,Ninh Binh,14329,ward,Hoa Lu
+37,province,Ninh Binh,14359,ward,Nam Hoa Lu
+37,province,Ninh Binh,14362,ward,Tam Diep
+37,province,Ninh Binh,14365,ward,Trung Son
+37,province,Ninh Binh,14371,ward,Yen Son
+37,province,Ninh Binh,14389,commune,Gia Lam
+37,province,Ninh Binh,14401,commune,Gia Tuong
+37,province,Ninh Binh,14404,commune,Cuc Phuong
+37,province,Ninh Binh,14407,commune,Phu Son
+37,province,Ninh Binh,14428,commune,Nho Quan
+37,province,Ninh Binh,14434,commune,Thanh Son
+37,province,Ninh Binh,14452,commune,Quynh Luu
+37,province,Ninh Binh,14458,commune,Phu Long
+37,province,Ninh Binh,14464,commune,Gia Vien
+37,province,Ninh Binh,14482,commune,Gia Hung
+37,province,Ninh Binh,14488,commune,Gia Van
+37,province,Ninh Binh,14494,commune,Gia Tran
+37,province,Ninh Binh,14500,commune,Dai Hoang
+37,province,Ninh Binh,14524,commune,Gia Phong
+37,province,Ninh Binh,14533,ward,Tay Hoa Lu
+37,province,Ninh Binh,14560,commune,Yen Khanh
+37,province,Ninh Binh,14563,commune,Khanh Thien
+37,province,Ninh Binh,14566,ward,Dong Hoa Lu
+37,province,Ninh Binh,14608,commune,Khanh Trung
+37,province,Ninh Binh,14611,commune,Khanh Nhac
+37,province,Ninh Binh,14614,commune,Khanh Hoi
+37,province,Ninh Binh,14620,commune,Phat Diem
+37,province,Ninh Binh,14623,commune,Binh Minh
+37,province,Ninh Binh,14638,commune,Kim Son
+37,province,Ninh Binh,14647,commune,Quang Thien
+37,province,Ninh Binh,14653,commune,Chat Binh
+37,province,Ninh Binh,14674,commune,Lai Thanh
+37,province,Ninh Binh,14677,commune,Dinh Hoa
+37,province,Ninh Binh,14698,commune,Kim Dong
+37,province,Ninh Binh,14701,commune,Yen Mo
+37,province,Ninh Binh,14725,ward,Yen Thang
+37,province,Ninh Binh,14728,commune,Yen Tu
+37,province,Ninh Binh,14743,commune,Yen Mac
+37,province,Ninh Binh,14746,commune,Dong Thai
+38,province,Thanh Hoa,14758,ward,Ham Rong
+38,province,Thanh Hoa,14797,ward,Hac Thanh
+38,province,Thanh Hoa,14812,ward,Bim Son
+38,province,Thanh Hoa,14818,ward,Quang Trung
+38,province,Thanh Hoa,14845,commune,Muong Lat
+38,province,Thanh Hoa,14848,commune,Tam Chung
+38,province,Thanh Hoa,14854,commune,Muong Ly
+38,province,Thanh Hoa,14857,commune,Trung Ly
+38,province,Thanh Hoa,14860,commune,Quang Chieu
+38,province,Thanh Hoa,14863,commune,Pu Nhi
+38,province,Thanh Hoa,14864,commune,Nhi Son
+38,province,Thanh Hoa,14866,commune,Muong Chanh
+38,province,Thanh Hoa,14869,commune,Hoi Xuan
+38,province,Thanh Hoa,14872,commune,Trung Thanh
+38,province,Thanh Hoa,14875,commune,Trung Son
+38,province,Thanh Hoa,14878,commune,Phu Le
+38,province,Thanh Hoa,14890,commune,Phu Xuan
+38,province,Thanh Hoa,14896,commune,Hien Kiet
+38,province,Thanh Hoa,14902,commune,Nam Xuan
+38,province,Thanh Hoa,14908,commune,Thien Phu
+38,province,Thanh Hoa,14923,commune,Ba Thuoc
+38,province,Thanh Hoa,14932,commune,Dien Quang
+38,province,Thanh Hoa,14950,commune,Dien Lu
+38,province,Thanh Hoa,14953,commune,Quy Luong
+38,province,Thanh Hoa,14956,commune,Pu Luong
+38,province,Thanh Hoa,14959,commune,Co Lung
+38,province,Thanh Hoa,14974,commune,Van Nho
+38,province,Thanh Hoa,14980,commune,Thiet Ong
+38,province,Thanh Hoa,15001,commune,Trung Ha
+38,province,Thanh Hoa,15007,commune,Tam Thanh
+38,province,Thanh Hoa,15010,commune,Son Thuy
+38,province,Thanh Hoa,15013,commune,Na Meo
+38,province,Thanh Hoa,15016,commune,Quan Son
+38,province,Thanh Hoa,15019,commune,Tam Lu
+38,province,Thanh Hoa,15022,commune,Son Dien
+38,province,Thanh Hoa,15025,commune,Muong Min
+38,province,Thanh Hoa,15031,commune,Yen Khuong
+38,province,Thanh Hoa,15034,commune,Yen Thang
+38,province,Thanh Hoa,15043,commune,Giao An
+38,province,Thanh Hoa,15049,commune,Van Phu
+38,province,Thanh Hoa,15055,commune,Linh Son
+38,province,Thanh Hoa,15058,commune,Dong Luong
+38,province,Thanh Hoa,15061,commune,Ngoc Lac
+38,province,Thanh Hoa,15085,commune,Thach Lap
+38,province,Thanh Hoa,15091,commune,Ngoc Lien
+38,province,Thanh Hoa,15106,commune,Nguyet An
+38,province,Thanh Hoa,15112,commune,Kien Tho
+38,province,Thanh Hoa,15124,commune,Minh Son
+38,province,Thanh Hoa,15127,commune,Cam Thuy
+38,province,Thanh Hoa,15142,commune,Cam Thach
+38,province,Thanh Hoa,15148,commune,Cam Tu
+38,province,Thanh Hoa,15163,commune,Cam Van
+38,province,Thanh Hoa,15178,commune,Cam Tan
+38,province,Thanh Hoa,15187,commune,Kim Tan
+38,province,Thanh Hoa,15190,commune,Van Du
+38,province,Thanh Hoa,15199,commune,Thach Quang
+38,province,Thanh Hoa,15211,commune,Thach Binh
+38,province,Thanh Hoa,15229,commune,Thanh Vinh
+38,province,Thanh Hoa,15250,commune,Ngoc Trao
+38,province,Thanh Hoa,15271,commune,Ha Trung
+38,province,Thanh Hoa,15274,commune,Ha Long
+38,province,Thanh Hoa,15286,commune,Hoat Giang
+38,province,Thanh Hoa,15298,commune,Linh Toai
+38,province,Thanh Hoa,15316,commune,Tong Son
+38,province,Thanh Hoa,15349,commune,Vinh Loc
+38,province,Thanh Hoa,15361,commune,Tay Do
+38,province,Thanh Hoa,15382,commune,Bien Thuong
+38,province,Thanh Hoa,15409,commune,Yen Phu
+38,province,Thanh Hoa,15412,commune,Quy Loc
+38,province,Thanh Hoa,15421,commune,Yen Truong
+38,province,Thanh Hoa,15442,commune,Yen Ninh
+38,province,Thanh Hoa,15448,commune,Dinh Hoa
+38,province,Thanh Hoa,15457,commune,Dinh Tan
+38,province,Thanh Hoa,15469,commune,Yen Dinh
+38,province,Thanh Hoa,15499,commune,Tho Xuan
+38,province,Thanh Hoa,15505,commune,Tho Long
+38,province,Thanh Hoa,15520,commune,Xuan Hoa
+38,province,Thanh Hoa,15544,commune,Lam Son
+38,province,Thanh Hoa,15553,commune,Sao Vang
+38,province,Thanh Hoa,15568,commune,Tho Lap
+38,province,Thanh Hoa,15574,commune,Xuan Tin
+38,province,Thanh Hoa,15592,commune,Xuan Lap
+38,province,Thanh Hoa,15607,commune,Bat Mot
+38,province,Thanh Hoa,15610,commune,Yen Nhan
+38,province,Thanh Hoa,15622,commune,Van Xuan
+38,province,Thanh Hoa,15628,commune,Luong Son
+38,province,Thanh Hoa,15634,commune,Luan Thanh
+38,province,Thanh Hoa,15643,commune,Thang Loc
+38,province,Thanh Hoa,15646,commune,Thuong Xuan
+38,province,Thanh Hoa,15658,commune,Xuan Chinh
+38,province,Thanh Hoa,15661,commune,Tan Thanh
+38,province,Thanh Hoa,15664,commune,Trieu Son
+38,province,Thanh Hoa,15667,commune,Tho Binh
+38,province,Thanh Hoa,15682,commune,Hop Tien
+38,province,Thanh Hoa,15715,commune,Tan Ninh
+38,province,Thanh Hoa,15724,commune,Dong Tien
+38,province,Thanh Hoa,15754,commune,Tho Ngoc
+38,province,Thanh Hoa,15763,commune,Tho Phu
+38,province,Thanh Hoa,15766,commune,An Nong
+38,province,Thanh Hoa,15772,commune,Thieu Hoa
+38,province,Thanh Hoa,15778,commune,Thieu Tien
+38,province,Thanh Hoa,15796,commune,Thieu Quang
+38,province,Thanh Hoa,15820,commune,Thieu Toan
+38,province,Thanh Hoa,15835,commune,Thieu Trung
+38,province,Thanh Hoa,15853,ward,Dong Tien
+38,province,Thanh Hoa,15865,commune,Hoang Hoa
+38,province,Thanh Hoa,15880,commune,Hoang Giang
+38,province,Thanh Hoa,15889,commune,Hoang Phu
+38,province,Thanh Hoa,15910,commune,Hoang Son
+38,province,Thanh Hoa,15925,ward,Nguyet Vien
+38,province,Thanh Hoa,15961,commune,Hoang Loc
+38,province,Thanh Hoa,15976,commune,Hoang Chau
+38,province,Thanh Hoa,15991,commune,Hoang Tien
+38,province,Thanh Hoa,16000,commune,Hoang Thanh
+38,province,Thanh Hoa,16012,commune,Hau Loc
+38,province,Thanh Hoa,16021,commune,Trieu Loc
+38,province,Thanh Hoa,16033,commune,Dong Thanh
+38,province,Thanh Hoa,16072,commune,Hoa Loc
+38,province,Thanh Hoa,16078,commune,Van Loc
+38,province,Thanh Hoa,16093,commune,Nga Son
+38,province,Thanh Hoa,16108,commune,Tan Tien
+38,province,Thanh Hoa,16114,commune,Nga Thang
+38,province,Thanh Hoa,16138,commune,Ho Vuong
+38,province,Thanh Hoa,16144,commune,Nga An
+38,province,Thanh Hoa,16171,commune,Ba Dinh
+38,province,Thanh Hoa,16174,commune,Nhu Xuan
+38,province,Thanh Hoa,16177,commune,Xuan Binh
+38,province,Thanh Hoa,16186,commune,Hoa Quy
+38,province,Thanh Hoa,16213,commune,Thanh Phong
+38,province,Thanh Hoa,16222,commune,Thanh Quan
+38,province,Thanh Hoa,16225,commune,Thuong Ninh
+38,province,Thanh Hoa,16228,commune,Nhu Thanh
+38,province,Thanh Hoa,16234,commune,Xuan Du
+38,province,Thanh Hoa,16249,commune,Mau Lam
+38,province,Thanh Hoa,16258,commune,Xuan Thai
+38,province,Thanh Hoa,16264,commune,Yen Tho
+38,province,Thanh Hoa,16273,commune,Thanh Ky
+38,province,Thanh Hoa,16279,commune,Nong Cong
+38,province,Thanh Hoa,16297,commune,Trung Chinh
+38,province,Thanh Hoa,16309,commune,Thang Loi
+38,province,Thanh Hoa,16342,commune,Thang Binh
+38,province,Thanh Hoa,16348,commune,Truong Van
+38,province,Thanh Hoa,16363,commune,Tuong Linh
+38,province,Thanh Hoa,16369,commune,Cong Chinh
+38,province,Thanh Hoa,16378,ward,Dong Son
+38,province,Thanh Hoa,16417,ward,Dong Quang
+38,province,Thanh Hoa,16438,commune,Luu Ve
+38,province,Thanh Hoa,16480,commune,Quang Yen
+38,province,Thanh Hoa,16489,commune,Quang Chinh
+38,province,Thanh Hoa,16498,commune,Quang Ngoc
+38,province,Thanh Hoa,16516,ward,Nam Sam Son
+38,province,Thanh Hoa,16522,ward,Quang Phu
+38,province,Thanh Hoa,16531,ward,Sam Son
+38,province,Thanh Hoa,16540,commune,Quang Ninh
+38,province,Thanh Hoa,16543,commune,Quang Binh
+38,province,Thanh Hoa,16549,commune,Tien Trang
+38,province,Thanh Hoa,16561,ward,Tinh Gia
+38,province,Thanh Hoa,16576,ward,Ngoc Son
+38,province,Thanh Hoa,16591,commune,Cac Son
+38,province,Thanh Hoa,16594,ward,Tan Dan
+38,province,Thanh Hoa,16597,ward,Hai Linh
+38,province,Thanh Hoa,16609,ward,Dao Duy Tu
+38,province,Thanh Hoa,16624,ward,Truc Lam
+38,province,Thanh Hoa,16636,commune,Truong Lam
+38,province,Thanh Hoa,16645,ward,Hai Binh
+38,province,Thanh Hoa,16654,ward,Nghi Son
+40,province,Nghe An,16681,ward,Thanh Vinh
+40,province,Nghe An,16690,ward,Truong Vinh
+40,province,Nghe An,16702,ward,Vinh Phu
+40,province,Nghe An,16708,ward,Vinh Loc
+40,province,Nghe An,16732,ward,Cua Lo
+40,province,Nghe An,16738,commune,Que Phong
+40,province,Nghe An,16744,commune,Thong Thu
+40,province,Nghe An,16750,commune,Tien Phong
+40,province,Nghe An,16756,commune,Tri Le
+40,province,Nghe An,16774,commune,Muong Quang
+40,province,Nghe An,16777,commune,Quy Chau
+40,province,Nghe An,16792,commune,Chau Tien
+40,province,Nghe An,16801,commune,Hung Chan
+40,province,Nghe An,16804,commune,Chau Binh
+40,province,Nghe An,16813,commune,Muong Xen
+40,province,Nghe An,16816,commune,My Ly
+40,province,Nghe An,16819,commune,Bac Ly
+40,province,Nghe An,16822,commune,Keng Du
+40,province,Nghe An,16828,commune,Huoi Tu
+40,province,Nghe An,16831,commune,Muong Long
+40,province,Nghe An,16834,commune,Na Loi
+40,province,Nghe An,16837,commune,Nam Can
+40,province,Nghe An,16849,commune,Huu Kiem
+40,province,Nghe An,16855,commune,Chieu Luu
+40,province,Nghe An,16858,commune,Muong Tip
+40,province,Nghe An,16870,commune,Na Ngoi
+40,province,Nghe An,16876,commune,Tuong Duong
+40,province,Nghe An,16882,commune,Nhon Mai
+40,province,Nghe An,16885,commune,Huu Khuong
+40,province,Nghe An,16903,commune,Nga My
+40,province,Nghe An,16906,commune,Luong Minh
+40,province,Nghe An,16909,commune,Yen Hoa
+40,province,Nghe An,16912,commune,Yen Na
+40,province,Nghe An,16933,commune,Tam Quang
+40,province,Nghe An,16936,commune,Tam Thai
+40,province,Nghe An,16939,ward,Thai Hoa
+40,province,Nghe An,16941,commune,Nghia Dan
+40,province,Nghe An,16951,commune,Nghia Lam
+40,province,Nghe An,16969,commune,Nghia Tho
+40,province,Nghe An,16972,commune,Nghia Hung
+40,province,Nghe An,16975,commune,Nghia Mai
+40,province,Nghe An,17011,ward,Tay Hieu
+40,province,Nghe An,17017,commune,Dong Hieu
+40,province,Nghe An,17029,commune,Nghia Loc
+40,province,Nghe An,17032,commune,Nghia Khanh
+40,province,Nghe An,17035,commune,Quy Hop
+40,province,Nghe An,17044,commune,Chau Hong
+40,province,Nghe An,17056,commune,Chau Loc
+40,province,Nghe An,17059,commune,Tam Hop
+40,province,Nghe An,17071,commune,Minh Hop
+40,province,Nghe An,17077,commune,Muong Ham
+40,province,Nghe An,17089,commune,Muong Chong
+40,province,Nghe An,17110,ward,Hoang Mai
+40,province,Nghe An,17125,ward,Quynh Mai
+40,province,Nghe An,17128,ward,Tan Mai
+40,province,Nghe An,17143,commune,Quynh Van
+40,province,Nghe An,17149,commune,Quynh Tam
+40,province,Nghe An,17170,commune,Quynh Son
+40,province,Nghe An,17176,commune,Quynh Anh
+40,province,Nghe An,17179,commune,Quynh Luu
+40,province,Nghe An,17212,commune,Quynh Phu
+40,province,Nghe An,17224,commune,Quynh Thang
+40,province,Nghe An,17230,commune,Binh Chuan
+40,province,Nghe An,17239,commune,Mau Thach
+40,province,Nghe An,17242,commune,Cam Phuc
+40,province,Nghe An,17248,commune,Chau Khe
+40,province,Nghe An,17254,commune,Con Cuong
+40,province,Nghe An,17263,commune,Mon Son
+40,province,Nghe An,17266,commune,Tan Ky
+40,province,Nghe An,17272,commune,Tan Phu
+40,province,Nghe An,17278,commune,Giai Xuan
+40,province,Nghe An,17284,commune,Nghia Dong
+40,province,Nghe An,17287,commune,Tien Dong
+40,province,Nghe An,17305,commune,Tan An
+40,province,Nghe An,17326,commune,Nghia Hanh
+40,province,Nghe An,17329,commune,Anh Son
+40,province,Nghe An,17335,commune,Thanh Binh Tho
+40,province,Nghe An,17344,commune,Nhan Hoa
+40,province,Nghe An,17357,commune,Vinh Tuong
+40,province,Nghe An,17365,commune,Anh Son Dong
+40,province,Nghe An,17380,commune,Yen Xuan
+40,province,Nghe An,17395,commune,Hung Chau
+40,province,Nghe An,17416,commune,Duc Chau
+40,province,Nghe An,17419,commune,Hai Chau
+40,province,Nghe An,17443,commune,Quang Chau
+40,province,Nghe An,17464,commune,Dien Chau
+40,province,Nghe An,17476,commune,Minh Chau
+40,province,Nghe An,17479,commune,An Chau
+40,province,Nghe An,17488,commune,Tan Chau
+40,province,Nghe An,17506,commune,Yen Thanh
+40,province,Nghe An,17515,commune,Binh Minh
+40,province,Nghe An,17521,commune,Quang Dong
+40,province,Nghe An,17524,commune,Giai Lac
+40,province,Nghe An,17530,commune,Dong Thanh
+40,province,Nghe An,17560,commune,Van Du
+40,province,Nghe An,17569,commune,Quan Thanh
+40,province,Nghe An,17605,commune,Hop Minh
+40,province,Nghe An,17611,commune,Van Tu
+40,province,Nghe An,17623,commune,Bach Ngoc
+40,province,Nghe An,17641,commune,Luong Son
+40,province,Nghe An,17662,commune,Do Luong
+40,province,Nghe An,17677,commune,Van Hien
+40,province,Nghe An,17689,commune,Thuan Trung
+40,province,Nghe An,17707,commune,Bach Ha
+40,province,Nghe An,17713,commune,Dai Dong
+40,province,Nghe An,17722,commune,Hanh Lam
+40,province,Nghe An,17728,commune,Cat Ngan
+40,province,Nghe An,17743,commune,Tam Dong
+40,province,Nghe An,17759,commune,Son Lam
+40,province,Nghe An,17770,commune,Hoa Quan
+40,province,Nghe An,17779,commune,Xuan Lam
+40,province,Nghe An,17791,commune,Kim Bang
+40,province,Nghe An,17818,commune,Bich Hao
+40,province,Nghe An,17827,commune,Nghi Loc
+40,province,Nghe An,17833,commune,Hai Loc
+40,province,Nghe An,17842,commune,Than Linh
+40,province,Nghe An,17854,commune,Van Kieu
+40,province,Nghe An,17857,commune,Phuc Loc
+40,province,Nghe An,17866,commune,Trung Loc
+40,province,Nghe An,17878,commune,Dong Loc
+40,province,Nghe An,17920,ward,Vinh Hung
+40,province,Nghe An,17935,commune,Nam Dan
+40,province,Nghe An,17944,commune,Dai Hue
+40,province,Nghe An,17950,commune,Van An
+40,province,Nghe An,17971,commune,Kim Lien
+40,province,Nghe An,17989,commune,Thien Nhan
+40,province,Nghe An,18001,commune,Hung Nguyen
+40,province,Nghe An,18007,commune,Yen Trung
+40,province,Nghe An,18028,commune,Hung Nguyen Nam
+40,province,Nghe An,18040,commune,Lam Thanh
+42,province,Ha Tinh,18073,ward,Thanh Sen
+42,province,Ha Tinh,18100,ward,Tran Phu
+42,province,Ha Tinh,18115,ward,Bac Hong Linh
+42,province,Ha Tinh,18118,ward,Nam Hong Linh
+42,province,Ha Tinh,18133,commune,Huong Son
+42,province,Ha Tinh,18160,commune,Son Hong
+42,province,Ha Tinh,18163,commune,Son Tien
+42,province,Ha Tinh,18172,commune,Son Tay
+42,province,Ha Tinh,18184,commune,Son Giang
+42,province,Ha Tinh,18196,commune,Son Kim 1
+42,province,Ha Tinh,18199,commune,Son Kim 2
+42,province,Ha Tinh,18202,commune,Tu My
+42,province,Ha Tinh,18223,commune,Kim Hoa
+42,province,Ha Tinh,18229,commune,Duc Tho
+42,province,Ha Tinh,18244,commune,Duc Minh
+42,province,Ha Tinh,18262,commune,Duc Quang
+42,province,Ha Tinh,18277,commune,Duc Thinh
+42,province,Ha Tinh,18304,commune,Duc Dong
+42,province,Ha Tinh,18313,commune,Vu Quang
+42,province,Ha Tinh,18322,commune,Mai Hoa
+42,province,Ha Tinh,18328,commune,Thuong Duc
+42,province,Ha Tinh,18352,commune,Nghi Xuan
+42,province,Ha Tinh,18364,commune,Dan Hai
+42,province,Ha Tinh,18373,commune,Tien Dien
+42,province,Ha Tinh,18394,commune,Co Dam
+42,province,Ha Tinh,18406,commune,Can Loc
+42,province,Ha Tinh,18409,commune,Hong Loc
+42,province,Ha Tinh,18418,commune,Tung Loc
+42,province,Ha Tinh,18436,commune,Truong Luu
+42,province,Ha Tinh,18466,commune,Gia Hanh
+42,province,Ha Tinh,18481,commune,Xuan Loc
+42,province,Ha Tinh,18484,commune,Dong Loc
+42,province,Ha Tinh,18496,commune,Huong Khe
+42,province,Ha Tinh,18502,commune,Ha Linh
+42,province,Ha Tinh,18523,commune,Huong Binh
+42,province,Ha Tinh,18532,commune,Huong Pho
+42,province,Ha Tinh,18544,commune,Huong Xuan
+42,province,Ha Tinh,18547,commune,Phuc Trach
+42,province,Ha Tinh,18550,commune,Huong Do
+42,province,Ha Tinh,18562,commune,Thach Ha
+42,province,Ha Tinh,18568,commune,Loc Ha
+42,province,Ha Tinh,18583,commune,Mai Phu
+42,province,Ha Tinh,18586,commune,Dong Kinh
+42,province,Ha Tinh,18601,commune,Viet Xuyen
+42,province,Ha Tinh,18604,commune,Thach Khe
+42,province,Ha Tinh,18619,commune,Dong Tien
+42,province,Ha Tinh,18628,commune,Thach Lac
+42,province,Ha Tinh,18634,commune,Toan Luu
+42,province,Ha Tinh,18652,ward,Ha Huy Tap
+42,province,Ha Tinh,18667,commune,Thach Xuan
+42,province,Ha Tinh,18673,commune,Cam Xuyen
+42,province,Ha Tinh,18676,commune,Thien Cam
+42,province,Ha Tinh,18682,commune,Yen Hoa
+42,province,Ha Tinh,18685,commune,Cam Binh
+42,province,Ha Tinh,18736,commune,Cam Hung
+42,province,Ha Tinh,18739,commune,Cam Due
+42,province,Ha Tinh,18742,commune,Cam Trung
+42,province,Ha Tinh,18748,commune,Cam Lac
+42,province,Ha Tinh,18754,ward,Song Tri
+42,province,Ha Tinh,18766,commune,Ky Xuan
+42,province,Ha Tinh,18775,commune,Ky Anh
+42,province,Ha Tinh,18781,ward,Hai Ninh
+42,province,Ha Tinh,18787,commune,Ky Van
+42,province,Ha Tinh,18790,commune,Ky Khang
+42,province,Ha Tinh,18814,commune,Ky Hoa
+42,province,Ha Tinh,18823,ward,Vung Ang
+42,province,Ha Tinh,18832,ward,Hoanh Son
+42,province,Ha Tinh,18838,commune,Ky Lac
+42,province,Ha Tinh,18844,commune,Ky Thuong
+44,province,Quang Tri,18859,ward,Dong Thuan
+44,province,Quang Tri,18871,ward,Dong Son
+44,province,Quang Tri,18880,ward,Dong Hoi
+44,province,Quang Tri,18901,commune,Minh Hoa
+44,province,Quang Tri,18904,commune,Dan Hoa
+44,province,Quang Tri,18919,commune,Tan Thanh
+44,province,Quang Tri,18922,commune,Kim Dien
+44,province,Quang Tri,18943,commune,Kim Phu
+44,province,Quang Tri,18949,commune,Dong Le
+44,province,Quang Tri,18952,commune,Tuyen Son
+44,province,Quang Tri,18958,commune,Tuyen Lam
+44,province,Quang Tri,18985,commune,Tuyen Phu
+44,province,Quang Tri,18991,commune,Tuyen Binh
+44,province,Quang Tri,18997,commune,Tuyen Hoa
+44,province,Quang Tri,19009,ward,Ba Don
+44,province,Quang Tri,19021,commune,Phu Trach
+44,province,Quang Tri,19030,commune,Trung Thuan
+44,province,Quang Tri,19033,commune,Hoa Trach
+44,province,Quang Tri,19051,commune,Tan Gianh
+44,province,Quang Tri,19057,commune,Quang Trach
+44,province,Quang Tri,19066,ward,Bac Gianh
+44,province,Quang Tri,19075,commune,Nam Ba Don
+44,province,Quang Tri,19093,commune,Nam Gianh
+44,province,Quang Tri,19111,commune,Hoan Lao
+44,province,Quang Tri,19126,commune,Bac Trach
+44,province,Quang Tri,19138,commune,Phong Nha
+44,province,Quang Tri,19141,commune,Bo Trach
+44,province,Quang Tri,19147,commune,Thuong Trach
+44,province,Quang Tri,19159,commune,Dong Trach
+44,province,Quang Tri,19198,commune,Nam Trach
+44,province,Quang Tri,19204,commune,Truong Son
+44,province,Quang Tri,19207,commune,Quang Ninh
+44,province,Quang Tri,19225,commune,Ninh Chau
+44,province,Quang Tri,19237,commune,Truong Ninh
+44,province,Quang Tri,19246,commune,Le Ninh
+44,province,Quang Tri,19249,commune,Le Thuy
+44,province,Quang Tri,19255,commune,Cam Hong
+44,province,Quang Tri,19288,commune,Sen Ngu
+44,province,Quang Tri,19291,commune,Tan My
+44,province,Quang Tri,19309,commune,Truong Phu
+44,province,Quang Tri,19318,commune,Kim Ngan
+44,province,Quang Tri,19333,ward,Dong Ha
+44,province,Quang Tri,19351,ward,Nam Dong Ha
+44,province,Quang Tri,19360,ward,Quang Tri
+44,province,Quang Tri,19363,commune,Vinh Linh
+44,province,Quang Tri,19366,commune,Ben Quan
+44,province,Quang Tri,19372,commune,Vinh Hoang
+44,province,Quang Tri,19405,commune,Vinh Thuy
+44,province,Quang Tri,19414,commune,Cua Tung
+44,province,Quang Tri,19429,commune,Khe Sanh
+44,province,Quang Tri,19432,commune,Lao Bao
+44,province,Quang Tri,19435,commune,Huong Lap
+44,province,Quang Tri,19441,commune,Huong Phung
+44,province,Quang Tri,19462,commune,Tan Lap
+44,province,Quang Tri,19483,commune,A Doi
+44,province,Quang Tri,19489,commune,Lia
+44,province,Quang Tri,19495,commune,Gio Linh
+44,province,Quang Tri,19496,commune,Cua Viet
+44,province,Quang Tri,19501,commune,Ben Hai
+44,province,Quang Tri,19537,commune,Con Tien
+44,province,Quang Tri,19555,commune,Huong Hiep
+44,province,Quang Tri,19564,commune,Dakrong
+44,province,Quang Tri,19567,commune,Ba Long
+44,province,Quang Tri,19588,commune,Ta Rut
+44,province,Quang Tri,19594,commune,La Lay
+44,province,Quang Tri,19597,commune,Cam Lo
+44,province,Quang Tri,19603,commune,Hieu Giang
+44,province,Quang Tri,19624,commune,Trieu Phong
+44,province,Quang Tri,19639,commune,Nam Cua Viet
+44,province,Quang Tri,19645,commune,Trieu Binh
+44,province,Quang Tri,19654,commune,Trieu Co
+44,province,Quang Tri,19669,commune,Ai Tu
+44,province,Quang Tri,19681,commune,Dien Sanh
+44,province,Quang Tri,19699,commune,Vinh Dinh
+44,province,Quang Tri,19702,commune,Hai Lang
+44,province,Quang Tri,19735,commune,Nam Hai Lang
+44,province,Quang Tri,19741,commune,My Thuy
+44,province,Quang Tri,19742,special_zone,Con Co
+46,municipality,Hue,19753,ward,Phu Xuan
+46,municipality,Hue,19774,ward,Kim Long
+46,municipality,Hue,19777,ward,Vy Da
+46,municipality,Hue,19789,ward,Thuan Hoa
+46,municipality,Hue,19804,ward,Huong An
+46,municipality,Hue,19813,ward,Thuy Xuan
+46,municipality,Hue,19815,ward,An Cuu
+46,municipality,Hue,19819,ward,Phong Dien
+46,municipality,Hue,19828,ward,Phong Phu
+46,municipality,Hue,19831,ward,Phong Dinh
+46,municipality,Hue,19858,ward,Phong Thai
+46,municipality,Hue,19867,commune,Quang Dien
+46,municipality,Hue,19873,ward,Phong Quang
+46,municipality,Hue,19885,commune,Dan Dien
+46,municipality,Hue,19900,ward,Thuan An
+46,municipality,Hue,19909,ward,Duong No
+46,municipality,Hue,19918,commune,Phu Ho
+46,municipality,Hue,19930,ward,My Thuong
+46,municipality,Hue,19942,commune,Phu Vang
+46,municipality,Hue,19945,commune,Phu Vinh
+46,municipality,Hue,19960,ward,Phu Bai
+46,municipality,Hue,19969,ward,Thanh Thuy
+46,municipality,Hue,19975,ward,Huong Thuy
+46,municipality,Hue,19996,ward,Huong Tra
+46,municipality,Hue,20014,ward,Hoa Chau
+46,municipality,Hue,20017,ward,Kim Tra
+46,municipality,Hue,20035,commune,Binh Dien
+46,municipality,Hue,20044,commune,A Luoi 2
+46,municipality,Hue,20050,commune,A Luoi 5
+46,municipality,Hue,20056,commune,A Luoi 1
+46,municipality,Hue,20071,commune,A Luoi 3
+46,municipality,Hue,20101,commune,A Luoi 4
+46,municipality,Hue,20107,commune,Phu Loc
+46,municipality,Hue,20122,commune,Vinh Loc
+46,municipality,Hue,20131,commune,Hung Loc
+46,municipality,Hue,20137,commune,Chan May - Lang Co
+46,municipality,Hue,20140,commune,Loc An
+46,municipality,Hue,20161,commune,Khe Tre
+46,municipality,Hue,20179,commune,Nam Dong
+46,municipality,Hue,20182,commune,Long Quang
+48,municipality,Da Nang,20194,ward,Hai Van
+48,municipality,Da Nang,20197,ward,Lien Chieu
+48,municipality,Da Nang,20200,ward,Hoa Khanh
+48,municipality,Da Nang,20209,ward,Thanh Khe
+48,municipality,Da Nang,20242,ward,Hai Chau
+48,municipality,Da Nang,20257,ward,Hoa Cuong
+48,municipality,Da Nang,20260,ward,Cam Le
+48,municipality,Da Nang,20263,ward,Son Tra
+48,municipality,Da Nang,20275,ward,An Hai
+48,municipality,Da Nang,20285,ward,Ngu Hanh Son
+48,municipality,Da Nang,20305,ward,An Khe
+48,municipality,Da Nang,20308,commune,Ba Na
+48,municipality,Da Nang,20314,ward,Hoa Xuan
+48,municipality,Da Nang,20320,commune,Hoa Vang
+48,municipality,Da Nang,20332,commune,Hoa Tien
+48,municipality,Da Nang,20333,special_zone,Hoang Sa
+48,municipality,Da Nang,20335,ward,Ban Thach
+48,municipality,Da Nang,20341,ward,Tam Ky
+48,municipality,Da Nang,20350,ward,Huong Tra
+48,municipality,Da Nang,20356,ward,Quang Phu
+48,municipality,Da Nang,20364,commune,Chien Dan
+48,municipality,Da Nang,20380,commune,Tay Ho
+48,municipality,Da Nang,20392,commune,Phu Ninh
+48,municipality,Da Nang,20401,ward,Hoi An Tay
+48,municipality,Da Nang,20410,ward,Hoi An
+48,municipality,Da Nang,20413,ward,Hoi An Dong
+48,municipality,Da Nang,20434,commune,Tan Hiep
+48,municipality,Da Nang,20443,commune,Hung Son
+48,municipality,Da Nang,20455,commune,Tay Giang
+48,municipality,Da Nang,20458,commune,Avuong
+48,municipality,Da Nang,20467,commune,Dong Giang
+48,municipality,Da Nang,20476,commune,Song Kon
+48,municipality,Da Nang,20485,commune,Song Vang
+48,municipality,Da Nang,20494,commune,Ben Hien
+48,municipality,Da Nang,20500,commune,Dai Loc
+48,municipality,Da Nang,20506,commune,Thuong Duc
+48,municipality,Da Nang,20515,commune,Ha Nha
+48,municipality,Da Nang,20539,commune,Vu Gia
+48,municipality,Da Nang,20542,commune,Phu Thuan
+48,municipality,Da Nang,20551,ward,Dien Ban
+48,municipality,Da Nang,20557,ward,Dien Ban Bac
+48,municipality,Da Nang,20569,commune,Dien Ban Tay
+48,municipality,Da Nang,20575,ward,An Thang
+48,municipality,Da Nang,20579,ward,Dien Ban Dong
+48,municipality,Da Nang,20587,commune,Go Noi
+48,municipality,Da Nang,20599,commune,Nam Phuoc
+48,municipality,Da Nang,20611,commune,Thu Bon
+48,municipality,Da Nang,20623,commune,Duy Xuyen
+48,municipality,Da Nang,20635,commune,Duy Nghia
+48,municipality,Da Nang,20641,commune,Que Son
+48,municipality,Da Nang,20650,commune,Xuan Phu
+48,municipality,Da Nang,20656,commune,Nong Son
+48,municipality,Da Nang,20662,commune,Que Son Trung
+48,municipality,Da Nang,20669,commune,Que Phuoc
+48,municipality,Da Nang,20695,commune,Thanh My
+48,municipality,Da Nang,20698,commune,La Ee
+48,municipality,Da Nang,20704,commune,La Dee
+48,municipality,Da Nang,20707,commune,Nam Giang
+48,municipality,Da Nang,20710,commune,Ben Giang
+48,municipality,Da Nang,20716,commune,Dac Pring
+48,municipality,Da Nang,20722,commune,Kham Duc
+48,municipality,Da Nang,20728,commune,Phuoc Hiep
+48,municipality,Da Nang,20734,commune,Phuoc Nang
+48,municipality,Da Nang,20740,commune,Phuoc Chanh
+48,municipality,Da Nang,20752,commune,Phuoc Thanh
+48,municipality,Da Nang,20767,commune,Viet An
+48,municipality,Da Nang,20770,commune,Phuoc Tra
+48,municipality,Da Nang,20779,commune,Hiep Duc
+48,municipality,Da Nang,20791,commune,Thang Binh
+48,municipality,Da Nang,20794,commune,Thang An
+48,municipality,Da Nang,20818,commune,Dong Duong
+48,municipality,Da Nang,20827,commune,Thang Phu
+48,municipality,Da Nang,20836,commune,Thang Truong
+48,municipality,Da Nang,20848,commune,Thang Dien
+48,municipality,Da Nang,20854,commune,Tien Phuoc
+48,municipality,Da Nang,20857,commune,Son Cam Ha
+48,municipality,Da Nang,20875,commune,Lanh Ngoc
+48,municipality,Da Nang,20878,commune,Thanh Binh
+48,municipality,Da Nang,20900,commune,Tra My
+48,municipality,Da Nang,20908,commune,Tra Lien
+48,municipality,Da Nang,20920,commune,Tra Doc
+48,municipality,Da Nang,20923,commune,Tra Tan
+48,municipality,Da Nang,20929,commune,Tra Giap
+48,municipality,Da Nang,20938,commune,Tra Leng
+48,municipality,Da Nang,20941,commune,Tra Tap
+48,municipality,Da Nang,20944,commune,Nam Tra My
+48,municipality,Da Nang,20950,commune,Tra Linh
+48,municipality,Da Nang,20959,commune,Tra Van
+48,municipality,Da Nang,20965,commune,Nui Thanh
+48,municipality,Da Nang,20971,commune,Tam Xuan
+48,municipality,Da Nang,20977,commune,Duc Phu
+48,municipality,Da Nang,20984,commune,Tam Anh
+48,municipality,Da Nang,20992,commune,Tam Hai
+48,municipality,Da Nang,21004,commune,Tam My
+51,province,Quang Ngai,21025,ward,Cam Thanh
+51,province,Quang Ngai,21028,ward,Nghia Lo
+51,province,Quang Ngai,21034,commune,An Phu
+51,province,Quang Ngai,21040,commune,Binh Son
+51,province,Quang Ngai,21061,commune,Van Tuong
+51,province,Quang Ngai,21085,commune,Binh Minh
+51,province,Quang Ngai,21100,commune,Binh Chuong
+51,province,Quang Ngai,21109,commune,Dong Son
+51,province,Quang Ngai,21115,commune,Tra Bong
+51,province,Quang Ngai,21124,commune,Thanh Bong
+51,province,Quang Ngai,21127,commune,Dong Tra Bong
+51,province,Quang Ngai,21136,commune,Ca Dam
+51,province,Quang Ngai,21154,commune,Tay Tra
+51,province,Quang Ngai,21157,commune,Tay Tra Bong
+51,province,Quang Ngai,21172,ward,Truong Quang Trong
+51,province,Quang Ngai,21181,commune,Tho Phong
+51,province,Quang Ngai,21196,commune,Truong Giang
+51,province,Quang Ngai,21205,commune,Ba Gia
+51,province,Quang Ngai,21211,commune,Tinh Khe
+51,province,Quang Ngai,21220,commune,Son Tinh
+51,province,Quang Ngai,21235,commune,Tu Nghia
+51,province,Quang Ngai,21238,commune,Ve Giang
+51,province,Quang Ngai,21244,commune,Tra Giang
+51,province,Quang Ngai,21250,commune,Nghia Giang
+51,province,Quang Ngai,21289,commune,Son Ha
+51,province,Quang Ngai,21292,commune,Son Ha
+51,province,Quang Ngai,21307,commune,Son Linh
+51,province,Quang Ngai,21319,commune,Son Thuy
+51,province,Quang Ngai,21325,commune,Son Ky
+51,province,Quang Ngai,21334,commune,Son Tay Thuong
+51,province,Quang Ngai,21340,commune,Son Tay
+51,province,Quang Ngai,21343,commune,Son Tay Ha
+51,province,Quang Ngai,21349,commune,Son Mai
+51,province,Quang Ngai,21361,commune,Minh Long
+51,province,Quang Ngai,21364,commune,Nghia Hanh
+51,province,Quang Ngai,21370,commune,Phuoc Giang
+51,province,Quang Ngai,21385,commune,Dinh Cuong
+51,province,Quang Ngai,21388,commune,Thien Tin
+51,province,Quang Ngai,21400,commune,Mo Duc
+51,province,Quang Ngai,21409,commune,Long Phung
+51,province,Quang Ngai,21421,commune,Mo Cay
+51,province,Quang Ngai,21433,commune,Lan Phong
+51,province,Quang Ngai,21439,ward,Duc Pho
+51,province,Quang Ngai,21451,ward,Tra Cau
+51,province,Quang Ngai,21457,commune,Nguyen Nghiem
+51,province,Quang Ngai,21472,commune,Khanh Cuong
+51,province,Quang Ngai,21478,ward,Sa Huynh
+51,province,Quang Ngai,21484,commune,Ba To
+51,province,Quang Ngai,21490,commune,Ba Vinh
+51,province,Quang Ngai,21496,commune,Ba Dong
+51,province,Quang Ngai,21499,commune,Ba Dinh
+51,province,Quang Ngai,21520,commune,Dang Thuy Tram
+51,province,Quang Ngai,21523,commune,Ba To
+51,province,Quang Ngai,21529,commune,Ba Vi
+51,province,Quang Ngai,21538,commune,Ba Xa
+51,province,Quang Ngai,21548,special_zone,Ly Son
+51,province,Quang Ngai,23284,ward,Dak Cam
+51,province,Quang Ngai,23293,ward,Kon Tum
+51,province,Quang Ngai,23302,ward,Dak Bla
+51,province,Quang Ngai,23317,commune,Ngok Bay
+51,province,Quang Ngai,23326,commune,Ia Chim
+51,province,Quang Ngai,23332,commune,Dak Ro Wa
+51,province,Quang Ngai,23341,commune,Dak Pek
+51,province,Quang Ngai,23344,commune,Dak Plo
+51,province,Quang Ngai,23356,commune,Xop
+51,province,Quang Ngai,23365,commune,Ngoc Linh
+51,province,Quang Ngai,23368,commune,Dak Long
+51,province,Quang Ngai,23374,commune,Dak Mon
+51,province,Quang Ngai,23377,commune,Bo Y
+51,province,Quang Ngai,23383,commune,Duc Nong
+51,province,Quang Ngai,23392,commune,Sa Loong
+51,province,Quang Ngai,23401,commune,Dak To
+51,province,Quang Ngai,23416,commune,Dak Sao
+51,province,Quang Ngai,23419,commune,Dak To Kan
+51,province,Quang Ngai,23425,commune,Tu Mo Rong
+51,province,Quang Ngai,23428,commune,Ngok Tu
+51,province,Quang Ngai,23430,commune,Kon Dao
+51,province,Quang Ngai,23446,commune,Mang Ri
+51,province,Quang Ngai,23455,commune,Mang But
+51,province,Quang Ngai,23473,commune,Mang Den
+51,province,Quang Ngai,23476,commune,Kon Plong
+51,province,Quang Ngai,23479,commune,Dak Rve
+51,province,Quang Ngai,23485,commune,Dak Koi
+51,province,Quang Ngai,23497,commune,Kon Braih
+51,province,Quang Ngai,23500,commune,Dak Ha
+51,province,Quang Ngai,23504,commune,Dak Pxi
+51,province,Quang Ngai,23510,commune,Dak Ui
+51,province,Quang Ngai,23512,commune,Dak Mar
+51,province,Quang Ngai,23515,commune,Ngok Reo
+51,province,Quang Ngai,23527,commune,Sa Thay
+51,province,Quang Ngai,23530,commune,Ro Koi
+51,province,Quang Ngai,23534,commune,Sa Binh
+51,province,Quang Ngai,23535,commune,Ia Dal
+51,province,Quang Ngai,23536,commune,Mo Rai
+51,province,Quang Ngai,23538,commune,Ia Toi
+51,province,Quang Ngai,23548,commune,Ya Ly
+52,province,Gia Lai,21553,ward,Quy Nhon Bac
+52,province,Gia Lai,21583,ward,Quy Nhon
+52,province,Gia Lai,21589,ward,Quy Nhon Tay
+52,province,Gia Lai,21592,ward,Quy Nhon Nam
+52,province,Gia Lai,21601,ward,Quy Nhon Dong
+52,province,Gia Lai,21607,commune,Nhon Chau
+52,province,Gia Lai,21609,commune,An Lao
+52,province,Gia Lai,21616,commune,An Vinh
+52,province,Gia Lai,21622,commune,An Toan
+52,province,Gia Lai,21628,commune,An Hoa
+52,province,Gia Lai,21637,ward,Tam Quan
+52,province,Gia Lai,21640,ward,Bong Son
+52,province,Gia Lai,21655,ward,Hoai Nhon Bac
+52,province,Gia Lai,21661,ward,Hoai Nhon Tay
+52,province,Gia Lai,21664,ward,Hoai Nhon
+52,province,Gia Lai,21670,ward,Hoai Nhon Dong
+52,province,Gia Lai,21673,ward,Hoai Nhon Nam
+52,province,Gia Lai,21688,commune,Hoai An
+52,province,Gia Lai,21697,commune,An Hao
+52,province,Gia Lai,21703,commune,Van Duc
+52,province,Gia Lai,21715,commune,An Tuong
+52,province,Gia Lai,21727,commune,Kim Son
+52,province,Gia Lai,21730,commune,Phu My
+52,province,Gia Lai,21733,commune,Binh Duong
+52,province,Gia Lai,21739,commune,Phu My Bac
+52,province,Gia Lai,21751,commune,Phu My Dong
+52,province,Gia Lai,21757,commune,Phu My Tay
+52,province,Gia Lai,21769,commune,An Luong
+52,province,Gia Lai,21775,commune,Phu My Nam
+52,province,Gia Lai,21786,commune,Vinh Thanh
+52,province,Gia Lai,21787,commune,Vinh Son
+52,province,Gia Lai,21796,commune,Vinh Thinh
+52,province,Gia Lai,21805,commune,Vinh Quang
+52,province,Gia Lai,21808,commune,Tay Son
+52,province,Gia Lai,21817,commune,Binh Hiep
+52,province,Gia Lai,21820,commune,Binh Khe
+52,province,Gia Lai,21829,commune,Binh An
+52,province,Gia Lai,21835,commune,Binh Phu
+52,province,Gia Lai,21853,commune,Phu Cat
+52,province,Gia Lai,21859,commune,De Gi
+52,province,Gia Lai,21868,commune,Hoi Son
+52,province,Gia Lai,21871,commune,Hoa Hoi
+52,province,Gia Lai,21880,commune,Cat Tien
+52,province,Gia Lai,21892,commune,Xuan An
+52,province,Gia Lai,21901,commune,Ngo May
+52,province,Gia Lai,21907,ward,Binh Dinh
+52,province,Gia Lai,21910,ward,An Nhon
+52,province,Gia Lai,21925,ward,An Nhon Bac
+52,province,Gia Lai,21934,ward,An Nhon Dong
+52,province,Gia Lai,21940,commune,An Nhon Tay
+52,province,Gia Lai,21943,ward,An Nhon Nam
+52,province,Gia Lai,21952,commune,Tuy Phuoc
+52,province,Gia Lai,21964,commune,Tuy Phuoc Bac
+52,province,Gia Lai,21970,commune,Tuy Phuoc Dong
+52,province,Gia Lai,21985,commune,Tuy Phuoc Tay
+52,province,Gia Lai,21994,commune,Van Canh
+52,province,Gia Lai,21997,commune,Canh Lien
+52,province,Gia Lai,22006,commune,Canh Vinh
+52,province,Gia Lai,23563,ward,Dien Hong
+52,province,Gia Lai,23575,ward,Pleiku
+52,province,Gia Lai,23584,ward,Thong Nhat
+52,province,Gia Lai,23586,ward,Hoi Phu
+52,province,Gia Lai,23590,commune,Bien Ho
+52,province,Gia Lai,23602,ward,An Phu
+52,province,Gia Lai,23611,commune,Gao
+52,province,Gia Lai,23614,ward,An Binh
+52,province,Gia Lai,23617,ward,An Khe
+52,province,Gia Lai,23629,commune,Cuu An
+52,province,Gia Lai,23638,commune,Kbang
+52,province,Gia Lai,23644,commune,Dak Rong
+52,province,Gia Lai,23647,commune,Son Lang
+52,province,Gia Lai,23650,commune,Krong
+52,province,Gia Lai,23668,commune,To Tung
+52,province,Gia Lai,23674,commune,Kong Bo La
+52,province,Gia Lai,23677,commune,Dak Doa
+52,province,Gia Lai,23683,commune,Dak Somei
+52,province,Gia Lai,23701,commune,Kon Gang
+52,province,Gia Lai,23710,commune,Ia Bang
+52,province,Gia Lai,23714,commune,KDang
+52,province,Gia Lai,23722,commune,Chu Pah
+52,province,Gia Lai,23728,commune,Ia Khuol
+52,province,Gia Lai,23734,commune,Ia Ly
+52,province,Gia Lai,23749,commune,Ia Phi
+52,province,Gia Lai,23764,commune,Ia Grai
+52,province,Gia Lai,23767,commune,Ia Hrung
+52,province,Gia Lai,23776,commune,Ia Krai
+52,province,Gia Lai,23782,commune,Ia O
+52,province,Gia Lai,23788,commune,Ia Chia
+52,province,Gia Lai,23794,commune,Mang Yang
+52,province,Gia Lai,23798,commune,Ayun
+52,province,Gia Lai,23799,commune,Hra
+52,province,Gia Lai,23812,commune,Lo Pang
+52,province,Gia Lai,23818,commune,Kon Chieng
+52,province,Gia Lai,23824,commune,Kong Chro
+52,province,Gia Lai,23830,commune,Chu Krey
+52,province,Gia Lai,23833,commune,Ya Ma
+52,province,Gia Lai,23839,commune,SRo
+52,province,Gia Lai,23842,commune,Dak Song
+52,province,Gia Lai,23851,commune,Cho Long
+52,province,Gia Lai,23857,commune,Duc Co
+52,province,Gia Lai,23866,commune,Ia Krel
+52,province,Gia Lai,23869,commune,Ia Dok
+52,province,Gia Lai,23872,commune,Ia Dom
+52,province,Gia Lai,23881,commune,Ia Pnon
+52,province,Gia Lai,23884,commune,Ia Nan
+52,province,Gia Lai,23887,commune,Chu Prong
+52,province,Gia Lai,23896,commune,Bau Can
+52,province,Gia Lai,23908,commune,Ia Tor
+52,province,Gia Lai,23911,commune,Ia Boong
+52,province,Gia Lai,23917,commune,Ia Puch
+52,province,Gia Lai,23926,commune,Ia Pia
+52,province,Gia Lai,23935,commune,Ia Lau
+52,province,Gia Lai,23938,commune,Ia Mo
+52,province,Gia Lai,23941,commune,Chu Se
+52,province,Gia Lai,23942,commune,Chu Puh
+52,province,Gia Lai,23947,commune,Bo Ngoong
+52,province,Gia Lai,23954,commune,Al Ba
+52,province,Gia Lai,23971,commune,Ia Hru
+52,province,Gia Lai,23977,commune,Ia Ko
+52,province,Gia Lai,23986,commune,Ia Le
+52,province,Gia Lai,23995,commune,Dak Po
+52,province,Gia Lai,24007,commune,Ya Hoi
+52,province,Gia Lai,24013,commune,Po To
+52,province,Gia Lai,24022,commune,Ia Pa
+52,province,Gia Lai,24028,commune,Ia Tul
+52,province,Gia Lai,24043,commune,Phu Thien
+52,province,Gia Lai,24044,ward,Ayun Pa
+52,province,Gia Lai,24049,commune,Chu A Thai
+52,province,Gia Lai,24061,commune,Ia Hiao
+52,province,Gia Lai,24065,commune,Ia Rbol
+52,province,Gia Lai,24073,commune,Ia Sao
+52,province,Gia Lai,24076,commune,Phu Tuc
+52,province,Gia Lai,24100,commune,Ia Dreh
+52,province,Gia Lai,24109,commune,Uar
+52,province,Gia Lai,24112,commune,Ia Rsai
+56,province,Khanh Hoa,22333,ward,Bac Nha Trang
+56,province,Khanh Hoa,22366,ward,Nha Trang
+56,province,Khanh Hoa,22390,ward,Tay Nha Trang
+56,province,Khanh Hoa,22402,ward,Nam Nha Trang
+56,province,Khanh Hoa,22411,ward,Bac Cam Ranh
+56,province,Khanh Hoa,22420,ward,Cam Ranh
+56,province,Khanh Hoa,22423,ward,Ba Ngoi
+56,province,Khanh Hoa,22432,ward,Cam Linh
+56,province,Khanh Hoa,22435,commune,Cam Hiep
+56,province,Khanh Hoa,22453,commune,Cam Lam
+56,province,Khanh Hoa,22465,commune,Cam An
+56,province,Khanh Hoa,22480,commune,Nam Cam Ranh
+56,province,Khanh Hoa,22489,commune,Van Ninh
+56,province,Khanh Hoa,22498,commune,Tu Bong
+56,province,Khanh Hoa,22504,commune,Dai Lanh
+56,province,Khanh Hoa,22516,commune,Van Thang
+56,province,Khanh Hoa,22525,commune,Van Hung
+56,province,Khanh Hoa,22528,ward,Ninh Hoa
+56,province,Khanh Hoa,22546,commune,Bac Ninh Hoa
+56,province,Khanh Hoa,22552,commune,Tay Ninh Hoa
+56,province,Khanh Hoa,22558,commune,Hoa Tri
+56,province,Khanh Hoa,22561,ward,Dong Ninh Hoa
+56,province,Khanh Hoa,22576,commune,Tan Dinh
+56,province,Khanh Hoa,22591,ward,Hoa Thang
+56,province,Khanh Hoa,22597,commune,Nam Ninh Hoa
+56,province,Khanh Hoa,22609,commune,Khanh Vinh
+56,province,Khanh Hoa,22612,commune,Trung Khanh Vinh
+56,province,Khanh Hoa,22615,commune,Bac Khanh Vinh
+56,province,Khanh Hoa,22624,commune,Tay Khanh Vinh
+56,province,Khanh Hoa,22648,commune,Nam Khanh Vinh
+56,province,Khanh Hoa,22651,commune,Dien Khanh
+56,province,Khanh Hoa,22657,commune,Dien Dien
+56,province,Khanh Hoa,22660,commune,Dien Lam
+56,province,Khanh Hoa,22672,commune,Dien Tho
+56,province,Khanh Hoa,22678,commune,Dien Lac
+56,province,Khanh Hoa,22702,commune,Suoi Hiep
+56,province,Khanh Hoa,22708,commune,Suoi Dau
+56,province,Khanh Hoa,22714,commune,Khanh Son
+56,province,Khanh Hoa,22720,commune,Tay Khanh Son
+56,province,Khanh Hoa,22732,commune,Dong Khanh Son
+56,province,Khanh Hoa,22736,special_zone,Truong Sa
+56,province,Khanh Hoa,22738,ward,Do Vinh
+56,province,Khanh Hoa,22741,ward,Bao An
+56,province,Khanh Hoa,22759,ward,Phan Rang
+56,province,Khanh Hoa,22780,ward,Dong Hai
+56,province,Khanh Hoa,22786,commune,Bac Ai Tay
+56,province,Khanh Hoa,22795,commune,Bac Ai
+56,province,Khanh Hoa,22801,commune,Bac Ai Dong
+56,province,Khanh Hoa,22810,commune,Ninh Son
+56,province,Khanh Hoa,22813,commune,Lam Son
+56,province,Khanh Hoa,22822,commune,My Son
+56,province,Khanh Hoa,22828,commune,Anh Dung
+56,province,Khanh Hoa,22834,ward,Ninh Chu
+56,province,Khanh Hoa,22840,commune,Cong Hai
+56,province,Khanh Hoa,22846,commune,Vinh Hai
+56,province,Khanh Hoa,22849,commune,Thuan Bac
+56,province,Khanh Hoa,22852,commune,Ninh Hai
+56,province,Khanh Hoa,22861,commune,Xuan Hai
+56,province,Khanh Hoa,22870,commune,Ninh Phuoc
+56,province,Khanh Hoa,22873,commune,Phuoc Hau
+56,province,Khanh Hoa,22888,commune,Phuoc Dinh
+56,province,Khanh Hoa,22891,commune,Phuoc Huu
+56,province,Khanh Hoa,22897,commune,Thuan Nam
+56,province,Khanh Hoa,22900,commune,Phuoc Ha
+56,province,Khanh Hoa,22909,commune,Ca Na
+66,province,Dak Lak,22015,ward,Tuy Hoa
+66,province,Dak Lak,22045,ward,Binh Kien
+66,province,Dak Lak,22051,ward,Song Cau
+66,province,Dak Lak,22057,commune,Xuan Loc
+66,province,Dak Lak,22060,commune,Xuan Canh
+66,province,Dak Lak,22075,commune,Xuan Tho
+66,province,Dak Lak,22076,ward,Xuan Dai
+66,province,Dak Lak,22081,commune,Dong Xuan
+66,province,Dak Lak,22090,commune,Xuan Lanh
+66,province,Dak Lak,22096,commune,Phu Mo
+66,province,Dak Lak,22111,commune,Xuan Phuoc
+66,province,Dak Lak,22114,commune,Tuy An Bac
+66,province,Dak Lak,22120,commune,Tuy An Dong
+66,province,Dak Lak,22132,commune,Tuy An Tay
+66,province,Dak Lak,22147,commune,O Loan
+66,province,Dak Lak,22153,commune,Tuy An Nam
+66,province,Dak Lak,22165,commune,Son Hoa
+66,province,Dak Lak,22171,commune,Tay Son
+66,province,Dak Lak,22177,commune,Van Hoa
+66,province,Dak Lak,22192,commune,Suoi Trai
+66,province,Dak Lak,22207,commune,Song Hinh
+66,province,Dak Lak,22222,commune,Duc Binh
+66,province,Dak Lak,22225,commune,Ea Ba
+66,province,Dak Lak,22237,commune,Ea Ly
+66,province,Dak Lak,22240,ward,Phu Yen
+66,province,Dak Lak,22250,commune,Son Thanh
+66,province,Dak Lak,22255,commune,Tay Hoa
+66,province,Dak Lak,22258,ward,Dong Hoa
+66,province,Dak Lak,22261,ward,Hoa Hiep
+66,province,Dak Lak,22276,commune,Hoa Thinh
+66,province,Dak Lak,22285,commune,Hoa My
+66,province,Dak Lak,22291,commune,Hoa Xuan
+66,province,Dak Lak,22303,commune,Phu Hoa 2
+66,province,Dak Lak,22319,commune,Phu Hoa 1
+66,province,Dak Lak,24121,ward,Tan Lap
+66,province,Dak Lak,24133,ward,Buon Ma Thuot
+66,province,Dak Lak,24154,ward,Thanh Nhat
+66,province,Dak Lak,24163,ward,Tan An
+66,province,Dak Lak,24169,ward,Ea Kao
+66,province,Dak Lak,24175,commune,Hoa Phu
+66,province,Dak Lak,24181,commune,Ea Drang
+66,province,Dak Lak,24184,commune,Ea H'Leo
+66,province,Dak Lak,24187,commune,Ea Hiao
+66,province,Dak Lak,24193,commune,Ea Wy
+66,province,Dak Lak,24208,commune,Ea Khal
+66,province,Dak Lak,24211,commune,Ea Sup
+66,province,Dak Lak,24214,commune,Ia Lop
+66,province,Dak Lak,24217,commune,Ea Rok
+66,province,Dak Lak,24221,commune,Ia Rve
+66,province,Dak Lak,24229,commune,Ea Bung
+66,province,Dak Lak,24235,commune,Buon Don
+66,province,Dak Lak,24241,commune,Ea Wer
+66,province,Dak Lak,24250,commune,Ea Nuol
+66,province,Dak Lak,24259,commune,Quang Phu
+66,province,Dak Lak,24265,commune,Ea Kiet
+66,province,Dak Lak,24277,commune,Ea Tul
+66,province,Dak Lak,24280,commune,Cu M'gar
+66,province,Dak Lak,24286,commune,Ea M'Droh
+66,province,Dak Lak,24301,commune,Cuor Dang
+66,province,Dak Lak,24305,ward,Buon Ho
+66,province,Dak Lak,24310,commune,Krong Buk
+66,province,Dak Lak,24313,commune,Cu Pong
+66,province,Dak Lak,24316,commune,Pong Drang
+66,province,Dak Lak,24328,commune,Ea Drong
+66,province,Dak Lak,24340,ward,Cu Bao
+66,province,Dak Lak,24343,commune,Krong Nang
+66,province,Dak Lak,24346,commune,Dlie Ya
+66,province,Dak Lak,24352,commune,Tam Giang
+66,province,Dak Lak,24364,commune,Phu Xuan
+66,province,Dak Lak,24373,commune,Ea Kar
+66,province,Dak Lak,24376,commune,Ea Knop
+66,province,Dak Lak,24400,commune,Ea Pal
+66,province,Dak Lak,24403,commune,Ea O
+66,province,Dak Lak,24406,commune,Cu Yang
+66,province,Dak Lak,24412,commune,M'Drak
+66,province,Dak Lak,24415,commune,Cu Prao
+66,province,Dak Lak,24433,commune,Ea Rieng
+66,province,Dak Lak,24436,commune,Cu M'ta
+66,province,Dak Lak,24444,commune,Krong A
+66,province,Dak Lak,24445,commune,Ea Trang
+66,province,Dak Lak,24448,commune,Krong Bong
+66,province,Dak Lak,24454,commune,Dang Kang
+66,province,Dak Lak,24472,commune,Hoa Son
+66,province,Dak Lak,24478,commune,Cu Pui
+66,province,Dak Lak,24484,commune,Yang Mao
+66,province,Dak Lak,24490,commune,Krong Pac
+66,province,Dak Lak,24496,commune,Ea Kly
+66,province,Dak Lak,24502,commune,Ea Phe
+66,province,Dak Lak,24505,commune,Ea Knuec
+66,province,Dak Lak,24526,commune,Tan Tien
+66,province,Dak Lak,24529,commune,Vu Bon
+66,province,Dak Lak,24538,commune,Krong Ana
+66,province,Dak Lak,24540,commune,Ea Ning
+66,province,Dak Lak,24544,commune,Ea Ktur
+66,province,Dak Lak,24559,commune,Ea Na
+66,province,Dak Lak,24561,commune,Dray Bhang
+66,province,Dak Lak,24568,commune,Dur Kmal
+66,province,Dak Lak,24580,commune,Lien Son Lak
+66,province,Dak Lak,24595,commune,Dak Lieng
+66,province,Dak Lak,24598,commune,Dak Phoi
+66,province,Dak Lak,24604,commune,Krong No
+66,province,Dak Lak,24607,commune,Nam Ka
+68,province,Lam Dong,22918,ward,Mui Ne
+68,province,Lam Dong,22924,ward,Phu Thuy
+68,province,Lam Dong,22933,ward,Ham Thang
+68,province,Lam Dong,22945,ward,Phan Thiet
+68,province,Lam Dong,22954,ward,Tien Thanh
+68,province,Lam Dong,22960,ward,Binh Thuan
+68,province,Lam Dong,22963,commune,Tuyen Quang
+68,province,Lam Dong,22969,commune,Lien Huong
+68,province,Lam Dong,22972,commune,Phan Ri Cua
+68,province,Lam Dong,22978,commune,Tuy Phong
+68,province,Lam Dong,22981,commune,Vinh Hao
+68,province,Lam Dong,23005,commune,Bac Binh
+68,province,Lam Dong,23008,commune,Phan Son
+68,province,Lam Dong,23020,commune,Hai Ninh
+68,province,Lam Dong,23023,commune,Song Luy
+68,province,Lam Dong,23032,commune,Luong Son
+68,province,Lam Dong,23041,commune,Hong Thai
+68,province,Lam Dong,23053,commune,Hoa Thang
+68,province,Lam Dong,23059,commune,Ham Thuan
+68,province,Lam Dong,23065,commune,La Da
+68,province,Lam Dong,23074,commune,Dong Giang
+68,province,Lam Dong,23086,commune,Hong Son
+68,province,Lam Dong,23089,commune,Ham Thuan Bac
+68,province,Lam Dong,23095,commune,Ham Liem
+68,province,Lam Dong,23110,commune,Ham Thuan Nam
+68,province,Lam Dong,23122,commune,Ham Thanh
+68,province,Lam Dong,23128,commune,Ham Kiem
+68,province,Lam Dong,23134,commune,Tan Lap
+68,province,Lam Dong,23143,commune,Tan Thanh
+68,province,Lam Dong,23149,commune,Tanh Linh
+68,province,Lam Dong,23152,commune,Bac Ruong
+68,province,Lam Dong,23158,commune,Nghi Duc
+68,province,Lam Dong,23173,commune,Dong Kho
+68,province,Lam Dong,23188,commune,Suoi Kiet
+68,province,Lam Dong,23191,commune,Duc Linh
+68,province,Lam Dong,23194,commune,Hoai Duc
+68,province,Lam Dong,23200,commune,Nam Thanh
+68,province,Lam Dong,23227,commune,Tra Tan
+68,province,Lam Dong,23230,commune,Tan Minh
+68,province,Lam Dong,23231,ward,Phuoc Hoi
+68,province,Lam Dong,23235,ward,La Gi
+68,province,Lam Dong,23236,commune,Ham Tan
+68,province,Lam Dong,23246,commune,Tan Hai
+68,province,Lam Dong,23266,commune,Son My
+68,province,Lam Dong,23272,special_zone,Phu Quy
+68,province,Lam Dong,24611,ward,Bac Gia Nghia
+68,province,Lam Dong,24615,ward,Nam Gia Nghia
+68,province,Lam Dong,24616,commune,Quang Son
+68,province,Lam Dong,24617,ward,Dong Gia Nghia
+68,province,Lam Dong,24620,commune,Quang Hoa
+68,province,Lam Dong,24631,commune,Quang Khe
+68,province,Lam Dong,24637,commune,Ta Dung
+68,province,Lam Dong,24640,commune,Cu Jut
+68,province,Lam Dong,24646,commune,Dak Wil
+68,province,Lam Dong,24649,commune,Nam Dong
+68,province,Lam Dong,24664,commune,Duc Lap
+68,province,Lam Dong,24670,commune,Dak Mil
+68,province,Lam Dong,24678,commune,Dak Sak
+68,province,Lam Dong,24682,commune,Thuan An
+68,province,Lam Dong,24688,commune,Krong No
+68,province,Lam Dong,24697,commune,Nam Da
+68,province,Lam Dong,24703,commune,Nam Nung
+68,province,Lam Dong,24712,commune,Quang Phu
+68,province,Lam Dong,24717,commune,Duc An
+68,province,Lam Dong,24718,commune,Dak Song
+68,province,Lam Dong,24722,commune,Thuan Hanh
+68,province,Lam Dong,24730,commune,Truong Xuan
+68,province,Lam Dong,24733,commune,Kien Duc
+68,province,Lam Dong,24736,commune,Quang Truc
+68,province,Lam Dong,24739,commune,Tuy Duc
+68,province,Lam Dong,24748,commune,Quang Tan
+68,province,Lam Dong,24751,commune,Nhan Co
+68,province,Lam Dong,24760,commune,Quang Tin
+68,province,Lam Dong,24778,ward,Lam Vien - Da Lat
+68,province,Lam Dong,24781,ward,Xuan Huong - Da Lat
+68,province,Lam Dong,24787,ward,Cam Ly - Da Lat
+68,province,Lam Dong,24805,ward,Xuan Truong - Da Lat
+68,province,Lam Dong,24820,ward,2 Bao Loc
+68,province,Lam Dong,24823,ward,1 Bao Loc
+68,province,Lam Dong,24829,ward,B'Lao
+68,province,Lam Dong,24841,ward,3 Bao Loc
+68,province,Lam Dong,24846,ward,Lang Biang - Da Lat
+68,province,Lam Dong,24848,commune,Lac Duong
+68,province,Lam Dong,24853,commune,Dam Rong 4
+68,province,Lam Dong,24868,commune,Nam Ban Lam Ha
+68,province,Lam Dong,24871,commune,Dinh Van Lam Ha
+68,province,Lam Dong,24875,commune,Dam Rong 3
+68,province,Lam Dong,24877,commune,Dam Rong 2
+68,province,Lam Dong,24883,commune,Nam Ha Lam Ha
+68,province,Lam Dong,24886,commune,Dam Rong 1
+68,province,Lam Dong,24895,commune,Phu Son Lam Ha
+68,province,Lam Dong,24907,commune,Phuc Tho Lam Ha
+68,province,Lam Dong,24916,commune,Tan Ha Lam Ha
+68,province,Lam Dong,24931,commune,Don Duong
+68,province,Lam Dong,24934,commune,D'Ran
+68,province,Lam Dong,24943,commune,Ka Do
+68,province,Lam Dong,24955,commune,Quang Lap
+68,province,Lam Dong,24958,commune,Duc Trong
+68,province,Lam Dong,24967,commune,Hiep Thanh
+68,province,Lam Dong,24976,commune,Tan Hoi
+68,province,Lam Dong,24985,commune,Ninh Gia
+68,province,Lam Dong,24988,commune,Ta Nang
+68,province,Lam Dong,24991,commune,Ta Hine
+68,province,Lam Dong,25000,commune,Di Linh
+68,province,Lam Dong,25007,commune,Dinh Trang Thuong
+68,province,Lam Dong,25015,commune,Gia Hiep
+68,province,Lam Dong,25018,commune,Bao Thuan
+68,province,Lam Dong,25036,commune,Hoa Ninh
+68,province,Lam Dong,25042,commune,Hoa Bac
+68,province,Lam Dong,25051,commune,Son Dien
+68,province,Lam Dong,25054,commune,Bao Lam 1
+68,province,Lam Dong,25057,commune,Bao Lam 5
+68,province,Lam Dong,25063,commune,Bao Lam 4
+68,province,Lam Dong,25084,commune,Bao Lam 2
+68,province,Lam Dong,25093,commune,Bao Lam 3
+68,province,Lam Dong,25099,commune,Da Huoai
+68,province,Lam Dong,25105,commune,Da Huoai 2
+68,province,Lam Dong,25114,commune,Da Huoai 3
+68,province,Lam Dong,25126,commune,Da Teh
+68,province,Lam Dong,25135,commune,Da Teh 3
+68,province,Lam Dong,25138,commune,Da Teh 2
+68,province,Lam Dong,25159,commune,Cat Tien
+68,province,Lam Dong,25162,commune,Cat Tien 3
+68,province,Lam Dong,25180,commune,Cat Tien 2
+75,municipality,Dong Nai,25195,ward,Binh Phuoc
+75,municipality,Dong Nai,25210,ward,Dong Xoai
+75,municipality,Dong Nai,25217,ward,Phuoc Long
+75,municipality,Dong Nai,25220,ward,Phuoc Binh
+75,municipality,Dong Nai,25222,commune,Bu Gia Map
+75,municipality,Dong Nai,25225,commune,Dak O
+75,municipality,Dong Nai,25231,commune,Da Kia
+75,municipality,Dong Nai,25246,commune,Binh Tan
+75,municipality,Dong Nai,25252,commune,Phu Rieng
+75,municipality,Dong Nai,25255,commune,Long Ha
+75,municipality,Dong Nai,25261,commune,Phu Trung
+75,municipality,Dong Nai,25267,commune,Phu Nghia
+75,municipality,Dong Nai,25270,commune,Loc Ninh
+75,municipality,Dong Nai,25279,commune,Loc Tan
+75,municipality,Dong Nai,25280,commune,Loc Thanh
+75,municipality,Dong Nai,25292,commune,Loc Quang
+75,municipality,Dong Nai,25294,commune,Loc Thanh
+75,municipality,Dong Nai,25303,commune,Loc Hung
+75,municipality,Dong Nai,25308,commune,Thien Hung
+75,municipality,Dong Nai,25309,commune,Hung Phuoc
+75,municipality,Dong Nai,25318,commune,Tan Tien
+75,municipality,Dong Nai,25326,ward,Binh Long
+75,municipality,Dong Nai,25333,ward,An Loc
+75,municipality,Dong Nai,25345,commune,Tan Hung
+75,municipality,Dong Nai,25349,commune,Minh Duc
+75,municipality,Dong Nai,25351,commune,Tan Quan
+75,municipality,Dong Nai,25357,commune,Tan Khai
+75,municipality,Dong Nai,25363,commune,Dong Phu
+75,municipality,Dong Nai,25378,commune,Tan Loi
+75,municipality,Dong Nai,25387,commune,Thuan Loi
+75,municipality,Dong Nai,25390,commune,Dong Tam
+75,municipality,Dong Nai,25396,commune,Bu Dang
+75,municipality,Dong Nai,25399,commune,Dak Nhau
+75,municipality,Dong Nai,25402,commune,Tho Son
+75,municipality,Dong Nai,25405,commune,Bom Bo
+75,municipality,Dong Nai,25417,commune,Nghia Trung
+75,municipality,Dong Nai,25420,commune,Phuoc Son
+75,municipality,Dong Nai,25432,ward,Chon Thanh
+75,municipality,Dong Nai,25441,ward,Minh Hung
+75,municipality,Dong Nai,25450,commune,Nha Bich
+75,municipality,Dong Nai,25993,ward,Trang Dai
+75,municipality,Dong Nai,26005,ward,Ho Nai
+75,municipality,Dong Nai,26017,ward,Tam Hiep
+75,municipality,Dong Nai,26020,ward,Long Binh
+75,municipality,Dong Nai,26041,ward,Tran Bien
+75,municipality,Dong Nai,26068,ward,Bien Hoa
+75,municipality,Dong Nai,26080,ward,Long Khanh
+75,municipality,Dong Nai,26089,ward,Binh Loc
+75,municipality,Dong Nai,26098,ward,Bao Vinh
+75,municipality,Dong Nai,26104,ward,Xuan Lap
+75,municipality,Dong Nai,26113,ward,Hang Gon
+75,municipality,Dong Nai,26116,commune,Tan Phu
+75,municipality,Dong Nai,26119,commune,Dak Lua
+75,municipality,Dong Nai,26122,commune,Nam Cat Tien
+75,municipality,Dong Nai,26134,commune,Ta Lai
+75,municipality,Dong Nai,26158,commune,Phu Lam
+75,municipality,Dong Nai,26170,commune,Tri An
+75,municipality,Dong Nai,26173,commune,Phu Ly
+75,municipality,Dong Nai,26179,commune,Tan An
+75,municipality,Dong Nai,26188,ward,Tan Trieu
+75,municipality,Dong Nai,26206,commune,Dinh Quan
+75,municipality,Dong Nai,26209,commune,Thanh Son
+75,municipality,Dong Nai,26215,commune,Phu Vinh
+75,municipality,Dong Nai,26221,commune,Phu Hoa
+75,municipality,Dong Nai,26227,commune,La Nga
+75,municipality,Dong Nai,26248,commune,Trang Bom
+75,municipality,Dong Nai,26254,commune,Bau Ham
+75,municipality,Dong Nai,26278,commune,Binh Minh
+75,municipality,Dong Nai,26281,commune,Hung Thinh
+75,municipality,Dong Nai,26296,commune,An Vien
+75,municipality,Dong Nai,26299,commune,Thong Nhat
+75,municipality,Dong Nai,26311,commune,Gia Kiem
+75,municipality,Dong Nai,26326,commune,Dau Giay
+75,municipality,Dong Nai,26332,commune,Xuan Que
+75,municipality,Dong Nai,26341,commune,Cam My
+75,municipality,Dong Nai,26347,commune,Xuan Duong
+75,municipality,Dong Nai,26359,commune,Xuan Dong
+75,municipality,Dong Nai,26362,commune,Song Ray
+75,municipality,Dong Nai,26368,commune,Long Thanh
+75,municipality,Dong Nai,26374,ward,Tam Phuoc
+75,municipality,Dong Nai,26377,ward,Phuoc Tan
+75,municipality,Dong Nai,26380,ward,Long Hung
+75,municipality,Dong Nai,26383,commune,An Phuoc
+75,municipality,Dong Nai,26389,commune,Binh An
+75,municipality,Dong Nai,26413,commune,Long Phuoc
+75,municipality,Dong Nai,26422,commune,Phuoc Thai
+75,municipality,Dong Nai,26425,commune,Xuan Loc
+75,municipality,Dong Nai,26428,commune,Xuan Bac
+75,municipality,Dong Nai,26434,commune,Xuan Thanh
+75,municipality,Dong Nai,26446,commune,Xuan Hoa
+75,municipality,Dong Nai,26458,commune,Xuan Phu
+75,municipality,Dong Nai,26461,commune,Xuan Dinh
+75,municipality,Dong Nai,26485,commune,Nhon Trach
+75,municipality,Dong Nai,26491,commune,Dai Phuoc
+75,municipality,Dong Nai,26503,commune,Phuoc An
+79,municipality,Ho Chi Minh,25747,ward,Thu Dau Mot
+79,municipality,Ho Chi Minh,25750,ward,Phu Loi
+79,municipality,Ho Chi Minh,25760,ward,Binh Duong
+79,municipality,Ho Chi Minh,25768,ward,Phu An
+79,municipality,Ho Chi Minh,25771,ward,Chanh Hiep
+79,municipality,Ho Chi Minh,25777,commune,Dau Tieng
+79,municipality,Ho Chi Minh,25780,commune,Minh Thanh
+79,municipality,Ho Chi Minh,25792,commune,Long Hoa
+79,municipality,Ho Chi Minh,25807,commune,Thanh An
+79,municipality,Ho Chi Minh,25813,ward,Ben Cat
+79,municipality,Ho Chi Minh,25819,commune,Tru Van Tho
+79,municipality,Ho Chi Minh,25822,commune,Bau Bang
+79,municipality,Ho Chi Minh,25837,ward,Chanh Phu Hoa
+79,municipality,Ho Chi Minh,25840,ward,Long Nguyen
+79,municipality,Ho Chi Minh,25843,ward,Tay Nam
+79,municipality,Ho Chi Minh,25846,ward,Thoi Hoa
+79,municipality,Ho Chi Minh,25849,ward,Hoa Loi
+79,municipality,Ho Chi Minh,25858,commune,Phu Giao
+79,municipality,Ho Chi Minh,25864,commune,Phuoc Thanh
+79,municipality,Ho Chi Minh,25867,commune,An Long
+79,municipality,Ho Chi Minh,25882,commune,Phuoc Hoa
+79,municipality,Ho Chi Minh,25888,ward,Tan Uyen
+79,municipality,Ho Chi Minh,25891,ward,Tan Khanh
+79,municipality,Ho Chi Minh,25906,commune,Bac Tan Uyen
+79,municipality,Ho Chi Minh,25909,commune,Thuong Tan
+79,municipality,Ho Chi Minh,25912,ward,Vinh Tan
+79,municipality,Ho Chi Minh,25915,ward,Binh Co
+79,municipality,Ho Chi Minh,25920,ward,Tan Hiep
+79,municipality,Ho Chi Minh,25942,ward,Di An
+79,municipality,Ho Chi Minh,25945,ward,Tan Dong Hiep
+79,municipality,Ho Chi Minh,25951,ward,Dong Hoa
+79,municipality,Ho Chi Minh,25966,ward,Lai Thieu
+79,municipality,Ho Chi Minh,25969,ward,Thuan Giao
+79,municipality,Ho Chi Minh,25975,ward,An Phu
+79,municipality,Ho Chi Minh,25978,ward,Thuan An
+79,municipality,Ho Chi Minh,25987,ward,Binh Hoa
+79,municipality,Ho Chi Minh,26506,ward,Vung Tau
+79,municipality,Ho Chi Minh,26526,ward,Tam Thang
+79,municipality,Ho Chi Minh,26536,ward,Rach Dua
+79,municipality,Ho Chi Minh,26542,ward,Phuoc Thang
+79,municipality,Ho Chi Minh,26545,commune,Long Son
+79,municipality,Ho Chi Minh,26560,ward,Ba Ria
+79,municipality,Ho Chi Minh,26566,ward,Long Huong
+79,municipality,Ho Chi Minh,26572,ward,Tam Long
+79,municipality,Ho Chi Minh,26575,commune,Ngai Giao
+79,municipality,Ho Chi Minh,26584,commune,Xuan Son
+79,municipality,Ho Chi Minh,26590,commune,Binh Gia
+79,municipality,Ho Chi Minh,26596,commune,Chau Duc
+79,municipality,Ho Chi Minh,26608,commune,Kim Long
+79,municipality,Ho Chi Minh,26617,commune,Nghia Thanh
+79,municipality,Ho Chi Minh,26620,commune,Ho Tram
+79,municipality,Ho Chi Minh,26632,commune,Xuyen Moc
+79,municipality,Ho Chi Minh,26638,commune,Bau Lam
+79,municipality,Ho Chi Minh,26641,commune,Hoa Hoi
+79,municipality,Ho Chi Minh,26647,commune,Hoa Hiep
+79,municipality,Ho Chi Minh,26656,commune,Binh Chau
+79,municipality,Ho Chi Minh,26659,commune,Long Dien
+79,municipality,Ho Chi Minh,26662,commune,Long Hai
+79,municipality,Ho Chi Minh,26680,commune,Dat Do
+79,municipality,Ho Chi Minh,26686,commune,Phuoc Hai
+79,municipality,Ho Chi Minh,26704,ward,Phu My
+79,municipality,Ho Chi Minh,26710,ward,Tan Hai
+79,municipality,Ho Chi Minh,26713,ward,Tan Phuoc
+79,municipality,Ho Chi Minh,26725,ward,Tan Thanh
+79,municipality,Ho Chi Minh,26728,commune,Chau Pha
+79,municipality,Ho Chi Minh,26732,special_zone,Con Dao
+79,municipality,Ho Chi Minh,26737,ward,Tan Dinh
+79,municipality,Ho Chi Minh,26740,ward,Sai Gon
+79,municipality,Ho Chi Minh,26743,ward,Ben Thanh
+79,municipality,Ho Chi Minh,26758,ward,Cau Ong Lanh
+79,municipality,Ho Chi Minh,26767,ward,An Phu Dong
+79,municipality,Ho Chi Minh,26773,ward,Thoi An
+79,municipality,Ho Chi Minh,26782,ward,Tan Thoi Hiep
+79,municipality,Ho Chi Minh,26785,ward,Trung My Tay
+79,municipality,Ho Chi Minh,26791,ward,Dong Hung Thuan
+79,municipality,Ho Chi Minh,26800,ward,Linh Xuan
+79,municipality,Ho Chi Minh,26803,ward,Tam Binh
+79,municipality,Ho Chi Minh,26809,ward,Hiep Binh
+79,municipality,Ho Chi Minh,26824,ward,Thu Duc
+79,municipality,Ho Chi Minh,26833,ward,Long Binh
+79,municipality,Ho Chi Minh,26842,ward,Tang Nhon Phu
+79,municipality,Ho Chi Minh,26848,ward,Phuoc Long
+79,municipality,Ho Chi Minh,26857,ward,Long Phuoc
+79,municipality,Ho Chi Minh,26860,ward,Long Truong
+79,municipality,Ho Chi Minh,26876,ward,An Nhon
+79,municipality,Ho Chi Minh,26878,ward,An Hoi Dong
+79,municipality,Ho Chi Minh,26882,ward,An Hoi Tay
+79,municipality,Ho Chi Minh,26884,ward,Go Vap
+79,municipality,Ho Chi Minh,26890,ward,Hanh Thong
+79,municipality,Ho Chi Minh,26898,ward,Thong Tay Hoi
+79,municipality,Ho Chi Minh,26905,ward,Binh Loi Trung
+79,municipality,Ho Chi Minh,26911,ward,Binh Quoi
+79,municipality,Ho Chi Minh,26929,ward,Binh Thanh
+79,municipality,Ho Chi Minh,26944,ward,Gia Dinh
+79,municipality,Ho Chi Minh,26956,ward,Thanh My Tay
+79,municipality,Ho Chi Minh,26968,ward,Tan Son Nhat
+79,municipality,Ho Chi Minh,26977,ward,Tan Son Hoa
+79,municipality,Ho Chi Minh,26983,ward,Bay Hien
+79,municipality,Ho Chi Minh,26995,ward,Tan Hoa
+79,municipality,Ho Chi Minh,27004,ward,Tan Binh
+79,municipality,Ho Chi Minh,27007,ward,Tan Son
+79,municipality,Ho Chi Minh,27013,ward,Tay Thanh
+79,municipality,Ho Chi Minh,27019,ward,Tan Son Nhi
+79,municipality,Ho Chi Minh,27022,ward,Phu Tho Hoa
+79,municipality,Ho Chi Minh,27028,ward,Phu Thanh
+79,municipality,Ho Chi Minh,27031,ward,Tan Phu
+79,municipality,Ho Chi Minh,27043,ward,Duc Nhuan
+79,municipality,Ho Chi Minh,27058,ward,Cau Kieu
+79,municipality,Ho Chi Minh,27073,ward,Phu Nhuan
+79,municipality,Ho Chi Minh,27094,ward,An Khanh
+79,municipality,Ho Chi Minh,27097,ward,Binh Trung
+79,municipality,Ho Chi Minh,27112,ward,Cat Lai
+79,municipality,Ho Chi Minh,27139,ward,Xuan Hoa
+79,municipality,Ho Chi Minh,27142,ward,Nhieu Loc
+79,municipality,Ho Chi Minh,27154,ward,Ban Co
+79,municipality,Ho Chi Minh,27163,ward,Hoa Hung
+79,municipality,Ho Chi Minh,27169,ward,Dien Hong
+79,municipality,Ho Chi Minh,27190,ward,Vuon Lai
+79,municipality,Ho Chi Minh,27211,ward,Hoa Binh
+79,municipality,Ho Chi Minh,27226,ward,Phu Tho
+79,municipality,Ho Chi Minh,27232,ward,Binh Thoi
+79,municipality,Ho Chi Minh,27238,ward,Minh Phung
+79,municipality,Ho Chi Minh,27259,ward,Xom Chieu
+79,municipality,Ho Chi Minh,27265,ward,Khanh Hoi
+79,municipality,Ho Chi Minh,27286,ward,Vinh Hoi
+79,municipality,Ho Chi Minh,27301,ward,Cho Quan
+79,municipality,Ho Chi Minh,27316,ward,An Dong
+79,municipality,Ho Chi Minh,27343,ward,Cho Lon
+79,municipality,Ho Chi Minh,27349,ward,Phu Lam
+79,municipality,Ho Chi Minh,27364,ward,Binh Phu
+79,municipality,Ho Chi Minh,27367,ward,Binh Tay
+79,municipality,Ho Chi Minh,27373,ward,Binh Tien
+79,municipality,Ho Chi Minh,27418,ward,Chanh Hung
+79,municipality,Ho Chi Minh,27424,ward,Binh Dong
+79,municipality,Ho Chi Minh,27427,ward,Phu Dinh
+79,municipality,Ho Chi Minh,27439,ward,Binh Hung Hoa
+79,municipality,Ho Chi Minh,27442,ward,Binh Tan
+79,municipality,Ho Chi Minh,27448,ward,Binh Tri Dong
+79,municipality,Ho Chi Minh,27457,ward,Tan Tao
+79,municipality,Ho Chi Minh,27460,ward,An Lac
+79,municipality,Ho Chi Minh,27475,ward,Tan Hung
+79,municipality,Ho Chi Minh,27478,ward,Tan Thuan
+79,municipality,Ho Chi Minh,27484,ward,Phu Thuan
+79,municipality,Ho Chi Minh,27487,ward,Tan My
+79,municipality,Ho Chi Minh,27496,commune,Tan An Hoi
+79,municipality,Ho Chi Minh,27508,commune,An Nhon Tay
+79,municipality,Ho Chi Minh,27511,commune,Nhuan Duc
+79,municipality,Ho Chi Minh,27526,commune,Thai My
+79,municipality,Ho Chi Minh,27541,commune,Phu Hoa Dong
+79,municipality,Ho Chi Minh,27544,commune,Binh My
+79,municipality,Ho Chi Minh,27553,commune,Cu Chi
+79,municipality,Ho Chi Minh,27559,commune,Hoc Mon
+79,municipality,Ho Chi Minh,27568,commune,Dong Thanh
+79,municipality,Ho Chi Minh,27577,commune,Xuan Thoi Son
+79,municipality,Ho Chi Minh,27592,commune,Ba Diem
+79,municipality,Ho Chi Minh,27595,commune,Tan Nhut
+79,municipality,Ho Chi Minh,27601,commune,Vinh Loc
+79,municipality,Ho Chi Minh,27604,commune,Tan Vinh Loc
+79,municipality,Ho Chi Minh,27610,commune,Binh Loi
+79,municipality,Ho Chi Minh,27619,commune,Binh Hung
+79,municipality,Ho Chi Minh,27628,commune,Hung Long
+79,municipality,Ho Chi Minh,27637,commune,Binh Chanh
+79,municipality,Ho Chi Minh,27655,commune,Nha Be
+79,municipality,Ho Chi Minh,27658,commune,Hiep Phuoc
+79,municipality,Ho Chi Minh,27664,commune,Can Gio
+79,municipality,Ho Chi Minh,27667,commune,Binh Khanh
+79,municipality,Ho Chi Minh,27673,commune,An Thoi Dong
+79,municipality,Ho Chi Minh,27676,commune,Thanh An
+80,province,Tay Ninh,25459,ward,Tan Ninh
+80,province,Tay Ninh,25480,ward,Binh Minh
+80,province,Tay Ninh,25486,commune,Tan Bien
+80,province,Tay Ninh,25489,commune,Tan Lap
+80,province,Tay Ninh,25498,commune,Thanh Binh
+80,province,Tay Ninh,25510,commune,Tra Vong
+80,province,Tay Ninh,25516,commune,Tan Chau
+80,province,Tay Ninh,25522,commune,Tan Dong
+80,province,Tay Ninh,25525,commune,Tan Hoi
+80,province,Tay Ninh,25531,commune,Tan Hoa
+80,province,Tay Ninh,25534,commune,Tan Thanh
+80,province,Tay Ninh,25549,commune,Tan Phu
+80,province,Tay Ninh,25552,commune,Duong Minh Chau
+80,province,Tay Ninh,25567,ward,Ninh Thanh
+80,province,Tay Ninh,25573,commune,Cau Khoi
+80,province,Tay Ninh,25579,commune,Loc Ninh
+80,province,Tay Ninh,25585,commune,Chau Thanh
+80,province,Tay Ninh,25588,commune,Hao Duoc
+80,province,Tay Ninh,25591,commune,Phuoc Vinh
+80,province,Tay Ninh,25606,commune,Hoa Hoi
+80,province,Tay Ninh,25621,commune,Ninh Dien
+80,province,Tay Ninh,25630,ward,Long Hoa
+80,province,Tay Ninh,25633,ward,Thanh Dien
+80,province,Tay Ninh,25645,ward,Hoa Thanh
+80,province,Tay Ninh,25654,ward,Go Dau
+80,province,Tay Ninh,25657,commune,Thanh Duc
+80,province,Tay Ninh,25663,commune,Phuoc Thanh
+80,province,Tay Ninh,25666,commune,Truong Mit
+80,province,Tay Ninh,25672,ward,Gia Loc
+80,province,Tay Ninh,25681,commune,Ben Cau
+80,province,Tay Ninh,25684,commune,Long Chu
+80,province,Tay Ninh,25702,commune,Long Thuan
+80,province,Tay Ninh,25708,ward,Trang Bang
+80,province,Tay Ninh,25711,commune,Hung Thuan
+80,province,Tay Ninh,25729,commune,Phuoc Chi
+80,province,Tay Ninh,25732,ward,An Tinh
+80,province,Tay Ninh,27694,ward,Long An
+80,province,Tay Ninh,27712,ward,Tan An
+80,province,Tay Ninh,27715,ward,Khanh Hau
+80,province,Tay Ninh,27721,commune,Tan Hung
+80,province,Tay Ninh,27727,commune,Hung Dien
+80,province,Tay Ninh,27736,commune,Vinh Thanh
+80,province,Tay Ninh,27748,commune,Vinh Chau
+80,province,Tay Ninh,27757,commune,Vinh Hung
+80,province,Tay Ninh,27763,commune,Khanh Hung
+80,province,Tay Ninh,27775,commune,Tuyen Binh
+80,province,Tay Ninh,27787,ward,Kien Tuong
+80,province,Tay Ninh,27793,commune,Binh Hiep
+80,province,Tay Ninh,27811,commune,Binh Hoa
+80,province,Tay Ninh,27817,commune,Tuyen Thanh
+80,province,Tay Ninh,27823,commune,Moc Hoa
+80,province,Tay Ninh,27826,commune,Tan Thanh
+80,province,Tay Ninh,27838,commune,Nhon Hoa Lap
+80,province,Tay Ninh,27841,commune,Hau Thanh
+80,province,Tay Ninh,27856,commune,Nhon Ninh
+80,province,Tay Ninh,27865,commune,Thanh Hoa
+80,province,Tay Ninh,27868,commune,Binh Thanh
+80,province,Tay Ninh,27877,commune,Thanh Phuoc
+80,province,Tay Ninh,27889,commune,Tan Tay
+80,province,Tay Ninh,27898,commune,Dong Thanh
+80,province,Tay Ninh,27907,commune,My Quy
+80,province,Tay Ninh,27925,commune,Duc Hue
+80,province,Tay Ninh,27931,commune,Hau Nghia
+80,province,Tay Ninh,27937,commune,Duc Hoa
+80,province,Tay Ninh,27943,commune,An Ninh
+80,province,Tay Ninh,27952,commune,Hiep Hoa
+80,province,Tay Ninh,27964,commune,Duc Lap
+80,province,Tay Ninh,27976,commune,My Hanh
+80,province,Tay Ninh,27979,commune,Hoa Khanh
+80,province,Tay Ninh,27991,commune,Ben Luc
+80,province,Tay Ninh,27994,commune,Thanh Loi
+80,province,Tay Ninh,28003,commune,Luong Hoa
+80,province,Tay Ninh,28015,commune,Binh Duc
+80,province,Tay Ninh,28018,commune,My Yen
+80,province,Tay Ninh,28036,commune,Thu Thua
+80,province,Tay Ninh,28051,commune,My Thanh
+80,province,Tay Ninh,28066,commune,My An
+80,province,Tay Ninh,28072,commune,Tan Long
+80,province,Tay Ninh,28075,commune,Tan Tru
+80,province,Tay Ninh,28087,commune,Nhut Tao
+80,province,Tay Ninh,28093,commune,Vam Co
+80,province,Tay Ninh,28108,commune,Can Duoc
+80,province,Tay Ninh,28114,commune,Rach Kien
+80,province,Tay Ninh,28126,commune,Long Cang
+80,province,Tay Ninh,28132,commune,My Le
+80,province,Tay Ninh,28138,commune,Tan Lan
+80,province,Tay Ninh,28144,commune,Long Huu
+80,province,Tay Ninh,28159,commune,Can Giuoc
+80,province,Tay Ninh,28165,commune,Phuoc Ly
+80,province,Tay Ninh,28177,commune,My Loc
+80,province,Tay Ninh,28201,commune,Phuoc Vinh Tay
+80,province,Tay Ninh,28207,commune,Tan Tap
+80,province,Tay Ninh,28210,commune,Tam Vu
+80,province,Tay Ninh,28222,commune,Vinh Cong
+80,province,Tay Ninh,28225,commune,Thuan My
+80,province,Tay Ninh,28243,commune,An Luc Long
+82,province,Dong Thap,28249,ward,Dao Thanh
+82,province,Dong Thap,28261,ward,My Tho
+82,province,Dong Thap,28270,ward,Thoi Son
+82,province,Dong Thap,28273,ward,My Phong
+82,province,Dong Thap,28285,ward,Trung An
+82,province,Dong Thap,28297,ward,Long Thuan
+82,province,Dong Thap,28306,ward,Go Cong
+82,province,Dong Thap,28315,ward,Binh Xuan
+82,province,Dong Thap,28321,commune,Tan Phuoc 1
+82,province,Dong Thap,28327,commune,Tan Phuoc 2
+82,province,Dong Thap,28336,commune,Hung Thanh
+82,province,Dong Thap,28345,commune,Tan Phuoc 3
+82,province,Dong Thap,28360,commune,Cai Be
+82,province,Dong Thap,28366,commune,Hau My
+82,province,Dong Thap,28378,commune,My Thien
+82,province,Dong Thap,28393,commune,Hoi Cu
+82,province,Dong Thap,28405,commune,My Duc Tay
+82,province,Dong Thap,28414,commune,My Loi
+82,province,Dong Thap,28426,commune,Thanh Hung
+82,province,Dong Thap,28429,commune,An Huu
+82,province,Dong Thap,28435,ward,My Phuoc Tay
+82,province,Dong Thap,28436,ward,Thanh Hoa
+82,province,Dong Thap,28439,ward,Cai Lay
+82,province,Dong Thap,28444,commune,Thanh Phu
+82,province,Dong Thap,28456,commune,My Thanh
+82,province,Dong Thap,28468,commune,Tan Phu
+82,province,Dong Thap,28471,commune,Binh Phu
+82,province,Dong Thap,28477,ward,Nhi Quy
+82,province,Dong Thap,28501,commune,Hiep Duc
+82,province,Dong Thap,28504,commune,Long Tien
+82,province,Dong Thap,28516,commune,Ngu Hiep
+82,province,Dong Thap,28519,commune,Chau Thanh
+82,province,Dong Thap,28525,commune,Tan Huong
+82,province,Dong Thap,28537,commune,Long Hung
+82,province,Dong Thap,28543,commune,Long Dinh
+82,province,Dong Thap,28564,commune,Binh Trung
+82,province,Dong Thap,28576,commune,Vinh Kim
+82,province,Dong Thap,28582,commune,Kim Son
+82,province,Dong Thap,28594,commune,Cho Gao
+82,province,Dong Thap,28603,commune,My Tinh An
+82,province,Dong Thap,28615,commune,Luong Hoa Lac
+82,province,Dong Thap,28627,commune,Tan Thuan Binh
+82,province,Dong Thap,28633,commune,An Thanh Thuy
+82,province,Dong Thap,28648,commune,Binh Ninh
+82,province,Dong Thap,28651,commune,Vinh Binh
+82,province,Dong Thap,28660,commune,Dong Son
+82,province,Dong Thap,28663,commune,Phu Thanh
+82,province,Dong Thap,28678,commune,Vinh Huu
+82,province,Dong Thap,28687,commune,Long Binh
+82,province,Dong Thap,28693,commune,Tan Thoi
+82,province,Dong Thap,28696,commune,Tan Phu Dong
+82,province,Dong Thap,28702,commune,Tan Hoa
+82,province,Dong Thap,28720,commune,Gia Thuan
+82,province,Dong Thap,28723,commune,Tan Dong
+82,province,Dong Thap,28729,ward,Son Qui
+82,province,Dong Thap,28738,commune,Tan Dien
+82,province,Dong Thap,28747,commune,Go Cong Dong
+82,province,Dong Thap,29869,ward,Cao Lanh
+82,province,Dong Thap,29884,ward,My Ngai
+82,province,Dong Thap,29888,ward,My Tra
+82,province,Dong Thap,29905,ward,Sa Dec
+82,province,Dong Thap,29926,commune,Tan Hong
+82,province,Dong Thap,29929,commune,Tan Ho Co
+82,province,Dong Thap,29938,commune,Tan Thanh
+82,province,Dong Thap,29944,commune,An Phuoc
+82,province,Dong Thap,29954,ward,An Binh
+82,province,Dong Thap,29955,ward,Hong Ngu
+82,province,Dong Thap,29971,commune,Thuong Phuoc
+82,province,Dong Thap,29978,ward,Thuong Lac
+82,province,Dong Thap,29983,commune,Long Khanh
+82,province,Dong Thap,29992,commune,Long Phu Thuan
+82,province,Dong Thap,30001,commune,Tram Chim
+82,province,Dong Thap,30010,commune,Tam Nong
+82,province,Dong Thap,30019,commune,An Hoa
+82,province,Dong Thap,30025,commune,Phu Cuong
+82,province,Dong Thap,30028,commune,An Long
+82,province,Dong Thap,30034,commune,Phu Tho
+82,province,Dong Thap,30037,commune,Thap Muoi
+82,province,Dong Thap,30043,commune,Phuong Thinh
+82,province,Dong Thap,30046,commune,Truong Xuan
+82,province,Dong Thap,30055,commune,My Qui
+82,province,Dong Thap,30061,commune,Doc Binh Kieu
+82,province,Dong Thap,30073,commune,Thanh My
+82,province,Dong Thap,30076,commune,My Tho
+82,province,Dong Thap,30085,commune,Ba Sao
+82,province,Dong Thap,30088,commune,Phong My
+82,province,Dong Thap,30112,commune,My Hiep
+82,province,Dong Thap,30118,commune,Binh Hang Trung
+82,province,Dong Thap,30130,commune,Thanh Binh
+82,province,Dong Thap,30154,commune,Tan Long
+82,province,Dong Thap,30157,commune,Tan Thanh
+82,province,Dong Thap,30163,commune,Binh Thanh
+82,province,Dong Thap,30169,commune,Lap Vo
+82,province,Dong Thap,30178,commune,My An Hung
+82,province,Dong Thap,30184,commune,Tan Khanh Trung
+82,province,Dong Thap,30208,commune,Hoa Long
+82,province,Dong Thap,30214,commune,Tan Duong
+82,province,Dong Thap,30226,commune,Lai Vung
+82,province,Dong Thap,30235,commune,Phong Hoa
+82,province,Dong Thap,30244,commune,Phu Huu
+82,province,Dong Thap,30253,commune,Tan Nhuan Dong
+82,province,Dong Thap,30259,commune,Tan Phu Trung
+86,province,Vinh Long,28756,ward,Phu Khuong
+86,province,Vinh Long,28777,ward,An Hoi
+86,province,Vinh Long,28783,ward,Son Dong
+86,province,Vinh Long,28789,ward,Ben Tre
+86,province,Vinh Long,28807,commune,Giao Long
+86,province,Vinh Long,28810,commune,Phu Tuc
+86,province,Vinh Long,28840,commune,Tan Phu
+86,province,Vinh Long,28858,ward,Phu Tan
+86,province,Vinh Long,28861,commune,Tien Thuy
+86,province,Vinh Long,28870,commune,Cho Lach
+86,province,Vinh Long,28879,commune,Phu Phung
+86,province,Vinh Long,28894,commune,Vinh Thanh
+86,province,Vinh Long,28901,commune,Hung Khanh Trung
+86,province,Vinh Long,28903,commune,Mo Cay
+86,province,Vinh Long,28915,commune,Phuoc My Trung
+86,province,Vinh Long,28921,commune,Tan Thanh Binh
+86,province,Vinh Long,28945,commune,Dong Khoi
+86,province,Vinh Long,28948,commune,Nhuan Phu Tan
+86,province,Vinh Long,28957,commune,An Dinh
+86,province,Vinh Long,28969,commune,Thanh Thoi
+86,province,Vinh Long,28981,commune,Huong My
+86,province,Vinh Long,28984,commune,Giong Trom
+86,province,Vinh Long,28987,commune,Luong Hoa
+86,province,Vinh Long,28993,commune,Luong Phu
+86,province,Vinh Long,28996,commune,Chau Hoa
+86,province,Vinh Long,29020,commune,Phuoc Long
+86,province,Vinh Long,29029,commune,Tan Hao
+86,province,Vinh Long,29044,commune,Hung Nhuong
+86,province,Vinh Long,29050,commune,Binh Dai
+86,province,Vinh Long,29062,commune,Phu Thuan
+86,province,Vinh Long,29077,commune,Loc Thuan
+86,province,Vinh Long,29083,commune,Chau Hung
+86,province,Vinh Long,29089,commune,Thanh Tri
+86,province,Vinh Long,29104,commune,Thanh Phuoc
+86,province,Vinh Long,29107,commune,Thoi Thuan
+86,province,Vinh Long,29110,commune,Ba Tri
+86,province,Vinh Long,29122,commune,My Chanh Hoa
+86,province,Vinh Long,29125,commune,Bao Thanh
+86,province,Vinh Long,29137,commune,Tan Xuan
+86,province,Vinh Long,29143,commune,An Ngai Trung
+86,province,Vinh Long,29158,commune,An Hiep
+86,province,Vinh Long,29167,commune,Tan Thuy
+86,province,Vinh Long,29182,commune,Thanh Phu
+86,province,Vinh Long,29191,commune,Quoi Dien
+86,province,Vinh Long,29194,commune,Dai Dien
+86,province,Vinh Long,29221,commune,Thanh Hai
+86,province,Vinh Long,29224,commune,An Qui
+86,province,Vinh Long,29227,commune,Thanh Phong
+86,province,Vinh Long,29242,ward,Tra Vinh
+86,province,Vinh Long,29254,ward,Nguyet Hoa
+86,province,Vinh Long,29263,ward,Long Duc
+86,province,Vinh Long,29266,commune,Cang Long
+86,province,Vinh Long,29275,commune,An Truong
+86,province,Vinh Long,29278,commune,Tan An
+86,province,Vinh Long,29287,commune,Binh Phu
+86,province,Vinh Long,29302,commune,Nhi Long
+86,province,Vinh Long,29308,commune,Cau Ke
+86,province,Vinh Long,29317,commune,An Phu Tan
+86,province,Vinh Long,29329,commune,Phong Thanh
+86,province,Vinh Long,29335,commune,Tam Ngai
+86,province,Vinh Long,29341,commune,Tieu Can
+86,province,Vinh Long,29362,commune,Hung Hoa
+86,province,Vinh Long,29365,commune,Tap Ngai
+86,province,Vinh Long,29371,commune,Tan Hoa
+86,province,Vinh Long,29374,commune,Chau Thanh
+86,province,Vinh Long,29386,commune,Song Loc
+86,province,Vinh Long,29398,ward,Hoa Thuan
+86,province,Vinh Long,29407,commune,Hung My
+86,province,Vinh Long,29410,commune,Hoa Minh
+86,province,Vinh Long,29413,commune,Long Hoa
+86,province,Vinh Long,29416,commune,Cau Ngang
+86,province,Vinh Long,29419,commune,My Long
+86,province,Vinh Long,29431,commune,Vinh Kim
+86,province,Vinh Long,29446,commune,Nhi Truong
+86,province,Vinh Long,29455,commune,Hiep My
+86,province,Vinh Long,29461,commune,Tra Cu
+86,province,Vinh Long,29467,commune,Tap Son
+86,province,Vinh Long,29476,commune,Luu Nghiep Anh
+86,province,Vinh Long,29489,commune,Ham Giang
+86,province,Vinh Long,29491,commune,Dai An
+86,province,Vinh Long,29497,commune,Don Chau
+86,province,Vinh Long,29506,commune,Long Hiep
+86,province,Vinh Long,29512,ward,Duyen Hai
+86,province,Vinh Long,29513,commune,Long Thanh
+86,province,Vinh Long,29516,ward,Truong Long Hoa
+86,province,Vinh Long,29518,commune,Long Huu
+86,province,Vinh Long,29530,commune,Ngu Lac
+86,province,Vinh Long,29533,commune,Long Vinh
+86,province,Vinh Long,29536,commune,Dong Hai
+86,province,Vinh Long,29551,ward,Long Chau
+86,province,Vinh Long,29557,ward,Phuoc Hau
+86,province,Vinh Long,29566,ward,Tan Ngai
+86,province,Vinh Long,29584,commune,An Binh
+86,province,Vinh Long,29590,ward,Thanh Duc
+86,province,Vinh Long,29593,ward,Tan Hanh
+86,province,Vinh Long,29602,commune,Long Ho
+86,province,Vinh Long,29611,commune,Phu Quoi
+86,province,Vinh Long,29623,commune,Nhon Phu
+86,province,Vinh Long,29638,commune,Binh Phuoc
+86,province,Vinh Long,29641,commune,Cai Nhum
+86,province,Vinh Long,29653,commune,Tan Long Hoi
+86,province,Vinh Long,29659,commune,Trung Thanh
+86,province,Vinh Long,29668,commune,Quoi An
+86,province,Vinh Long,29677,commune,Quoi Thien
+86,province,Vinh Long,29683,commune,Trung Hiep
+86,province,Vinh Long,29698,commune,Trung Ngai
+86,province,Vinh Long,29701,commune,Hieu Phung
+86,province,Vinh Long,29713,commune,Hieu Thanh
+86,province,Vinh Long,29719,commune,Tam Binh
+86,province,Vinh Long,29728,commune,Cai Ngang
+86,province,Vinh Long,29734,commune,Hoa Hiep
+86,province,Vinh Long,29740,commune,Song Phu
+86,province,Vinh Long,29767,commune,Ngai Tu
+86,province,Vinh Long,29770,ward,Cai Von
+86,province,Vinh Long,29771,ward,Binh Minh
+86,province,Vinh Long,29785,commune,Tan Luoc
+86,province,Vinh Long,29788,commune,My Thuan
+86,province,Vinh Long,29800,commune,Tan Quoi
+86,province,Vinh Long,29812,ward,Dong Thanh
+86,province,Vinh Long,29821,commune,Tra On
+86,province,Vinh Long,29830,commune,Hoa Binh
+86,province,Vinh Long,29836,commune,Tra Con
+86,province,Vinh Long,29845,commune,Vinh Xuan
+86,province,Vinh Long,29857,commune,Luc Si Thanh
+91,province,An Giang,30292,ward,Binh Duc
+91,province,An Giang,30301,ward,My Thoi
+91,province,An Giang,30307,ward,Long Xuyen
+91,province,An Giang,30313,commune,My Hoa Hung
+91,province,An Giang,30316,ward,Chau Doc
+91,province,An Giang,30325,ward,Vinh Te
+91,province,An Giang,30337,commune,An Phu
+91,province,An Giang,30341,commune,Khanh Binh
+91,province,An Giang,30346,commune,Nhon Hoi
+91,province,An Giang,30352,commune,Phu Huu
+91,province,An Giang,30367,commune,Vinh Hau
+91,province,An Giang,30376,ward,Tan Chau
+91,province,An Giang,30377,ward,Long Phu
+91,province,An Giang,30385,commune,Vinh Xuong
+91,province,An Giang,30388,commune,Tan An
+91,province,An Giang,30403,commune,Chau Phong
+91,province,An Giang,30406,commune,Phu Tan
+91,province,An Giang,30409,commune,Cho Vam
+91,province,An Giang,30421,commune,Phu Lam
+91,province,An Giang,30430,commune,Hoa Lac
+91,province,An Giang,30436,commune,Phu An
+91,province,An Giang,30445,commune,Binh Thanh Dong
+91,province,An Giang,30463,commune,Chau Phu
+91,province,An Giang,30469,commune,My Duc
+91,province,An Giang,30478,commune,Vinh Thanh Trung
+91,province,An Giang,30481,commune,Thanh My Tay
+91,province,An Giang,30487,commune,Binh My
+91,province,An Giang,30502,ward,Thoi Son
+91,province,An Giang,30505,ward,Chi Lang
+91,province,An Giang,30520,ward,Tinh Bien
+91,province,An Giang,30526,commune,An Cu
+91,province,An Giang,30538,commune,Nui Cam
+91,province,An Giang,30544,commune,Tri Ton
+91,province,An Giang,30547,commune,Ba Chuc
+91,province,An Giang,30568,commune,Vinh Gia
+91,province,An Giang,30577,commune,O Lam
+91,province,An Giang,30580,commune,Co To
+91,province,An Giang,30589,commune,An Chau
+91,province,An Giang,30595,commune,Can Dang
+91,province,An Giang,30604,commune,Vinh An
+91,province,An Giang,30607,commune,Binh Hoa
+91,province,An Giang,30619,commune,Vinh Hanh
+91,province,An Giang,30628,commune,Cho Moi
+91,province,An Giang,30631,commune,Long Dien
+91,province,An Giang,30643,commune,Cu Lao Gieng
+91,province,An Giang,30658,commune,Nhon My
+91,province,An Giang,30664,commune,Long Kien
+91,province,An Giang,30673,commune,Hoi An
+91,province,An Giang,30682,commune,Thoai Son
+91,province,An Giang,30685,commune,Phu Hoa
+91,province,An Giang,30688,commune,Oc Eo
+91,province,An Giang,30691,commune,Tay Phu
+91,province,An Giang,30697,commune,Vinh Trach
+91,province,An Giang,30709,commune,Dinh My
+91,province,An Giang,30742,ward,Rach Gia
+91,province,An Giang,30760,ward,Vinh Thong
+91,province,An Giang,30766,ward,To Chau
+91,province,An Giang,30769,ward,Ha Tien
+91,province,An Giang,30781,commune,Tien Hai
+91,province,An Giang,30787,commune,Kien Luong
+91,province,An Giang,30790,commune,Hoa Dien
+91,province,An Giang,30793,commune,Vinh Dieu
+91,province,An Giang,30796,commune,Giang Thanh
+91,province,An Giang,30811,commune,Son Hai
+91,province,An Giang,30814,commune,Hon Nghe
+91,province,An Giang,30817,commune,Hon Dat
+91,province,An Giang,30823,commune,Binh Son
+91,province,An Giang,30826,commune,Binh Giang
+91,province,An Giang,30835,commune,Son Kien
+91,province,An Giang,30838,commune,My Thuan
+91,province,An Giang,30850,commune,Tan Hiep
+91,province,An Giang,30856,commune,Tan Hoi
+91,province,An Giang,30874,commune,Thanh Dong
+91,province,An Giang,30880,commune,Chau Thanh
+91,province,An Giang,30886,commune,Thanh Loc
+91,province,An Giang,30898,commune,Binh An
+91,province,An Giang,30904,commune,Giong Rieng
+91,province,An Giang,30910,commune,Thanh Hung
+91,province,An Giang,30928,commune,Ngoc Chuc
+91,province,An Giang,30934,commune,Hoa Hung
+91,province,An Giang,30943,commune,Long Thanh
+91,province,An Giang,30949,commune,Hoa Thuan
+91,province,An Giang,30952,commune,Go Quao
+91,province,An Giang,30958,commune,Dinh Hoa
+91,province,An Giang,30970,commune,Vinh Hoa Hung
+91,province,An Giang,30982,commune,Vinh Tuy
+91,province,An Giang,30985,commune,An Bien
+91,province,An Giang,30988,commune,Tay Yen
+91,province,An Giang,31006,commune,Dong Thai
+91,province,An Giang,31012,commune,Vinh Hoa
+91,province,An Giang,31018,commune,An Minh
+91,province,An Giang,31024,commune,Dong Hoa
+91,province,An Giang,31027,commune,U Minh Thuong
+91,province,An Giang,31031,commune,Tan Thanh
+91,province,An Giang,31036,commune,Dong Hung
+91,province,An Giang,31042,commune,Van Khanh
+91,province,An Giang,31051,commune,Vinh Phong
+91,province,An Giang,31064,commune,Vinh Binh
+91,province,An Giang,31069,commune,Vinh Thuan
+91,province,An Giang,31078,special_zone,Phu Quoc
+91,province,An Giang,31105,special_zone,Tho Chau
+91,province,An Giang,31108,special_zone,Kien Hai
+92,municipality,Can Tho,31120,ward,Cai Khe
+92,municipality,Can Tho,31135,ward,Ninh Kieu
+92,municipality,Can Tho,31147,ward,Tan An
+92,municipality,Can Tho,31150,ward,An Binh
+92,municipality,Can Tho,31153,ward,O Mon
+92,municipality,Can Tho,31157,ward,Thoi Long
+92,municipality,Can Tho,31162,ward,Phuoc Thoi
+92,municipality,Can Tho,31168,ward,Binh Thuy
+92,municipality,Can Tho,31174,ward,Thoi An Dong
+92,municipality,Can Tho,31183,ward,Long Tuyen
+92,municipality,Can Tho,31186,ward,Cai Rang
+92,municipality,Can Tho,31201,ward,Hung Phu
+92,municipality,Can Tho,31207,ward,Thot Not
+92,municipality,Can Tho,31213,ward,Tan Loc
+92,municipality,Can Tho,31217,ward,Trung Nhut
+92,municipality,Can Tho,31228,ward,Thuan Hung
+92,municipality,Can Tho,31231,commune,Thanh An
+92,municipality,Can Tho,31232,commune,Vinh Thanh
+92,municipality,Can Tho,31237,commune,Vinh Trinh
+92,municipality,Can Tho,31246,commune,Thanh Quoi
+92,municipality,Can Tho,31249,commune,Thanh Phu
+92,municipality,Can Tho,31255,commune,Trung Hung
+92,municipality,Can Tho,31258,commune,Thoi Lai
+92,municipality,Can Tho,31261,commune,Co Do
+92,municipality,Can Tho,31264,commune,Thoi Hung
+92,municipality,Can Tho,31273,commune,Dong Hiep
+92,municipality,Can Tho,31282,commune,Dong Thuan
+92,municipality,Can Tho,31288,commune,Truong Thanh
+92,municipality,Can Tho,31294,commune,Truong Xuan
+92,municipality,Can Tho,31299,commune,Phong Dien
+92,municipality,Can Tho,31309,commune,Truong Long
+92,municipality,Can Tho,31315,commune,Nhon Ai
+92,municipality,Can Tho,31321,ward,Vi Thanh
+92,municipality,Can Tho,31333,ward,Vi Tan
+92,municipality,Can Tho,31338,commune,Hoa Luu
+92,municipality,Can Tho,31340,ward,Nga Bay
+92,municipality,Can Tho,31342,commune,Tan Hoa
+92,municipality,Can Tho,31348,commune,Truong Long Tay
+92,municipality,Can Tho,31360,commune,Thanh Xuan
+92,municipality,Can Tho,31366,commune,Chau Thanh
+92,municipality,Can Tho,31369,commune,Dong Phuoc
+92,municipality,Can Tho,31378,commune,Phu Huu
+92,municipality,Can Tho,31393,commune,Hoa An
+92,municipality,Can Tho,31396,commune,Hiep Hung
+92,municipality,Can Tho,31399,commune,Tan Binh
+92,municipality,Can Tho,31408,commune,Thanh Hoa
+92,municipality,Can Tho,31411,ward,Dai Thanh
+92,municipality,Can Tho,31420,commune,Phung Hiep
+92,municipality,Can Tho,31426,commune,Phuong Binh
+92,municipality,Can Tho,31432,commune,Tan Phuoc Hung
+92,municipality,Can Tho,31441,commune,Vi Thuy
+92,municipality,Can Tho,31453,commune,Vinh Thuan Dong
+92,municipality,Can Tho,31459,commune,Vinh Tuong
+92,municipality,Can Tho,31465,commune,Vi Thanh 1
+92,municipality,Can Tho,31471,ward,Long My
+92,municipality,Can Tho,31473,ward,Long Binh
+92,municipality,Can Tho,31480,ward,Long Phu 1
+92,municipality,Can Tho,31489,commune,Vinh Vien
+92,municipality,Can Tho,31492,commune,Luong Tam
+92,municipality,Can Tho,31495,commune,Xa Phien
+92,municipality,Can Tho,31507,ward,Soc Trang
+92,municipality,Can Tho,31510,ward,Phu Loi
+92,municipality,Can Tho,31528,commune,Ke Sach
+92,municipality,Can Tho,31531,commune,An Lac Thon
+92,municipality,Can Tho,31537,commune,Phong Nam
+92,municipality,Can Tho,31540,commune,Thoi An Hoi
+92,municipality,Can Tho,31552,commune,Nhon My
+92,municipality,Can Tho,31561,commune,Dai Hai
+92,municipality,Can Tho,31567,commune,My Tu
+92,municipality,Can Tho,31569,commune,Phu Tam
+92,municipality,Can Tho,31570,commune,Ho Dac Kien
+92,municipality,Can Tho,31579,commune,Long Hung
+92,municipality,Can Tho,31582,commune,Thuan Hoa
+92,municipality,Can Tho,31591,commune,My Huong
+92,municipality,Can Tho,31594,commune,An Ninh
+92,municipality,Can Tho,31603,commune,My Phuoc
+92,municipality,Can Tho,31615,commune,An Thanh
+92,municipality,Can Tho,31633,commune,Cu Lao Dung
+92,municipality,Can Tho,31639,commune,Long Phu
+92,municipality,Can Tho,31645,commune,Dai Ngai
+92,municipality,Can Tho,31654,commune,Truong Khanh
+92,municipality,Can Tho,31666,commune,Tan Thanh
+92,municipality,Can Tho,31673,commune,Tran De
+92,municipality,Can Tho,31675,commune,Lieu Tu
+92,municipality,Can Tho,31679,commune,Lich Hoi Thuong
+92,municipality,Can Tho,31684,ward,My Xuyen
+92,municipality,Can Tho,31687,commune,Tai Van
+92,municipality,Can Tho,31699,commune,Thanh Thoi An
+92,municipality,Can Tho,31708,commune,Nhu Gia
+92,municipality,Can Tho,31717,commune,Hoa Tu
+92,municipality,Can Tho,31723,commune,Ngoc To
+92,municipality,Can Tho,31726,commune,Gia Hoa
+92,municipality,Can Tho,31732,ward,Nga Nam
+92,municipality,Can Tho,31741,commune,Tan Long
+92,municipality,Can Tho,31753,ward,My Quoi
+92,municipality,Can Tho,31756,commune,Phu Loc
+92,municipality,Can Tho,31759,commune,Lam Tan
+92,municipality,Can Tho,31777,commune,Vinh Loi
+92,municipality,Can Tho,31783,ward,Vinh Chau
+92,municipality,Can Tho,31789,ward,Khanh Hoa
+92,municipality,Can Tho,31795,commune,Vinh Hai
+92,municipality,Can Tho,31804,ward,Vinh Phuoc
+92,municipality,Can Tho,31810,commune,Lai Hoa
+96,province,Ca Mau,31825,ward,Bac Lieu
+96,province,Ca Mau,31834,ward,Vinh Trach
+96,province,Ca Mau,31840,ward,Hiep Thanh
+96,province,Ca Mau,31843,commune,Hong Dan
+96,province,Ca Mau,31849,commune,Ninh Quoi
+96,province,Ca Mau,31858,commune,Vinh Loc
+96,province,Ca Mau,31864,commune,Ninh Thanh Loi
+96,province,Ca Mau,31867,commune,Phuoc Long
+96,province,Ca Mau,31876,commune,Vinh Phuoc
+96,province,Ca Mau,31882,commune,Vinh Thanh
+96,province,Ca Mau,31885,commune,Phong Hiep
+96,province,Ca Mau,31891,commune,Hoa Binh
+96,province,Ca Mau,31894,commune,Chau Thoi
+96,province,Ca Mau,31900,commune,Vinh Loi
+96,province,Ca Mau,31906,commune,Hung Hoi
+96,province,Ca Mau,31918,commune,Vinh My
+96,province,Ca Mau,31927,commune,Vinh Hau
+96,province,Ca Mau,31942,ward,Gia Rai
+96,province,Ca Mau,31951,ward,Lang Tron
+96,province,Ca Mau,31957,commune,Phong Thanh
+96,province,Ca Mau,31972,commune,Ganh Hao
+96,province,Ca Mau,31975,commune,Dong Hai
+96,province,Ca Mau,31985,commune,Long Dien
+96,province,Ca Mau,31988,commune,An Trach
+96,province,Ca Mau,31993,commune,Dinh Thanh
+96,province,Ca Mau,32002,ward,An Xuyen
+96,province,Ca Mau,32014,ward,Ly Van Lam
+96,province,Ca Mau,32025,ward,Tan Thanh
+96,province,Ca Mau,32041,ward,Hoa Thanh
+96,province,Ca Mau,32044,commune,Nguyen Phich
+96,province,Ca Mau,32047,commune,U Minh
+96,province,Ca Mau,32059,commune,Khanh An
+96,province,Ca Mau,32062,commune,Khanh Lam
+96,province,Ca Mau,32065,commune,Thoi Binh
+96,province,Ca Mau,32069,commune,Bien Bach
+96,province,Ca Mau,32071,commune,Tri Phai
+96,province,Ca Mau,32083,commune,Tan Loc
+96,province,Ca Mau,32092,commune,Ho Thi Ky
+96,province,Ca Mau,32095,commune,Tran Van Thoi
+96,province,Ca Mau,32098,commune,Song Doc
+96,province,Ca Mau,32104,commune,Da Bac
+96,province,Ca Mau,32110,commune,Khanh Binh
+96,province,Ca Mau,32119,commune,Khanh Hung
+96,province,Ca Mau,32128,commune,Cai Nuoc
+96,province,Ca Mau,32134,commune,Luong The Tran
+96,province,Ca Mau,32137,commune,Tan Hung
+96,province,Ca Mau,32140,commune,Hung My
+96,province,Ca Mau,32152,commune,Dam Doi
+96,province,Ca Mau,32155,commune,Ta An Khuong
+96,province,Ca Mau,32161,commune,Tran Phan
+96,province,Ca Mau,32167,commune,Tan Thuan
+96,province,Ca Mau,32182,commune,Quach Pham
+96,province,Ca Mau,32185,commune,Thanh Tung
+96,province,Ca Mau,32188,commune,Tan Tien
+96,province,Ca Mau,32191,commune,Nam Can
+96,province,Ca Mau,32201,commune,Dat Moi
+96,province,Ca Mau,32206,commune,Tam Giang
+96,province,Ca Mau,32212,commune,Cai Doi Vam
+96,province,Ca Mau,32214,commune,Phu My
+96,province,Ca Mau,32218,commune,Phu Tan
+96,province,Ca Mau,32227,commune,Nguyen Viet Khai
+96,province,Ca Mau,32236,commune,Tan An
+96,province,Ca Mau,32244,commune,Phan Ngoc Hien
+96,province,Ca Mau,32248,commune,Dat Mui

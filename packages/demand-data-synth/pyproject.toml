@@ -1,0 +1,89 @@
+[project]
+name = "demand-data-synth"
+version = "0.1.0"
+description = "Configuration for a synthetic Vietnamese beverage supply chain."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# The wheel includes resources under the package directory.
+source-include = ["src/demand_data_synth/reference/*.csv"]
+
+[tool.pyrefly]
+project-includes = ["src/**/*.py"]
+python-interpreter-path = ".venv/bin/python"
+
+[tool.ruff.lint.isort.sections]
+self = ["demand_data_synth"]
+private = []
+
+[tool.ruff]
+line-length = 120
+fix = true
+src = ["src"]
+exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = [
+    # https://docs.astral.sh/ruff/rules/#pyflakes-f
+    "F", # Pyflakes
+    # https://docs.astral.sh/ruff/rules/#pycodestyle-e-w
+    "E", # pycodestyle
+    "W", # Warning
+    # https://docs.astral.sh/ruff/rules/#flake8-comprehensions-c4
+    # https://docs.astral.sh/ruff/rules/#mccabe-c90
+    # "C", # Complexity (mccabe+) & comprehensions
+    # https://docs.astral.sh/ruff/rules/#pyupgrade-up
+    "UP", # pyupgrade
+    # https://docs.astral.sh/ruff/rules/#isort-i
+    "I", # isort
+]
+ignore = [
+    # https://docs.astral.sh/ruff/rules/#pycodestyle-e-w
+    # https://docs.astral.sh/ruff/rules/#pyupgrade-up
+    "UP006", # use-pep585-annotation
+    "UP007", # use-pep604-annotation
+    "E741",  # Ambiguous variable name
+    # "UP035", # deprecated-assertion
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "private",
+    "first-party",
+    "self",
+    "local-folder",
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+quote-style = "double"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: end-to-end integration tests (deselected by default)",
+]
+addopts = "-m 'not integration'"
+
+[dependency-groups]
+dev = [
+    "prek",
+    "pyrefly",
+    "pytest",
+    "pytest-cov",
+    "python-dotenv",
+    "ruff",
+]
