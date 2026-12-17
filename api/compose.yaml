@@ -1,0 +1,81 @@
+x-s3: &s3_env
+  PLANNING_S3_ACCESS_KEY: ${PLANNING_S3_ACCESS_KEY:-GK0123456789abcdef01234567}
+  PLANNING_S3_SECRET_KEY: ${PLANNING_S3_SECRET_KEY:-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+  PLANNING_S3_BUCKET: ${PLANNING_S3_BUCKET:-planning}
+services:
+  postgres:
+    image: postgres:17.11
+    environment:
+      POSTGRES_USER: planning
+      POSTGRES_PASSWORD: planning
+      POSTGRES_DB: planning
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "planning"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+  garage:
+    environment:
+      GARAGE_ADMIN_TOKEN: ${PLANNING_GARAGE_ADMIN_TOKEN:-planning-demo-init-token}
+    image: dxflrs/garage:v2.1.0
+    volumes:
+      - garage:/var/lib/garage
+      - ./garage.toml:/etc/garage.toml:ro
+  garage-init:
+    build:
+      context: .
+      dockerfile: GarageInit.Dockerfile
+    entrypoint: ["/bin/sh", "/init-garage.sh"]
+    environment:
+      <<: *s3_env
+      PLANNING_GARAGE_ADMIN_TOKEN: ${PLANNING_GARAGE_ADMIN_TOKEN:-planning-demo-init-token}
+    volumes:
+      - ./garage.toml:/etc/garage.toml:ro
+      - ./init-garage.sh:/init-garage.sh:ro
+    depends_on:
+      - garage
+  api:
+    build:
+      context: ..
+      dockerfile: api/Dockerfile
+    environment: &app_env
+      <<: *s3_env
+      PLANNING_DATABASE_URL: postgresql://planning:planning@postgres:5432/planning
+      PLANNING_REDIS_URL: redis://redis:6379/0
+      PLANNING_S3_ENDPOINT: http://garage:3900
+      POLARS_MAX_THREADS: 2
+      OPENBLAS_NUM_THREADS: 1
+    depends_on:
+      postgres:
+        condition: service_healthy
+      garage-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "uv", "run", "--no-sync", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/v1/health', timeout=3).close()"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+    ports:
+      - "127.0.0.1:${PLANNING_PORT:-8000}:8000"
+  worker:
+    build:
+      context: ..
+      dockerfile: api/Dockerfile
+    environment: *app_env
+    command: ["uv", "run", "--no-sync", "python", "-m", "planning_api.workers"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      garage-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+volumes:
+  postgres:
+  garage:

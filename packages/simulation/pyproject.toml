@@ -1,0 +1,28 @@
+[project]
+name = "simulation"
+version = "0.1.0"
+description = "Polars interfaces for inventory and replenishment simulation"
+readme = "README.md"
+authors = [
+    { name = "truonghm", email = "10404416+truonghm@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "polars>=2.2.0",
+    "pydantic>=2.14.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pyrefly]
+project-includes = ["src/**/*.py"]
+python-interpreter-path = "../../.venv/bin/python"
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint.isort.sections]
+self = ["simulation"]
+private = ["forecasting", "simulation"]
