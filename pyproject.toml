@@ -1,0 +1,76 @@
+[project]
+name = "demand-sim"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "prek>=0.6.1",
+    "pyrefly>=1.5.3",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "python-dotenv>=1.2.4",
+    "ruff>=0.17.7",
+]
+
+[tool.uv.workspace]
+members = ["api", "packages/forecasting", "packages/simulation"]
+
+[tool.ruff]
+line-length = 120
+fix = true
+src = ["src"]
+exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = [
+    # https://docs.astral.sh/ruff/rules/#pyflakes-f
+    "F", # Pyflakes
+    # https://docs.astral.sh/ruff/rules/#pycodestyle-e-w
+    "E", # pycodestyle
+    "W", # Warning
+    # https://docs.astral.sh/ruff/rules/#flake8-comprehensions-c4
+    # https://docs.astral.sh/ruff/rules/#mccabe-c90
+    # "C", # Complexity (mccabe+) & comprehensions
+    # https://docs.astral.sh/ruff/rules/#pyupgrade-up
+    "UP", # pyupgrade
+    # https://docs.astral.sh/ruff/rules/#isort-i
+    "I", # isort
+]
+ignore = [
+    # https://docs.astral.sh/ruff/rules/#pycodestyle-e-w
+    # https://docs.astral.sh/ruff/rules/#pyupgrade-up
+    "UP006", # use-pep585-annotation
+    "UP007", # use-pep604-annotation
+    "E741",  # Ambiguous variable name
+    # "UP035", # deprecated-assertion
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "private",
+    "first-party",
+    "self",
+    "local-folder",
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+quote-style = "double"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: end-to-end integration tests (deselected by default)",
+]
+addopts = "-x -m 'not integration'"
+testpaths = ["tests"]
