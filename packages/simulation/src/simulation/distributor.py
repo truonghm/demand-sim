@@ -6,7 +6,7 @@ from typing import Literal
 
 import polars as pl
 
-from .inventory import Settings, SimulationResult, ZERO, frame, quantity
+from .inventory import ZERO, Settings, SimulationResult, frame, quantity
 
 
 class DistributorSettings(Settings):
@@ -64,8 +64,12 @@ def project_distributor_stock(
         requested = quantity(row["sales_out"])
         if requested < 0 or settings.historical_daily_rate is not None and settings.historical_daily_rate < 0:
             raise ValueError(f"Distributor demand must be nonnegative for {key}.")
-        matches = [target for target in target_rows if (target["distributor_id"], target["product_id"]) == key[:2]
-                   and target["effective_from"] <= period <= (target.get("effective_to") or date.max)]
+        matches = [
+            target
+            for target in target_rows
+            if (target["distributor_id"], target["product_id"]) == key[:2]
+            and target["effective_from"] <= period <= (target.get("effective_to") or date.max)
+        ]
         if len(matches) != 1 or matches[0]["target_stock_days"] < 0:
             raise ValueError(f"A unique nonnegative stock target is required for {key} in {period}.")
         rate = settings.historical_daily_rate
@@ -74,7 +78,9 @@ def project_distributor_stock(
         target = rate * matches[0]["target_stock_days"]
         raw = target + requested - initial
         if raw < 0:
-            warnings.append({"date": period, "distributor_id": key[0], "product_id": key[1], "code": "negative_required_in"})
+            warnings.append(
+                {"date": period, "distributor_id": key[0], "product_id": key[1], "code": "negative_required_in"}
+            )
         required = max(ZERO, raw)
         if settings.supply_mode == "unlimited":
             delivered = required
@@ -85,10 +91,32 @@ def project_distributor_stock(
         actual = min(requested, initial + delivered)
         closing = initial + delivered - actual
         positions[key] = period, closing
-        output.append({"date": period, "distributor_id": key[0], "product_id": key[1], "unit": key[2],
-                       "opening": initial, "target_closing": target, "requested_in": required, "delivered_in": delivered,
-                       "requested_out": requested, "actual_out": actual, "closing": closing, "unmet_sales": requested - actual,
-                       "gap_to_target": target - closing})
-    amounts = ("opening", "target_closing", "requested_in", "delivered_in", "requested_out", "actual_out", "closing",
-               "unmet_sales", "gap_to_target")
+        output.append(
+            {
+                "date": period,
+                "distributor_id": key[0],
+                "product_id": key[1],
+                "unit": key[2],
+                "opening": initial,
+                "target_closing": target,
+                "requested_in": required,
+                "delivered_in": delivered,
+                "requested_out": requested,
+                "actual_out": actual,
+                "closing": closing,
+                "unmet_sales": requested - actual,
+                "gap_to_target": target - closing,
+            }
+        )
+    amounts = (
+        "opening",
+        "target_closing",
+        "requested_in",
+        "delivered_in",
+        "requested_out",
+        "actual_out",
+        "closing",
+        "unmet_sales",
+        "gap_to_target",
+    )
     return SimulationResult({"fact_distributor_projection": frame(output, amounts)}, {"warnings": warnings})

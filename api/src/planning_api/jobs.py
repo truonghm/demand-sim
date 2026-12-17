@@ -15,7 +15,7 @@ from redis import Redis
 from rq import Queue
 from rq.exceptions import DuplicateJobError
 
-from .storage import Document, Problem, Store, connect, fingerprint, required
+from .storage import Document, Problem, Store, checked, connect, fingerprint, mapping, required
 
 LOG = logging.getLogger(__name__)
 TIMEOUT = int(os.getenv("PLANNING_WORKER_TIMEOUT", "900"))
@@ -35,18 +35,28 @@ class JobManifest(BaseModel):
 
 def redis_connection() -> Redis:
     """Connect to the job transport."""
-    return Redis.from_url(os.getenv("PLANNING_REDIS_URL", "redis://localhost:6379/0"),
-                          socket_connect_timeout=3, socket_timeout=15)
+    return Redis.from_url(
+        os.getenv("PLANNING_REDIS_URL", "redis://localhost:6379/0"), socket_connect_timeout=3, socket_timeout=15
+    )
 
 
 def submit(store: Store, kind: str, inputs: dict[str, str], settings: Document, key: str | None) -> Document:
     """Persist pinned versions and the outbox entry in one transaction."""
     versions = {role: store.version(identity)["sha256"] for role, identity in inputs.items()}
     request = JobManifest(
-        inputs=inputs, checksums=versions, settings=settings,
-        package_versions={package: version(package) for package in (
-            "forecasting", "simulation", "planning-api", "statsforecast", "polars",
-        )},
+        inputs=inputs,
+        checksums=versions,
+        settings=settings,
+        package_versions={
+            package: version(package)
+            for package in (
+                "forecasting",
+                "simulation",
+                "planning-api",
+                "statsforecast",
+                "polars",
+            )
+        },
     ).model_dump(mode="json")
     checksum = fingerprint(request)
     identity = str(uuid4())
@@ -57,12 +67,16 @@ def submit(store: Store, kind: str, inputs: dict[str, str], settings: Document, 
         (identity, store.client_id, kind, key, checksum, Jsonb(request)),
     ).fetchone()
     if row is None:
-        row = required(store.connection.execute(
-            "SELECT id, status, request_hash FROM job WHERE client_id = %s AND kind = %s AND idempotency_key = %s",
-            (store.client_id, kind, key),
-        ).fetchone())
+        row = required(
+            store.connection.execute(
+                "SELECT id, status, request_hash FROM job WHERE client_id = %s AND kind = %s AND idempotency_key = %s",
+                (store.client_id, kind, key),
+            ).fetchone()
+        )
         if row["request_hash"] != checksum:
-            raise Problem(409, "idempotency_conflict", "The idempotency key already identifies different inputs or settings.")
+            raise Problem(
+                409, "idempotency_conflict", "The idempotency key already identifies different inputs or settings."
+            )
         identity = str(row["id"])
     else:
         store.connection.execute("INSERT INTO outbox(job_id) VALUES (%s)", (identity,))
@@ -72,9 +86,12 @@ def submit(store: Store, kind: str, inputs: dict[str, str], settings: Document, 
 
 def job_for_client(store: Store, identity: str) -> Document:
     """Read the persisted status for a client job."""
-    return required(store.connection.execute(
-        "SELECT * FROM job WHERE id = %s AND client_id = %s", (identity, store.client_id),
-    ).fetchone())
+    return required(
+        store.connection.execute(
+            "SELECT * FROM job WHERE id = %s AND client_id = %s",
+            (identity, store.client_id),
+        ).fetchone()
+    )
 
 
 def _dispatch() -> None:
@@ -91,7 +108,8 @@ def _dispatch() -> None:
                     RETURNING id
                 )
                 UPDATE outbox SET dispatched_at = NULL WHERE job_id IN (SELECT id FROM requeued)
-                """, (HEARTBEAT * 4, TIMEOUT + HEARTBEAT),
+                """,
+                (HEARTBEAT * 4, TIMEOUT + HEARTBEAT),
             )
             connection.execute(
                 """
@@ -100,7 +118,8 @@ def _dispatch() -> None:
                 WHERE status = 'running' AND attempt >= 2
                   AND (heartbeat_at < now() - make_interval(secs => %s)
                        OR started_at < now() - make_interval(secs => %s))
-                """, (HEARTBEAT * 4, TIMEOUT + HEARTBEAT),
+                """,
+                (HEARTBEAT * 4, TIMEOUT + HEARTBEAT),
             )
             entries = connection.execute(
                 """SELECT job.id, job.kind, job.attempt, outbox.dispatched_at FROM outbox
@@ -111,11 +130,17 @@ def _dispatch() -> None:
             for entry in entries:
                 queue_name = "simulation" if entry["kind"] == "simulation" else "forecast"
                 job_id = str(entry["id"])
-                delivery = f"{job_id}-{entry['attempt'] + 1}"
+                attempt = checked(entry["attempt"], int) + 1
+                delivery = f"{job_id}-{attempt}"
                 try:
                     Queue(queue_name, connection=redis).enqueue_call(
-                        "planning_api.workers.run_job", args=(job_id, entry["attempt"] + 1), job_id=delivery,
-                        timeout=TIMEOUT, unique=True, result_ttl=30, failure_ttl=30,
+                        "planning_api.workers.run_job",
+                        args=(job_id, attempt),
+                        job_id=delivery,
+                        timeout=TIMEOUT,
+                        unique=True,
+                        result_ttl=30,
+                        failure_ttl=30,
                     )
                 except DuplicateJobError:
                     pass
@@ -150,11 +175,19 @@ def _failure(identity: str, attempt: int, error: Exception, kind: str) -> None:
     retryable = isinstance(error, OperationalError | BotoCoreError) or (
         isinstance(error, ClientError) and error.response["ResponseMetadata"]["HTTPStatusCode"] >= 500
     )
-    detail = {"code": error.code if isinstance(error, Problem) else "calculation_failed",
-              "message": str(error), "retryable": retryable,
-              "affected_table": (error.field if isinstance(error, Problem) and error.field else
-                                 "daily_demand" if kind == "simulation" else "history"),
-              "details": error.details if isinstance(error, Problem) else []}
+    detail = {
+        "code": error.code if isinstance(error, Problem) else "calculation_failed",
+        "message": str(error),
+        "retryable": retryable,
+        "affected_table": (
+            error.field
+            if isinstance(error, Problem) and error.field
+            else "daily_demand"
+            if kind == "simulation"
+            else "history"
+        ),
+        "details": error.details if isinstance(error, Problem) else [],
+    }
     status = "queued" if retryable and attempt < 2 else "failed"
     with connect() as connection:
         changed = connection.execute(
@@ -182,30 +215,36 @@ def run_claimed(identity: str, attempt: int) -> None:
     heartbeat = Thread(target=_heartbeat, args=(identity, attempt, stop), daemon=True)
     heartbeat.start()
     try:
-        request = JobManifest.model_validate(job["request"]).model_dump(mode="json")
-        installed = {package: version(package) for package in request["package_versions"]}
-        if installed != request["package_versions"]:
-            raise Problem(409, "package_revision_changed", "The worker package versions differ from the pinned submission.",
-                          job["kind"], details=[{"pinned": request["package_versions"], "installed": installed}])
-        client_id: UUID = job["client_id"]
+        request = JobManifest.model_validate(job["request"])
+        kind = checked(job["kind"], str)
+        installed = {package: version(package) for package in request.package_versions}
+        if installed != request.package_versions:
+            raise Problem(
+                409,
+                "package_revision_changed",
+                "The worker package versions differ from the pinned submission.",
+                kind,
+                details=[{"pinned": request.package_versions, "installed": installed}],
+            )
+        client_id = checked(job["client_id"], UUID)
         with connect() as connection:
             store = Store(connection, client_id)
-            inputs = request["inputs"]
+            inputs = {role: str(version_id) for role, version_id in request.inputs.items()}
             for role, version_id in inputs.items():
-                if store.version(version_id)["sha256"] != request["checksums"][role]:
+                if store.version(version_id)["sha256"] != request.checksums[role]:
                     raise Problem(409, "changed_input", "A pinned input checksum changed.", role)
             frames = store.frames(inputs)
-        result = calculate(job["kind"], frames, request["settings"])
+        result = calculate(kind, frames, request.settings)
         with connect() as connection:
             store = Store(connection, client_id)
             try:
-                manifest = publish_result(store, identity, job["kind"], result, inputs, request["settings"])
-                manifest["package_versions"] = request["package_versions"]
-                for table, output in manifest["tables"].items():
+                manifest = publish_result(store, identity, kind, result, inputs, request.settings)
+                manifest["package_versions"] = request.package_versions
+                for table, output in mapping(manifest["tables"]).items():
                     connection.execute(
                         """INSERT INTO job_result(client_id, job_id, table_name, version_id, diagnostics)
                            VALUES (%s, %s, %s, %s, %s)""",
-                        (client_id, identity, table, output["version_id"], Jsonb(manifest["diagnostics"])),
+                        (client_id, identity, table, mapping(output)["version_id"], Jsonb(manifest["diagnostics"])),
                     )
                 updated = connection.execute(
                     """UPDATE job SET status = 'succeeded', result = %s, finished_at = now()
@@ -220,7 +259,7 @@ def run_claimed(identity: str, attempt: int) -> None:
                 raise
     except Exception as error:
         LOG.exception("Planning job %s, attempt %s failed", identity, attempt)
-        _failure(identity, attempt, error, job["kind"])
+        _failure(identity, attempt, error, checked(job["kind"], str))
     finally:
         stop.set()
         heartbeat.join()

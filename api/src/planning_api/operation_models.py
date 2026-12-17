@@ -1,17 +1,18 @@
 """Typed parameters for registered planning data changes."""
 
 from datetime import date
-from typing import Any, Literal
+from typing import Literal
 
 from pydantic import Field
 
+from .storage import JsonDocument, JsonValue
 from .transport import RequestModel
 
 
 class SetValue(RequestModel):
     """Set selected fields to a supplied value."""
 
-    value: Any
+    value: JsonValue
 
 
 class Units(RequestModel):
@@ -37,7 +38,7 @@ class ReplacementPeriod(Delivery):
 
     start_date: date
     end_date: date
-    predicate: dict[str, Any] = Field(default_factory=dict)
+    predicate: JsonDocument = Field(default_factory=dict)
 
 
 class Replacements(RequestModel):
@@ -96,9 +97,23 @@ class ValueDerivation(RequestModel):
 
 
 PARAMETERS = {
-    "set_value": SetValue, "convert_units": Units, "convert_currency": Currency, "append": Delivery,
-    "replace_period": ReplacementPeriod, "replace_products": Replacements, "aggregate": Aggregation,
-    "split": Split, "combine": Combine, "cast": Dialect, "parse_date": Dialect, "parse_number": Dialect,
-    "rename": Rename, "normalize_empty": EmptyTokens, "derive_value": ValueDerivation,
-    "trim": RequestModel, "filter": RequestModel, "deduplicate": RequestModel, "fill_down": RequestModel,
+    "set_value": SetValue,
+    "convert_units": Units,
+    "convert_currency": Currency,
+    "append": Delivery,
+    "replace_period": ReplacementPeriod,
+    "replace_products": Replacements,
+    "aggregate": Aggregation,
+    "split": Split,
+    "combine": Combine,
+    "cast": Dialect,
+    "parse_date": Dialect,
+    "parse_number": Dialect,
+    "rename": Rename,
+    "normalize_empty": EmptyTokens,
+    "derive_value": ValueDerivation,
+    "trim": RequestModel,
+    "filter": RequestModel,
+    "deduplicate": RequestModel,
+    "fill_down": RequestModel,
 }

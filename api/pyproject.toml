@@ -47,3 +47,9 @@ extend = "../pyproject.toml"
 [tool.ruff.lint.isort.sections]
 self = ["planning_api"]
 private = ["forecasting", "simulation"]
+
+[dependency-groups]
+dev = [
+    "types-openpyxl==3.1.5.20261204",
+    "types-xlrd==2.0.0.20261206",
+]

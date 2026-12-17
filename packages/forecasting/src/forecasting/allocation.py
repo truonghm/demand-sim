@@ -2,13 +2,13 @@
 
 from collections import defaultdict
 from datetime import date, timedelta
-from decimal import Decimal, ROUND_FLOOR, ROUND_HALF_UP
+from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal
 from typing import Literal
 
 import polars as pl
 from pydantic import Field
 
-from .demand import DemandResult, Frequency, Row, Settings, advance, frame_rows, period_start
+from .demand import DemandResult, Frequency, Key, Row, Scalar, Settings, advance, frame_rows, period_start, table_date
 
 
 class AllocationSettings(Settings):
@@ -27,7 +27,7 @@ class AllocationSettings(Settings):
     policy_approved: bool = False
 
 
-def apportion(quantity: Decimal, shares: dict[tuple, Decimal], precision: int) -> dict[tuple, Decimal]:
+def apportion[K: Key](quantity: Decimal, shares: dict[K, Decimal], precision: int) -> dict[K, Decimal]:
     """Use largest remainders at the declared precision and stable key order."""
     quantum = Decimal(1).scaleb(-precision)
     rounded = quantity.quantize(quantum, rounding=ROUND_HALF_UP)
@@ -60,8 +60,8 @@ def disaggregate(
     if settings.customer_weight == "equal" and not settings.policy_approved:
         raise ValueError("Equal child weights need explicit approval.")
     parent_keys = [*settings.parent_keys, "unit"]
-    child_weights: defaultdict[tuple, defaultdict[str, Decimal]] = defaultdict(lambda: defaultdict(Decimal))
-    weekday_weights: defaultdict[tuple, defaultdict[int, Decimal]] = defaultdict(lambda: defaultdict(Decimal))
+    child_weights: defaultdict[Key, defaultdict[str, Decimal]] = defaultdict(lambda: defaultdict(Decimal))
+    weekday_weights: defaultdict[Key, defaultdict[int, Decimal]] = defaultdict(lambda: defaultdict(Decimal))
     if history is not None:
         if settings.weight_start is None or settings.weight_end is None or settings.weight_end < settings.weight_start:
             raise ValueError("Historical weights require a valid explicit lookback window.")
@@ -92,7 +92,7 @@ def disaggregate(
         for row in distributor_allocation.iter_rows(named=True):
             allocations[row["customer_id"], row["product_id"]].append(row)
     customer_rows = []
-    distributor_totals: defaultdict[tuple, Decimal] = defaultdict(Decimal)
+    distributor_totals: defaultdict[Key, Decimal] = defaultdict(Decimal)
     parent_checks = []
     seen = set()
     for row in forecast.sort("date", *parent_keys).iter_rows(named=True):
@@ -115,8 +115,14 @@ def disaggregate(
             available = {child: Decimal(1) for child in available}
         weights_by_day = {}
         for child, value in available.items():
-            daily = {current: (weekday_weights[(*key, child)][current.weekday()]
-                               if settings.day_weight == "historical_weekday" else Decimal(1)) for current in days}
+            daily = {
+                current: (
+                    weekday_weights[(*key, child)][current.weekday()]
+                    if settings.day_weight == "historical_weekday"
+                    else Decimal(1)
+                )
+                for current in days
+            }
             denominator = sum(daily.values())
             if denominator <= 0:
                 raise ValueError(f"Unavailable weekday weights for {key}, {child}.")
@@ -125,26 +131,60 @@ def disaggregate(
         parts = apportion(quantity, weights_by_day, settings.precision)
         for (current, child), amount in parts.items():
             identity = {name: row[name] for name in parent_keys}
-            customer_rows.append({"date": current, "facility_id": child, **identity, "quantity": amount,
-                                  "parent_date": day, "allocation_method": settings.customer_weight})
+            customer_rows.append(
+                {
+                    "date": current,
+                    "facility_id": child,
+                    **identity,
+                    "quantity": amount,
+                    "parent_date": day,
+                    "allocation_method": settings.customer_weight,
+                }
+            )
             if distributor_allocation is None:
                 continue
-            active = [mapping for mapping in allocations[child, row["product_id"]]
-                      if mapping["effective_from"] <= current <= (mapping.get("effective_to") or date.max)]
-            shares = {(mapping["distributor_id"],): Decimal(str(mapping["share_pct"])) for mapping in active}
+            active = [
+                mapping
+                for mapping in allocations[child, row["product_id"]]
+                if table_date(mapping["effective_from"])
+                <= current
+                <= table_date(mapping.get("effective_to") or date.max)
+            ]
+            shares: dict[tuple[Scalar], Decimal] = {}
+            for mapping in active:
+                distributor = mapping["distributor_id"]
+                if distributor is not None and not isinstance(distributor, str | int | float | Decimal | date):
+                    raise TypeError("Distributor allocation requires a scalar distributor identifier.")
+                shares[distributor,] = Decimal(str(mapping["share_pct"]))
             if len(shares) != len(active) or not Decimal("99.99") <= sum(shares.values()) <= Decimal("100.01"):
-                raise ValueError(f"Invalid active distributor allocation for {child}, {row['product_id']} on {current}.")
+                raise ValueError(
+                    f"Invalid active distributor allocation for {child}, {row['product_id']} on {current}."
+                )
             for (distributor,), allocated in apportion(amount, shares, settings.precision).items():
                 distributor_totals[current, distributor, *key, day] += allocated
-        parent_checks.append({"date": day, **{name: row[name] for name in parent_keys},
-                              "quantity": sum(parts.values()), "delta": Decimal(0)})
+        parent_checks.append(
+            {
+                "date": day,
+                **{name: row[name] for name in parent_keys},
+                "quantity": sum(parts.values()),
+                "delta": Decimal(0),
+            }
+        )
     tables = {"daily_customer_demand": frame_rows(customer_rows, ("quantity",))}
     if distributor_allocation is not None:
         distributor_rows = []
         for key, value in sorted(distributor_totals.items()):
             day, facility, *parent, original = key
-            distributor_rows.append({"date": day, "facility_id": facility, **dict(zip(parent_keys, parent, strict=True)),
-                                     "quantity": value, "parent_date": original, "allocation_method": "distributor_share"})
+            distributor_rows.append(
+                {
+                    "date": day,
+                    "facility_id": facility,
+                    **dict(zip(parent_keys, parent, strict=True)),
+                    "quantity": value,
+                    "parent_date": original,
+                    "allocation_method": "distributor_share",
+                }
+            )
         tables["daily_distributor_demand"] = frame_rows(distributor_rows, ("quantity",))
     return DemandResult(tables, {"conservation": parent_checks})
 
@@ -155,7 +195,7 @@ def estimate_allocation(
     end_date: date,
 ) -> DemandResult:
     """Estimate distributor shares from positive covered sales volumes."""
-    totals: defaultdict[tuple, defaultdict[tuple, Decimal]] = defaultdict(lambda: defaultdict(Decimal))
+    totals: defaultdict[Key, defaultdict[Key, Decimal]] = defaultdict(lambda: defaultdict(Decimal))
     for row in sales.iter_rows(named=True):
         if start_date <= row["date"] <= end_date:
             current = totals[row["customer_id"], row["product_id"], row["unit"]]
@@ -163,10 +203,24 @@ def estimate_allocation(
     output, open_items = [], []
     for (customer, product, unit), parts in sorted(totals.items()):
         if sum(parts.values()) <= 0:
-            open_items.append({"customer_id": customer, "product_id": product, "unit": unit,
-                               "required_input": "Positive sales or approved equal shares."})
+            open_items.append(
+                {
+                    "customer_id": customer,
+                    "product_id": product,
+                    "unit": unit,
+                    "required_input": "Positive sales or approved equal shares.",
+                }
+            )
             continue
         for (distributor,), share in apportion(Decimal(100), parts, 8).items():
-            output.append({"customer_id": customer, "product_id": product, "unit": unit,
-                           "distributor_id": distributor, "share_pct": share, "effective_from": end_date + timedelta(days=1)})
+            output.append(
+                {
+                    "customer_id": customer,
+                    "product_id": product,
+                    "unit": unit,
+                    "distributor_id": distributor,
+                    "share_pct": share,
+                    "effective_from": end_date + timedelta(days=1),
+                }
+            )
     return DemandResult({"map_distributor_allocation": frame_rows(output, ("share_pct",))}, {"open_items": open_items})

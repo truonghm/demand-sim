@@ -8,7 +8,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 from .storage import Document
-from .transport import Result
+from .transport import ResultFields
 
 
 class VersionData(BaseModel):
@@ -20,7 +20,7 @@ class VersionData(BaseModel):
     schema_: dict[str, str] = Field(alias="schema")
 
 
-class VersionResult(Result):
+class VersionResult(ResultFields):
     """A table was published."""
 
     data: VersionData
@@ -32,7 +32,7 @@ class PublishedChange(VersionData):
     impact: Document
 
 
-class ChangeResult(Result):
+class ChangeResult(ResultFields):
     """A change was applied to a table version."""
 
     data: PublishedChange
@@ -60,7 +60,7 @@ class ImportData(BaseModel):
     read_settings: Document
 
 
-class ImportResult(Result):
+class ImportResult(ResultFields):
     """Metadata for a new import."""
 
     data: ImportData
@@ -74,7 +74,7 @@ class PageData(BaseModel):
     schema_: dict[str, str] | None = Field(None, alias="schema")
 
 
-class PageResult(Result):
+class PageResult(ResultFields):
     """A page of version rows or validation findings."""
 
     data: PageData
@@ -98,7 +98,7 @@ class VersionListData(BaseModel):
     next_cursor: str | None
 
 
-class VersionListResult(Result):
+class VersionListResult(ResultFields):
     """A dataset's current version and history."""
 
     data: VersionListData
@@ -116,7 +116,7 @@ class ChangePreviewData(BaseModel):
     preview: list[Document]
 
 
-class ChangePreviewResult(Result):
+class ChangePreviewResult(ResultFields):
     """An isolated change awaiting a decision."""
 
     data: ChangePreviewData
@@ -132,7 +132,7 @@ class ValidationData(BaseModel):
     issues: list[Document]
 
 
-class ValidationResult(Result):
+class ValidationResult(ResultFields):
     """A completed validation, which can contain failures."""
 
     data: ValidationData
@@ -159,7 +159,7 @@ class ReconciliationData(BaseModel):
     internal_checks: list[Document]
 
 
-class ReconciliationResult(Result):
+class ReconciliationResult(ResultFields):
     """A reconciliation against the requested control totals."""
 
     data: ReconciliationData
@@ -176,7 +176,7 @@ class ManifestData(BaseModel):
     package_versions: dict[str, str] | None = None
 
 
-class ManifestResult(Result):
+class ManifestResult(ResultFields):
     """A calculation published one or more result tables."""
 
     data: ManifestData
@@ -195,7 +195,7 @@ class JobData(BaseModel):
     error: Document | None
 
 
-class JobResult(Result):
+class JobResult(ResultFields):
     """The current state of a queued calculation."""
 
     data: JobData
@@ -219,7 +219,7 @@ class ComparisonData(BaseModel):
     deltas: dict[str, Decimal | None]
 
 
-class ComparisonResult(Result):
+class ComparisonResult(ResultFields):
     """Two compatible scenario manifests and their differences."""
 
     data: ComparisonData

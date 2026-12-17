@@ -1,24 +1,27 @@
 """Typed HTTP routes for synchronous and queued planning operations."""
 
+from collections.abc import Mapping
 from datetime import date
 from decimal import Decimal
 from typing import Annotated
 from uuid import UUID, uuid4
 
 from fastapi import Body, Header, Response
-from forecasting import AllocationSettings, EvaluationSettings, EventSettings, ForecastSettings, GrainSettings
 from pydantic import BaseModel, Field, ValidationError
+from typing_extensions import TypedDict
+
+from forecasting import AllocationSettings, EvaluationSettings, EventSettings, ForecastSettings, GrainSettings
 from simulation import DistributorSettings, SimulationSettings
 
 from . import jobs
 from .changes import ProfileRef, profile_revision
-from .transport import RequestModel, Result, Scope, envelope, router
-from .result_models import ComparisonResult, JobResult, ManifestResult
 from .compute import SETTINGS, EstimateSettings, ReviewSettings, calculate, check_inputs, publish_result
-from .storage import Document, Problem
+from .result_models import ComparisonResult, JobResult, ManifestResult
+from .storage import Document, Problem, Value, checked, mapping
+from .transport import RequestModel, Result, Scope, envelope, router
 
 
-class CalculationRequest[T](RequestModel):
+class CalculationRequest[T: BaseModel](RequestModel):
     """Pin selected immutable inputs and type each operation's settings."""
 
     inputs: dict[str, str]
@@ -72,29 +75,37 @@ class CoverageRequest(RequestModel):
     end_date: date
 
 
-def _resolve[T](kind: str, body: CalculationRequest[T], store: Scope) -> Document:
-    supplied = body.settings.model_dump(exclude_unset=True, mode="json") if isinstance(body.settings, BaseModel) else body.settings
+def _resolve[T: BaseModel](kind: str, body: CalculationRequest[T], store: Scope) -> Document:
+    supplied = (
+        body.settings.model_dump(exclude_unset=True, mode="json")
+        if isinstance(body.settings, BaseModel)
+        else body.settings
+    )
     defaults = {}
     if body.profile:
         saved = profile_revision(store, body.profile.profile_id, body.profile.revision)
-        defaults = saved["settings"].get("planning", {}).get(kind, {})
+        defaults = mapping(mapping(mapping(saved["settings"]).get("planning", {})).get(kind, {}))
     try:
         settings = SETTINGS[kind].model_validate({**defaults, **supplied}).model_dump(mode="json")
     except ValidationError as error:
         raise Problem(422, "invalid_settings", str(error), "settings") from error
     if body.profile:
         settings["profile"] = body.profile.model_dump()
-    if settings.get("missing_policy") == "zero" or settings.get("negative_policy") == "clip" or (
-        settings.get("customer_weight") == "equal"
+    if (
+        settings.get("missing_policy") == "zero"
+        or settings.get("negative_policy") == "clip"
+        or (settings.get("customer_weight") == "equal")
     ):
         if store.reviewer_role != "meaning":
-            raise Problem(403, "planning_policy_approval", "Imputation, clipping or equal shares require planner confirmation.")
+            raise Problem(
+                403, "planning_policy_approval", "Imputation, clipping or equal shares require planner confirmation."
+            )
         settings["policy_approved"] = True
         settings["policy_reviewer"] = store.reviewer_id
     return settings
 
 
-def _run[T](kind: str, body: CalculationRequest[T], store: Scope) -> Result:
+def _run[T: BaseModel](kind: str, body: CalculationRequest[T], store: Scope) -> Result:
     settings = _resolve(kind, body, store)
     check_inputs(store, kind, body.inputs, settings)
     try:
@@ -105,8 +116,12 @@ def _run[T](kind: str, body: CalculationRequest[T], store: Scope) -> Result:
     return envelope(publish_result(store, identity, kind, result, body.inputs, settings), identity)
 
 
-def _submit[T](
-    kind: str, body: CalculationRequest[T], store: Scope, response: Response, idempotency_key: str | None,
+def _submit[T: BaseModel](
+    kind: str,
+    body: CalculationRequest[T],
+    store: Scope,
+    response: Response,
+    idempotency_key: str | None,
 ) -> JobSubmission:
     settings = _resolve(kind, body, store)
     check_inputs(store, kind, body.inputs, settings)
@@ -181,13 +196,28 @@ def project(body: CalculationRequest[DistributorSettings], store: Scope) -> Resu
 
 @router.post("/forecasts", status_code=202)
 def queue_forecast(
-    body: Annotated[CalculationRequest[ForecastSettings], Body(openapi_examples={"monthly": {
-        "summary": "Monthly product forecast",
-        "value": {"inputs": {"history": "00000000-0000-4000-8000-000000000001"},
-                  "settings": {"group_by": ["product_id"], "frequency": "month", "horizon": 3,
-                               "method": "auto_arima", "season_length": 12}},
-    }})],
-    store: Scope, response: Response,
+    body: Annotated[
+        CalculationRequest[ForecastSettings],
+        Body(
+            openapi_examples={
+                "monthly": {
+                    "summary": "Monthly product forecast",
+                    "value": {
+                        "inputs": {"history": "00000000-0000-4000-8000-000000000001"},
+                        "settings": {
+                            "group_by": ["product_id"],
+                            "frequency": "month",
+                            "horizon": 3,
+                            "method": "auto_arima",
+                            "season_length": 12,
+                        },
+                    },
+                }
+            }
+        ),
+    ],
+    store: Scope,
+    response: Response,
     idempotency_key: Annotated[str | None, Header(max_length=128)] = None,
 ) -> JobSubmission:
     """Queue a forecast using pinned history and model settings."""
@@ -196,7 +226,9 @@ def queue_forecast(
 
 @router.post("/forecasts/evaluate", status_code=202)
 def queue_evaluation(
-    body: CalculationRequest[EvaluationSettings], store: Scope, response: Response,
+    body: CalculationRequest[EvaluationSettings],
+    store: Scope,
+    response: Response,
     idempotency_key: Annotated[str | None, Header(max_length=128)] = None,
 ) -> JobSubmission:
     """Queue a holdout and naive benchmark at a common evaluation grain."""
@@ -205,7 +237,9 @@ def queue_evaluation(
 
 @router.post("/simulations", status_code=202)
 def queue_simulation(
-    body: CalculationRequest[SimulationSettings], store: Scope, response: Response,
+    body: CalculationRequest[SimulationSettings],
+    store: Scope,
+    response: Response,
     idempotency_key: Annotated[str | None, Header(max_length=128)] = None,
 ) -> JobSubmission:
     """Queue a simulation with pinned stock, demand and effective policy."""
@@ -217,9 +251,23 @@ def job_status(job_id: UUID, store: Scope) -> Result:
     """Read persisted job state."""
     identity = str(job_id)
     row = jobs.job_for_client(store, identity)
-    return envelope({name: row[name] for name in (
-        "kind", "status", "attempt", "created_at", "started_at", "heartbeat_at", "finished_at", "error",
-    )}, identity, status=row["status"])
+    return envelope(
+        {
+            name: row[name]
+            for name in (
+                "kind",
+                "status",
+                "attempt",
+                "created_at",
+                "started_at",
+                "heartbeat_at",
+                "finished_at",
+                "error",
+            )
+        },
+        identity,
+        status=checked(row["status"], str),
+    )
 
 
 @router.get("/jobs/{job_id}/results", response_model=ManifestResult)
@@ -229,7 +277,16 @@ def job_results(job_id: UUID, store: Scope) -> Result:
     row = jobs.job_for_client(store, identity)
     if row["status"] != "succeeded":
         raise Problem(409, "results_unavailable", "Results are available after successful publication.")
-    return envelope(row["result"], identity)
+    return envelope(mapping(row["result"]), identity)
+
+
+class SimulationComparisonRun(TypedDict, closed=True):
+    """Values read from each simulation for scenario comparison."""
+
+    run_id: str
+    inputs: Value
+    settings: Mapping[str, Value]
+    metrics: Mapping[str, Value]
 
 
 @router.post("/simulations/compare", response_model=ComparisonResult)
@@ -237,26 +294,40 @@ def compare(body: ComparisonRequest, store: Scope) -> Result:
     """Compare the outputs of two compatible planning scenarios."""
     if body.inputs:
         raise Problem(422, "comparison_uses_runs", "Compare simulations by their submitted run IDs.")
-    runs: list[Document] = []
+    runs: list[SimulationComparisonRun] = []
     for identity in (body.settings.baseline_run_id, body.settings.candidate_run_id):
         row = jobs.job_for_client(store, str(identity))
         if row["status"] != "succeeded" or row["kind"] != "simulation":
             raise Problem(409, "simulation_unavailable", "Both references must be successful simulation runs.")
-        result = row["result"]
-        runs.append({"run_id": str(identity), "inputs": result["inputs"], "settings": result["settings"],
-                     "metrics": result["diagnostics"]["network_totals"]})
+        result = mapping(row["result"])
+        runs.append(
+            {
+                "run_id": str(identity),
+                "inputs": result["inputs"],
+                "settings": mapping(result["settings"]),
+                "metrics": mapping(mapping(result["diagnostics"])["network_totals"]),
+            }
+        )
     baseline, candidate = runs
     inputs, settings = baseline["inputs"], baseline["settings"]
-    if inputs != candidate["inputs"] or any(settings[name] != candidate["settings"][name]
-                                            for name in ("start_date", "days", "product_ids", "facilities")):
+    if inputs != candidate["inputs"] or any(
+        settings[name] != candidate["settings"][name] for name in ("start_date", "days", "product_ids", "facilities")
+    ):
         raise Problem(422, "incompatible_runs", "Select runs with common pinned inputs, scope and horizon.")
-    changed = {name: {"baseline": settings.get(name), "candidate": candidate["settings"].get(name)}
-               for name in sorted(set(settings) | set(candidate["settings"]))
-               if settings.get(name) != candidate["settings"].get(name)}
-    deltas = {name: Decimal(str(candidate["metrics"][name])) - Decimal(str(value))
-              if value is not None and candidate["metrics"][name] is not None else None
-              for name, value in baseline["metrics"].items()}
+    changed = {
+        name: {"baseline": settings.get(name), "candidate": candidate["settings"].get(name)}
+        for name in sorted(set(settings) | set(candidate["settings"]))
+        if settings.get(name) != candidate["settings"].get(name)
+    }
+    deltas = {
+        name: Decimal(str(candidate["metrics"][name])) - Decimal(str(value))
+        if value is not None and candidate["metrics"][name] is not None
+        else None
+        for name, value in baseline["metrics"].items()
+    }
     result = {"baseline": baseline, "candidate": candidate, "changed_settings": changed, "deltas": deltas}
-    identity = store.create_record("comparison", {**result, "deltas": {key: str(value) if value is not None else None
-                                                                        for key, value in deltas.items()}})
+    identity = store.create_record(
+        "comparison",
+        {**result, "deltas": {key: str(value) if value is not None else None for key, value in deltas.items()}},
+    )
     return envelope(result, identity)

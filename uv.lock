@@ -895,6 +895,12 @@ dependencies = [
     { name = "xlrd" },
 ]
 
+[package.dev-dependencies]
+dev = [
+    { name = "types-openpyxl" },
+    { name = "types-xlrd" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "boto3", specifier = ">=1.45.2" },
@@ -913,6 +919,12 @@ requires-dist = [
     { name = "simulation", editable = "packages/simulation" },
     { name = "uvicorn", specifier = ">=0.58.0" },
     { name = "xlrd", specifier = ">=2.0.2" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "types-openpyxl", specifier = "==3.1.5.20261204" },
+    { name = "types-xlrd", specifier = "==2.0.0.20261206" },
 ]
 
 [[package]]
@@ -1574,6 +1586,24 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/18/57/81743f84d8cc7736f0d3e2edcd13783b443f086a235508a023a16da83c72/triad-1.0.4.tar.gz", hash = "sha256:37c5d5445356bc280b2a12a1ff9f8668afda125f82a729c48911f44d779e4721", size = 55581, upload-time = "2026-11-06T18:11:48.836Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d9/49/c33ff06bb643ee598de44676143a502ba7242c7ec51620a15d6fa3a006ab/triad-1.0.4-py3-none-any.whl", hash = "sha256:84d5edff10d9c50660f67ee185350453e4be366a7626568897a5441d8e563478", size = 60798, upload-time = "2026-11-06T18:11:47.616Z" },
+]
+
+[[package]]
+name = "types-openpyxl"
+version = "3.1.5.20261204"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1d/aa/8c343b5712a76f89ac4384d8407ddeb3d737a7f35de0dd580c517e218bd3/types_openpyxl-3.1.5.20261204.tar.gz", hash = "sha256:bbfeee95a1bf41b3a6264f6a3ad8a1746f5094452e9cf0be7edb120a902d104d", size = 102352, upload-time = "2026-12-04T02:38:21.621Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/93/12/25f5ae886d9c372783bbe1234ac0f8326d17038d2093f6ebc2f84462f7da/types_openpyxl-3.1.5.20261204-py3-none-any.whl", hash = "sha256:abad76f2b02bcef41d978cf148d3d09c9c20311a7a9dc8aaf49c0b2da1b58a8d", size = 166037, upload-time = "2026-12-04T02:38:20.507Z" },
+]
+
+[[package]]
+name = "types-xlrd"
+version = "2.0.0.20261206"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9c/cd/c8f0407499bd87e3ea8a3706720b56d31baf8079b20bc191801e31467fff/types_xlrd-2.0.0.20261206.tar.gz", hash = "sha256:7f7edefaadbae253c1dffcfa94e2636d6d2d44220654a538acc17e15b801bf62", size = 14284, upload-time = "2026-12-06T09:35:29.805Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ba/aa/eea2629507139fd372910c3c3ac8d4f19ebdacbe464c65a6388beb088dbb/types_xlrd-2.0.0.20261206-py3-none-any.whl", hash = "sha256:aa707b3036dc912291e09b234e3fbcb0dcf1dd5f4bd21b71388078e09ac35b78", size = 16973, upload-time = "2026-12-06T09:35:29.106Z" },
 ]
 
 [[package]]

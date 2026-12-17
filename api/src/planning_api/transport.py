@@ -2,14 +2,15 @@
 
 import base64
 import json
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from typing import Annotated
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, Header
 from pydantic import BaseModel, ConfigDict, Field
 
-from .storage import Document, Problem, Store, connect
+from .storage import Document, Problem, Store, checked, connect, items, mapping
+from .storage import Value as DocumentValue
 
 
 class RequestModel(BaseModel):
@@ -18,22 +19,35 @@ class RequestModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class Result(BaseModel):
+class ResultFields(BaseModel):
     """The standard synchronous API response."""
 
     id: str
     status: str = "completed"
-    data: Document
     warnings: list[Document] = Field(default_factory=list)
     open_items: list[Document] = Field(default_factory=list)
 
 
-def envelope(data: Document, identity: str | None = None, *, status: str = "completed") -> Result:
+class Result(ResultFields):
+    """The standard synchronous API response."""
+
+    data: Document
+
+
+def envelope(data: Mapping[str, DocumentValue], identity: str | None = None, *, status: str = "completed") -> Result:
     """Build a synchronous response."""
-    diagnostics = data.get("diagnostics", {})
-    warnings = [item if isinstance(item, dict) else {"message": item} for item in diagnostics.get("warnings", [])]
-    return Result(id=identity or str(uuid4()), data=data, status=status, warnings=warnings,
-                  open_items=diagnostics.get("open_items", []))
+    diagnostics = mapping(data.get("diagnostics", {}))
+    warnings = [
+        dict(mapping(item)) if isinstance(item, Mapping) else {"message": item}
+        for item in items(diagnostics.get("warnings", []))
+    ]
+    return Result(
+        id=identity or str(uuid4()),
+        data=dict(data),
+        status=status,
+        warnings=warnings,
+        open_items=[dict(mapping(item)) for item in items(diagnostics.get("open_items", []))],
+    )
 
 
 def session(
@@ -43,17 +57,19 @@ def session(
     """Resolve the demo client and scope one transaction to its resources."""
     with connect() as connection:
         client = connection.execute(
-            "SELECT id FROM client WHERE name = %s OR id::text = %s", (x_client_id, x_client_id),
+            "SELECT id FROM client WHERE name = %s OR id::text = %s",
+            (x_client_id, x_client_id),
         ).fetchone()
         if client is None:
             raise Problem(403, "unknown_client", "Select a known client.", "X-Client-Id")
-        store = Store(connection, client["id"])
+        store = Store(connection, checked(client["id"], UUID))
         if x_reviewer_id:
             reviewer = connection.execute(
-                "SELECT role FROM reviewer WHERE client_id = %s AND name = %s", (client["id"], x_reviewer_id),
+                "SELECT role FROM reviewer WHERE client_id = %s AND name = %s",
+                (client["id"], x_reviewer_id),
             ).fetchone()
             if reviewer:
-                store.reviewer_role = reviewer["role"]
+                store.reviewer_role = checked(reviewer["role"], str)
                 store.reviewer_id = x_reviewer_id
         try:
             yield store
@@ -85,5 +101,3 @@ def cursor_for(resource: str, offset: int, total: int) -> str | None:
     if offset >= total:
         return None
     return base64.urlsafe_b64encode(json.dumps([resource, offset]).encode()).decode()
-
-

@@ -1,17 +1,21 @@
 """Demand preparation with explicit coverage, grain and event evidence."""
 
 from collections import defaultdict
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from decimal import Decimal
 from statistics import mean, stdev
-from typing import Any, Literal
+from typing import Literal
 
 import polars as pl
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 type Frequency = Literal["day", "week", "month", "quarter", "year"]
-type Row = dict[str, Any]
+type Scalar = str | int | float | bool | date | Decimal | None
+type Value = Scalar | Sequence[Value] | Mapping[str, Value]
+type Row = dict[str, Value]
+type Key = tuple[Scalar, ...]
 QUANTITY = pl.Decimal(28, 8)
 
 
@@ -93,7 +97,7 @@ def periods(first: date, last: date, frequency: Frequency) -> list[date]:
     return values
 
 
-def frame_rows(rows: list[Row], quantities: tuple[str, ...] = ()) -> pl.DataFrame:
+def frame_rows(rows: Sequence[Mapping[str, Value]], quantities: tuple[str, ...] = ()) -> pl.DataFrame:
     """Build an output frame with exact decimal quantity columns."""
     if not rows:
         return pl.DataFrame()
@@ -102,7 +106,9 @@ def frame_rows(rows: list[Row], quantities: tuple[str, ...] = ()) -> pl.DataFram
 
 def _dates(frame: pl.DataFrame) -> pl.DataFrame:
     dates = pl.col("date")
-    return frame.with_columns(dates.str.to_date("%Y-%m-%d") if frame.schema["date"] == pl.String else dates.cast(pl.Date))
+    return frame.with_columns(
+        dates.str.to_date("%Y-%m-%d") if frame.schema["date"] == pl.String else dates.cast(pl.Date)
+    )
 
 
 def _dimensions(frame: pl.DataFrame, dimensions: dict[str, pl.DataFrame], fields: list[str]) -> pl.DataFrame:
@@ -115,8 +121,9 @@ def _dimensions(frame: pl.DataFrame, dimensions: dict[str, pl.DataFrame], fields
             continue
         left_key = id_column if id_column in frame.columns else "customer_id" if id_column == "facility_id" else None
         if left_key and left_key in frame.columns:
-            frame = frame.join(reference.select(id_column, *missing), left_on=left_key, right_on=id_column,
-                               how="left", validate="m:1")
+            frame = frame.join(
+                reference.select(id_column, *missing), left_on=left_key, right_on=id_column, how="left", validate="m:1"
+            )
     return frame
 
 
@@ -131,9 +138,16 @@ def prepare_demand(
     dimensions = dimensions or {}
     if (settings.missing_policy == "zero" or settings.negative_policy == "clip") and not settings.policy_approved:
         raise ValueError("Zero imputation or negative clipping needs an approved interpretation.")
-    history = history.rename({old: new for old, new in (
-        (settings.date_column, "date"), (settings.target_column, "quantity"),
-    ) if old != new})
+    history = history.rename(
+        {
+            old: new
+            for old, new in (
+                (settings.date_column, "date"),
+                (settings.target_column, "quantity"),
+            )
+            if old != new
+        }
+    )
     if not {"date", "quantity", "unit"} <= set(history.columns):
         raise ValueError("History needs date, quantity and unit columns.")
     history = _dates(history)
@@ -146,10 +160,18 @@ def prepare_demand(
     if settings.end_date:
         history = history.filter(pl.col("date") <= settings.end_date)
     observed_mask = pl.col("observed").fill_null(False) if "observed" in history.columns else pl.lit(True)
-    if history.is_empty() or history["date"].null_count() or history.filter(observed_mask & pl.col("quantity").is_null()).height:
+    if (
+        history.is_empty()
+        or history["date"].null_count()
+        or history.filter(observed_mask & pl.col("quantity").is_null()).height
+    ):
         raise ValueError("Selected demand has no observations or has a missing date or quantity.")
-    first = period_start(settings.start_date or history["date"].min(), settings.frequency)
-    last = period_start(settings.end_date or history["date"].max(), settings.frequency)
+    first_date = settings.start_date or history["date"].min()
+    last_date = settings.end_date or history["date"].max()
+    if not isinstance(first_date, date) or not isinstance(last_date, date):
+        raise ValueError("Selected demand requires valid date boundaries.")
+    first = period_start(first_date, settings.frequency)
+    last = period_start(last_date, settings.frequency)
     grid = periods(first, last, settings.frequency)
     keys = [*settings.group_by, "unit"]
     history = _dimensions(history, dimensions, settings.group_by)
@@ -158,16 +180,23 @@ def prepare_demand(
     money_fields = [name for name in ("gross_value", "net_value") if name in history.columns]
     if money_fields and "currency" not in history.columns:
         raise ValueError("Monetary demand fields require a currency.")
-    selections = list(dict.fromkeys([
-        *keys, "date", "quantity", *money_fields,
-        *[name for name in ("observed", "product_id", "currency") if name in history.columns],
-    ]))
-    observations: defaultdict[tuple, dict[date, Decimal]] = defaultdict(dict)
-    evidence: defaultdict[tuple, set[date]] = defaultdict(set)
-    explicit_missing: defaultdict[tuple, set[date]] = defaultdict(set)
-    contributors: defaultdict[tuple, set[str]] = defaultdict(set)
-    expected_products: defaultdict[tuple, set[str]] = defaultdict(set)
-    amounts: defaultdict[tuple, Row] = defaultdict(dict)
+    selections = list(
+        dict.fromkeys(
+            [
+                *keys,
+                "date",
+                "quantity",
+                *money_fields,
+                *[name for name in ("observed", "product_id", "currency") if name in history.columns],
+            ]
+        )
+    )
+    observations: defaultdict[Key, dict[date, Decimal]] = defaultdict(dict)
+    evidence: defaultdict[Key, set[date]] = defaultdict(set)
+    explicit_missing: defaultdict[Key, set[date]] = defaultdict(set)
+    contributors: defaultdict[Key, set[str]] = defaultdict(set)
+    expected_products: defaultdict[Key, set[str]] = defaultdict(set)
+    amounts: defaultdict[Key, dict[str, Decimal | str | None]] = defaultdict(dict)
     for row in history.select(selections).iter_rows(named=True):
         key = tuple(row[name] for name in keys)
         day = period_start(row["date"], settings.frequency)
@@ -188,7 +217,11 @@ def prepare_demand(
             entry["currency"] = currency
             for name in money_fields:
                 previous = entry.get(name, Decimal(0))
-                entry[name] = previous + Decimal(str(row[name])) if previous is not None and row[name] is not None else None
+                entry[name] = (
+                    previous + Decimal(str(row[name]))
+                    if isinstance(previous, Decimal) and row[name] is not None
+                    else None
+                )
     if coverage is not None:
         coverage = _dimensions(coverage, dimensions, settings.group_by)
         units = {}
@@ -220,7 +253,7 @@ def prepare_demand(
                         contributors[(*key, day)].add(product)
     result = []
     diagnostics = []
-    units_by_series: defaultdict[tuple, set[str]] = defaultdict(set)
+    units_by_series: defaultdict[Key, set[Scalar]] = defaultdict(set)
     for key in observations:
         units_by_series[key[:-1]].add(key[-1])
     if any(len(units) > 1 for units in units_by_series.values()):
@@ -228,20 +261,37 @@ def prepare_demand(
     for key, observed in sorted(observations.items()):
         identity = dict(zip(keys, key, strict=True))
         missing = [day for day in grid if day not in evidence[key]]
-        diagnostics.append({**identity, "first_observed": min(evidence[key], default=None),
-                            "last_observed": max(evidence[key], default=None), "expected_periods": len(grid),
-                            "observed_periods": len(evidence[key]), "missing_dates": missing,
-                            "zero_periods": sum(observed.get(day) == 0 for day in evidence[key]),
-                            "negative_periods": sum(value < 0 for value in observed.values()),
-                            "quantity": sum(observed.values()), "coverage": len(evidence[key]) / len(grid),
-                            "potentially_inactive": bool(evidence[key]) and not any(
-                                observed.get(day, Decimal(0)) > 0 for day in grid[-settings.inactive_lookback:]
-                                if day in evidence[key]
-                            ),
-                            "reporting_products": [{"date": day, "contributing": len(contributors[(*key, day)]),
-                                                     "expected": len(expected_products[(*key, day)]) or None}
-                                                   for day in grid] if "product_id" not in settings.group_by else [],
-                            "excluded": bool(missing and settings.missing_policy == "exclude")})
+        diagnostics.append(
+            {
+                **identity,
+                "first_observed": min(evidence[key], default=None),
+                "last_observed": max(evidence[key], default=None),
+                "expected_periods": len(grid),
+                "observed_periods": len(evidence[key]),
+                "missing_dates": missing,
+                "zero_periods": sum(observed.get(day) == 0 for day in evidence[key]),
+                "negative_periods": sum(value < 0 for value in observed.values()),
+                "quantity": sum(observed.values()),
+                "coverage": len(evidence[key]) / len(grid),
+                "potentially_inactive": bool(evidence[key])
+                and not any(
+                    observed.get(day, Decimal(0)) > 0
+                    for day in grid[-settings.inactive_lookback :]
+                    if day in evidence[key]
+                ),
+                "reporting_products": [
+                    {
+                        "date": day,
+                        "contributing": len(contributors[(*key, day)]),
+                        "expected": len(expected_products[(*key, day)]) or None,
+                    }
+                    for day in grid
+                ]
+                if "product_id" not in settings.group_by
+                else [],
+                "excluded": bool(missing and settings.missing_policy == "exclude"),
+            }
+        )
         if missing and settings.missing_policy == "exclude":
             continue
         for day in grid:
@@ -255,14 +305,27 @@ def prepare_demand(
                 if settings.negative_policy == "clip":
                     quantity = Decimal(0)
             amount = amounts.get((*key, day), {})
-            result.append({"date": day, **identity, "quantity": quantity, "observed": is_observed,
-                           **({name: amount.get(name) for name in ("currency", *money_fields)} if money_fields else {})})
-    observed_count = sum(item["observed_periods"] for item in diagnostics)
-    expected_count = sum(item["expected_periods"] for item in diagnostics)
-    overall = {"series_count": len(diagnostics), "observed_periods": observed_count, "expected_periods": expected_count,
-               "coverage": observed_count / expected_count if expected_count else None}
-    return DemandResult({"fact_demand": frame_rows(result, ("quantity", *money_fields))},
-                        {"series": diagnostics, "frequency": settings.frequency, "overall": overall})
+            result.append(
+                {
+                    "date": day,
+                    **identity,
+                    "quantity": quantity,
+                    "observed": is_observed,
+                    **({name: amount.get(name) for name in ("currency", *money_fields)} if money_fields else {}),
+                }
+            )
+    observed_count = sum(len(evidence[key]) for key in observations)
+    expected_count = len(grid) * len(observations)
+    overall = {
+        "series_count": len(diagnostics),
+        "observed_periods": observed_count,
+        "expected_periods": expected_count,
+        "coverage": observed_count / expected_count if expected_count else None,
+    }
+    return DemandResult(
+        {"fact_demand": frame_rows(result, ("quantity", *money_fields))},
+        {"series": diagnostics, "frequency": settings.frequency, "overall": overall},
+    )
 
 
 def analyze_grain(
@@ -276,26 +339,40 @@ def analyze_grain(
     return prepare_demand(history, settings, dimensions=dimensions, coverage=coverage)
 
 
+def table_date(value: Value) -> date:
+    """Read a date in the selected calculation row."""
+    if not isinstance(value, date):
+        raise TypeError(f"Expected a calculation date, got {value!r}.")
+    return value
+
+
 def adjust_events(history: pl.DataFrame, events: pl.DataFrame, settings: EventSettings) -> DemandResult:
     """Calculate original-grain baseline and incremental demand in source units."""
-    index: defaultdict[tuple, list[Row]] = defaultdict(list)
+    index: defaultdict[Key, list[Row]] = defaultdict(list)
     for event in events.iter_rows(named=True):
         index[tuple(event[name] for name in settings.group_by)].append(event)
     output = []
-    order = {value: index for index, value in enumerate(settings.ordered_event_ids or [])}
+    order: dict[Value, int] = {value: index for index, value in enumerate(settings.ordered_event_ids or [])}
     grouped = _dates(history).with_columns(
         pl.col("date").map_elements(lambda day: period_start(day, settings.frequency), return_dtype=pl.Date)
     )
     columns = [*settings.group_by, "unit", "date"]
-    grouped = grouped.group_by(columns).agg(
-        pl.col("quantity").sum(),
-        pl.col("observed").any() if "observed" in grouped.columns else pl.lit(True).alias("observed"),
-    ).sort(columns)
+    grouped = (
+        grouped.group_by(columns)
+        .agg(
+            pl.col("quantity").sum(),
+            pl.col("observed").any() if "observed" in grouped.columns else pl.lit(True).alias("observed"),
+        )
+        .sort(columns)
+    )
     for row in grouped.iter_rows(named=True):
         day = row["date"]
         until = advance(day, settings.frequency)
-        matched = [event for event in index[tuple(row[name] for name in settings.group_by)]
-                   if event["start_date"] < until and event["end_date"] >= day]
+        matched = [
+            event
+            for event in index[tuple(row[name] for name in settings.group_by)]
+            if table_date(event["start_date"]) < until and table_date(event["end_date"]) >= day
+        ]
         if len(matched) > 1 and any(event["event_id"] not in order for event in matched):
             raise ValueError(f"Overlapping demand events on {day} require an explicit order.")
         observed = baseline = Decimal(str(row["quantity"]))
@@ -309,10 +386,18 @@ def adjust_events(history: pl.DataFrame, events: pl.DataFrame, settings: EventSe
                 baseline -= value
             else:
                 raise ValueError(f"Unsupported demand event type {event['adjustment_type']}.")
-        output.append({**row, "observed_quantity": observed, "adjustment_quantity": observed - baseline,
-                       "baseline_quantity": baseline, "observed": row.get("observed", True)})
-    return DemandResult({"fact_baseline_demand": frame_rows(output, ("observed_quantity", "adjustment_quantity",
-                                                                      "baseline_quantity"))})
+        output.append(
+            {
+                **row,
+                "observed_quantity": observed,
+                "adjustment_quantity": observed - baseline,
+                "baseline_quantity": baseline,
+                "observed": row.get("observed", True),
+            }
+        )
+    return DemandResult(
+        {"fact_baseline_demand": frame_rows(output, ("observed_quantity", "adjustment_quantity", "baseline_quantity"))}
+    )
 
 
 def series_statistics(values: list[float], season: int) -> Row:
@@ -335,11 +420,16 @@ def series_statistics(values: list[float], season: int) -> Row:
     for window in (3, 6):
         flags = []
         for index in range(window, len(values)):
-            prior = values[index - window:index]
+            prior = values[index - window : index]
             deviation = values[index] - mean(prior)
             spread = stdev(prior)
             if (spread > 0 and abs(deviation) > 3 * spread) or (spread == 0 and deviation != 0):
-                flags.append({"period_index": index, "deviation": deviation,
-                              "reason": "standard_deviations" if spread else "changed_constant"})
+                flags.append(
+                    {
+                        "period_index": index,
+                        "deviation": deviation,
+                        "reason": "standard_deviations" if spread else "changed_constant",
+                    }
+                )
         deviations[str(window)] = flags if len(values) > window else None
     return {"trend_slope": slope, "seasonal_correlation": correlation, "deviations": deviations}

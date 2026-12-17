@@ -9,9 +9,11 @@ import subprocess
 import tempfile
 import time
 from collections import Counter
-from datetime import date, datetime
+from collections.abc import Sequence
+from datetime import date, datetime, timedelta
+from datetime import time as clock_time
+from decimal import Decimal
 from pathlib import Path
-from typing import Any
 from uuid import uuid4
 from zipfile import BadZipFile, ZipFile
 
@@ -19,9 +21,28 @@ import openpyxl
 import polars as pl
 import xlrd
 from charset_normalizer import from_bytes
+from openpyxl.cell.rich_text import CellRichText
+from openpyxl.utils import get_column_letter, range_boundaries
+from openpyxl.worksheet.formula import ArrayFormula, DataTableFormula
 from pydantic import BaseModel, ConfigDict, Field
+from xlrd.biffh import XLRDError
 
 from .storage import Document, Problem
+
+type CellValue = (
+    str
+    | bool
+    | int
+    | float
+    | Decimal
+    | date
+    | clock_time
+    | timedelta
+    | CellRichText
+    | ArrayFormula
+    | DataTableFormula
+    | None
+)
 
 MAX_ROWS = int(os.getenv("PLANNING_MAX_ROWS", "500000"))
 MAX_COLUMNS = int(os.getenv("PLANNING_MAX_COLUMNS", "256"))
@@ -44,7 +65,7 @@ class ReadSettings(BaseModel):
     thousands: str | None = None
 
 
-def _text(value: Any) -> str | None:
+def _text(value: CellValue) -> str | None:
     if value is None:
         return None
     if isinstance(value, datetime) and value.time() == datetime.min.time():
@@ -54,12 +75,14 @@ def _text(value: Any) -> str | None:
     return str(value)
 
 
-def _frame(headers: list[str], rows: list[tuple[int, int, list[Any]]]) -> tuple[pl.DataFrame, Document]:
+def _frame(headers: list[str], rows: Sequence[tuple[int, int, Sequence[CellValue]]]) -> tuple[pl.DataFrame, Document]:
     if not headers or len(headers) > MAX_COLUMNS or len(rows) > MAX_ROWS:
         raise Problem(422, "invalid_selection", "The selection is empty or exceeds its row or column limit.")
     counts = Counter(headers)
-    names = [f"column_{index}" if counts[value] > 1 or not value or value.startswith("_source_")
-             else value for index, value in enumerate(headers, 1)]
+    names = [
+        f"column_{index}" if counts[value] > 1 or not value or value.startswith("_source_") else value
+        for index, value in enumerate(headers, 1)
+    ]
     if len(set(names)) != len(names):
         names = [f"column_{index}" for index in range(1, len(headers) + 1)]
     if not rows:
@@ -67,7 +90,9 @@ def _frame(headers: list[str], rows: list[tuple[int, int, list[Any]]]) -> tuple[
     values = []
     for record, line, cells in rows:
         if len(cells) != len(names):
-            raise Problem(422, "malformed_record", f"Record {record}, starting on line {line}, has an incorrect field count.")
+            raise Problem(
+                422, "malformed_record", f"Record {record}, starting on line {line}, has an incorrect field count."
+            )
         values.append([*map(_text, cells), record, line])
     schema = [(column, pl.String) for column in names] + [("_source_record", pl.Int64), ("_source_line", pl.Int64)]
     frame = pl.DataFrame(values, schema=schema, orient="row")
@@ -80,10 +105,13 @@ def _frame(headers: list[str], rows: list[tuple[int, int, list[Any]]]) -> tuple[
 
 
 def _csv(text: str, settings: ReadSettings, null_marker: str | None = None) -> tuple[pl.DataFrame, Document]:
-    reader = csv.reader(io.StringIO(text, newline=""), delimiter=settings.delimiter, quotechar=settings.quote, strict=True)
+    reader = csv.reader(
+        io.StringIO(text, newline=""), delimiter=settings.delimiter, quotechar=settings.quote, strict=True
+    )
     headers = []
     rows = []
     record = 0
+    line = 1
     deadline = time.monotonic() + READ_TIMEOUT
     try:
         while True:
@@ -113,7 +141,9 @@ def _decode(data: bytes, encoding: str | None) -> str:
         except UnicodeError as error:
             match = from_bytes(data).best()
             suggestion = match.encoding if match else "unknown"
-            raise Problem(422, "confirm_encoding", f"Confirm the file encoding. Detected candidate: {suggestion}.") from error
+            raise Problem(
+                422, "confirm_encoding", f"Confirm the file encoding. Detected candidate: {suggestion}."
+            ) from error
     try:
         return data.decode(encoding)
     except (UnicodeError, LookupError) as error:
@@ -128,17 +158,21 @@ def _access(data: bytes, command: list[str]) -> bytes:
         try:
             deadline = time.monotonic() + 20
             with subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+                stdout = process.stdout
+                assert stdout is not None
                 output = bytearray()
                 try:
                     with selectors.DefaultSelector() as selector:
-                        selector.register(process.stdout, selectors.EVENT_READ)
+                        selector.register(stdout, selectors.EVENT_READ)
                         while selector.select(max(0, deadline - time.monotonic())):
-                            chunk = os.read(process.stdout.fileno(), 65536)
+                            chunk = os.read(stdout.fileno(), 65536)
                             if not chunk:
                                 break
                             output.extend(chunk)
                             if len(output) > MAX_EXPANDED_BYTES:
-                                raise Problem(413, "expanded_size", "The Access export exceeds the expanded size limit.")
+                                raise Problem(
+                                    413, "expanded_size", "The Access export exceeds the expanded size limit."
+                                )
                             if time.monotonic() >= deadline:
                                 raise subprocess.TimeoutExpired(argv, 20)
                         else:
@@ -150,7 +184,9 @@ def _access(data: bytes, command: list[str]) -> bytes:
                         process.kill()
                 return bytes(output)
         except (OSError, subprocess.SubprocessError) as error:
-            raise Problem(422, "access_read_failed", "MDB Tools could not read the selected Access file or table.") from error
+            raise Problem(
+                422, "access_read_failed", "MDB Tools could not read the selected Access file or table."
+            ) from error
 
 
 def _xlsx(data: bytes, part: str, settings: ReadSettings) -> tuple[pl.DataFrame, Document]:
@@ -163,10 +199,9 @@ def _xlsx(data: bytes, part: str, settings: ReadSettings) -> tuple[pl.DataFrame,
     try:
         sheet = workbook[part]
         left, top, right, bottom = (
-            openpyxl.utils.range_boundaries(settings.range)
-            if settings.range else (1, 1, sheet.max_column, sheet.max_row)
+            range_boundaries(settings.range) if settings.range else (1, 1, sheet.max_column, sheet.max_row)
         )
-        if None in (left, top, right, bottom):
+        if left is None or top is None or right is None or bottom is None:
             raise Problem(422, "invalid_range", "Use a bounded worksheet cell range.")
         if (right - left + 1) > MAX_COLUMNS or (bottom - top + 1) > MAX_ROWS:
             raise Problem(413, "selection_limit", "The worksheet selection exceeds the row or column limit.")
@@ -201,21 +236,29 @@ def _xlsx(data: bytes, part: str, settings: ReadSettings) -> tuple[pl.DataFrame,
                 if isinstance(value, int | float) and int(value) == value and set(cell.number_format or "") == {"0"}:
                     original = value
                     value = str(int(value)).zfill(len(cell.number_format))
-                    display_values.setdefault(row, {})[cell.column_letter] = original
+                    display_values.setdefault(row, {})[get_column_letter(column)] = original
                 cells.append(value)
             if any(cell is not None for cell in cells) or any(formula.data_type == "f" for formula in formulas):
                 rows.append((row, row, cells))
         frame, info = _frame(headers, rows)
         info["visibility"] = sheet.sheet_state
         if missing_formula:
-            info["warnings"].append({"code": "missing_formula_cache", "count": len(missing_formula),
-                                     "cells": missing_formula[:20]})
+            info["warnings"] = [
+                {"code": "missing_formula_cache", "count": len(missing_formula), "cells": missing_formula[:20]}
+            ]
         if display_values:
             import json
 
-            frame = frame.with_columns(pl.Series("_source_excel_numeric", [
-                json.dumps(display_values[row]) if row in display_values else None for row in frame["_source_line"]
-            ], dtype=pl.String))
+            frame = frame.with_columns(
+                pl.Series(
+                    "_source_excel_numeric",
+                    [
+                        json.dumps(display_values[row]) if row in display_values else None
+                        for row in frame["_source_line"]
+                    ],
+                    dtype=pl.String,
+                )
+            )
         return frame, info
     finally:
         workbook.close()
@@ -229,10 +272,13 @@ def _xls(data: bytes, part: str, settings: ReadSettings) -> tuple[pl.DataFrame, 
     try:
         sheet = workbook.sheet_by_name(part)
         left, top, right, bottom = (
-            openpyxl.utils.range_boundaries(settings.range)
-            if settings.range else (1, 1, sheet.ncols, sheet.nrows)
+            range_boundaries(settings.range) if settings.range else (1, 1, sheet.ncols, sheet.nrows)
         )
-        if None in (left, top, right, bottom) or right > sheet.ncols or bottom > sheet.nrows:
+        if (
+            (left is None or top is None or right is None or bottom is None)
+            or right > sheet.ncols
+            or bottom > sheet.nrows
+        ):
             raise Problem(422, "invalid_range", "Use a bounded range within the worksheet.")
         if right - left + 1 > MAX_COLUMNS or bottom - top + 1 > MAX_ROWS:
             raise Problem(413, "selection_limit", "The worksheet selection exceeds the row or column limit.")
@@ -258,13 +304,13 @@ def _xls(data: bytes, part: str, settings: ReadSettings) -> tuple[pl.DataFrame, 
             for column in range(left - 1, right):
                 cell = sheet.cell(index, column)
                 value = cell.value
-                if cell.ctype == xlrd.XL_CELL_DATE:
+                if cell.ctype == xlrd.XL_CELL_DATE and isinstance(value, int | float):
                     value = xlrd.xldate_as_datetime(value, workbook.datemode)
-                elif cell.ctype == xlrd.XL_CELL_NUMBER and int(value) == value:
+                elif cell.ctype == xlrd.XL_CELL_NUMBER and isinstance(value, int | float) and int(value) == value:
                     format_key = workbook.xf_list[sheet.cell_xf_index(index, column)].format_key
                     spec = workbook.format_map.get(format_key)
                     if spec and set(spec.format_str) == {"0"}:
-                        masked.setdefault(index + 1, {})[openpyxl.utils.get_column_letter(column + 1)] = value
+                        masked.setdefault(index + 1, {})[get_column_letter(column + 1)] = value
                         value = str(int(value)).zfill(len(spec.format_str))
                 cells.append(None if value == "" else value)
             if any(cell is not None for cell in cells):
@@ -274,9 +320,13 @@ def _xls(data: bytes, part: str, settings: ReadSettings) -> tuple[pl.DataFrame, 
         if masked:
             import json
 
-            frame = frame.with_columns(pl.Series("_source_excel_numeric", [
-                json.dumps(masked[row]) if row in masked else None for row in frame["_source_line"]
-            ], dtype=pl.String))
+            frame = frame.with_columns(
+                pl.Series(
+                    "_source_excel_numeric",
+                    [json.dumps(masked[row]) if row in masked else None for row in frame["_source_line"]],
+                    dtype=pl.String,
+                )
+            )
         return frame, info
     finally:
         workbook.release_resources()
@@ -305,7 +355,7 @@ def parts(name: str, data: bytes) -> tuple[str, list[str]]:
                 workbook.release_resources()
         if extension in {".mdb", ".accdb"}:
             return extension[1:], _access(data, ["mdb-tables", "-1", "{file}"]).decode().splitlines()
-    except (BadZipFile, KeyError, ValueError, xlrd.XLRDError) as error:
+    except (BadZipFile, KeyError, ValueError, XLRDError) as error:
         raise Problem(422, "invalid_file", "The file could not be read as its declared format.") from error
     raise Problem(415, "unsupported_format", "Supported file types are CSV, XLSX, XLS, MDB and ACCDB.")
 
@@ -324,7 +374,9 @@ def read(data: bytes, kind: str, part: str, settings: ReadSettings) -> tuple[pl.
     markers = [f"planning_null_{uuid4().hex}" for _ in range(2)]
     outputs = []
     for marker in markers:
-        exported = _access(data, ["mdb-export", "-D", "%Y-%m-%d", "-T", "%Y-%m-%dT%H:%M:%S", "-0", marker, "{file}", part])
+        exported = _access(
+            data, ["mdb-export", "-D", "%Y-%m-%d", "-T", "%Y-%m-%dT%H:%M:%S", "-0", marker, "{file}", part]
+        )
         outputs.append(_csv(exported.decode(), ReadSettings(), marker))
     first, first_info = outputs[0]
     second, _ = outputs[1]
@@ -334,7 +386,9 @@ def read(data: bytes, kind: str, part: str, settings: ReadSettings) -> tuple[pl.
     for name in first.columns:
         columns.append(first[name].fill_null(second[name]) if first[name].null_count() else first[name])
     resolved = pl.DataFrame(columns)
-    metadata = _access(data, ["mdb-schema", "-T", part, "--no-indexes", "--no-relations", "{file}", "postgres"]).decode()
+    metadata = _access(
+        data, ["mdb-schema", "-T", part, "--no-indexes", "--no-relations", "{file}", "postgres"]
+    ).decode()
     if re.search(r'(?im)^\s*"[^"]+"\s+(?:BYTEA|BLOB|OLE|ATTACHMENT|COMPLEX)\b', metadata):
         raise Problem(422, "unsupported_access_type", "The Access part contains unsupported binary or complex fields.")
     first_info["column_metadata"] = metadata
