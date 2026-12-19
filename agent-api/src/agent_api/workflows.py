@@ -5,6 +5,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from dbos import DBOS, DBOSClient
+from pydantic_ai import DeferredToolResults
 
 from .storage import Run, Store
 
@@ -34,9 +35,13 @@ async def enqueue(client: DBOSClient, store: Store, run: Run) -> None:
     """
     if run.status != "queued" or run.submitted:
         return
+    deferred_tool_results = None
+    if run.tool_call_id is not None:
+        deferred_tool_results = DeferredToolResults(approvals={run.tool_call_id: run.decision == "approve"})
     await client.enqueue_async(
         {"queue_name": QUEUE_NAME, "workflow_name": WORKFLOW_NAME, "workflow_id": run.run_id},
         run.conversation_id,
         run.message,
+        deferred_tool_results=deferred_tool_results,
     )
     await store.mark_submitted(run.run_id)
