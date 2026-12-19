@@ -1,0 +1,103 @@
+<mxfile host="Electron" compressed="false">
+  <diagram id="page-1" name="Local demo">
+    <mxGraphModel dx="1505" dy="1071" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="data-onboarding-agent-local-demo" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=26;fontColor=#17314a;fillColor=none;strokeColor=none;strokeWidth=1.5;align=left;fontStyle=1;" value="Data onboarding agent" vertex="1">
+          <mxGeometry height="32" width="1050" x="24" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="cell" parent="1" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#f3f7fc;strokeColor=#c0d1e2;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="604" width="1060" x="214" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="docker-compose-local-services" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=none;strokeColor=none;strokeWidth=1.5;align=left;fontStyle=1;" value="DOCKER COMPOSE    /    LOCAL SERVICES" vertex="1">
+          <mxGeometry height="32" width="600" x="234" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="clients-2" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=none;strokeColor=none;strokeWidth=1.5;align=left;fontStyle=1;" value="CLIENTS" vertex="1">
+          <mxGeometry height="32" width="170" x="22" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="model-access" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=none;strokeColor=none;strokeWidth=1.5;align=left;fontStyle=1;" value="MODEL ACCESS" vertex="1">
+          <mxGeometry height="32" width="190" x="1296" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="product-ui-planner-and-fde" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#ffffff;strokeColor=#7597b6;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:17px&quot;&gt;Product UI&lt;/b&gt;&lt;br&gt;&lt;br&gt;Planner and FDE" vertex="1">
+          <mxGeometry height="80" width="160" x="20" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="headless-runner-scripts-and-test" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#ffffff;strokeColor=#7597b6;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:17px&quot;&gt;Headless runner&lt;/b&gt;&lt;br&gt;&lt;br&gt;Scripts and tests" vertex="1">
+          <mxGeometry height="80" width="160" x="20" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-api-fastapi-start-resume-c" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#e1efff;strokeColor=#5083be;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:17px&quot;&gt;Agent API&lt;/b&gt;&lt;br&gt;&lt;br&gt;FastAPI + DBOSClient&lt;br&gt;&lt;br&gt;Start, resume, cancel&lt;br&gt;Record human input&lt;br&gt;&lt;br&gt;Stream events via SSE&lt;br&gt;Replay by offset&lt;br&gt;&lt;br&gt;Fixed demo identities" vertex="1">
+          <mxGeometry height="224" width="206" x="270" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="postgresql-persistent-volume-dbo" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#eee9ff;strokeColor=#8975be;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:17px&quot;&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;&lt;br&gt;Persistent volume&lt;br&gt;&lt;br&gt;&lt;b&gt;DBOS&lt;/b&gt;&lt;br&gt;Queue, checkpoints, streams&lt;br&gt;&lt;br&gt;&lt;b&gt;Agent&lt;/b&gt;&lt;br&gt;PostgresConversationStore&lt;br&gt;&lt;br&gt;&lt;b&gt;Planning&lt;/b&gt;&lt;br&gt;Versions and approvals" vertex="1">
+          <mxGeometry height="224" width="228" x="590" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-worker-1-long-lived-contai" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#d6f5ee;strokeColor=#229480;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:17px&quot;&gt;Agent worker&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;1 long-lived container&lt;/b&gt;&lt;br&gt;&lt;br&gt;DBOS workflow&lt;br&gt;Pydantic AI + DBOSDurability&lt;br&gt;&lt;br&gt;CodeMode → Monty subprocesses&lt;br&gt;Read-only sample tools&lt;br&gt;&lt;br&gt;Separate tools for approved writes" vertex="1">
+          <mxGeometry height="224" width="260" x="938" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="llm-gateway-model-providers" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#ffffff;strokeColor=#7597b6;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:17px&quot;&gt;LLM gateway&lt;/b&gt;&lt;br&gt;&lt;br&gt;Model providers" vertex="1">
+          <mxGeometry height="90" width="180" x="1296" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="phoenix-opentelemetry-traces" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#ffffff;strokeColor=#7597b6;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:17px&quot;&gt;Phoenix&lt;/b&gt;&lt;br&gt;&lt;br&gt;OpenTelemetry&lt;br&gt;traces" vertex="1">
+          <mxGeometry height="110" width="156" x="1094" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="planning-api-previews-and-decisi" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#ffffff;strokeColor=#7597b6;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:17px&quot;&gt;Planning API&lt;/b&gt;&lt;br&gt;&lt;br&gt;Previews and decisions&lt;br&gt;Validation and job status" vertex="1">
+          <mxGeometry height="110" width="228" x="590" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="redis-rq-worker-forecasting-repl" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#ffffff;strokeColor=#7597b6;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:17px&quot;&gt;Redis + RQ worker&lt;/b&gt;&lt;br&gt;&lt;br&gt;Forecasting&lt;br&gt;Replenishment" vertex="1">
+          <mxGeometry height="110" width="206" x="270" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="garage-original-files-and-immuta" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#eee9ff;strokeColor=#8975be;strokeWidth=1.5;" value="&lt;b&gt;Garage&lt;/b&gt; &amp;nbsp; / &amp;nbsp; Original files and immutable data versions" vertex="1">
+          <mxGeometry height="40" width="548" x="270" y="626" as="geometry" />
+        </mxCell>
+        <mxCell id="http" edge="1" parent="1" source="product-ui-planner-and-fde" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;entryX=0;entryY=0.107;dashed=0;" target="agent-api-fastapi-start-resume-c" value="HTTP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sse" edge="1" parent="1" source="agent-api-fastapi-start-resume-c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=0;exitY=0.25;entryX=1;entryY=0.7;dashed=0;" target="product-ui-planner-and-fde" value="SSE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="http-2" edge="1" parent="1" source="headless-runner-scripts-and-test" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.8214;dashed=0;" target="agent-api-fastapi-start-resume-c" value="HTTP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enqueue" edge="1" parent="1" source="agent-api-fastapi-start-resume-c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;entryX=0;entryY=0.25;dashed=0;" target="postgresql-persistent-volume-dbo" value="Enqueue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="read-events" edge="1" parent="1" source="postgresql-persistent-volume-dbo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=0;exitY=0.75;entryX=1;entryY=0.75;dashed=0;" target="agent-api-fastapi-start-resume-c" value="Read events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="claim-work" edge="1" parent="1" source="postgresql-persistent-volume-dbo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;entryX=0;entryY=0.25;dashed=0;" target="agent-worker-1-long-lived-contai" value="Claim work">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="save-progress" edge="1" parent="1" source="agent-worker-1-long-lived-contai" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=0;exitY=0.75;entryX=1;entryY=0.75;dashed=0;" target="postgresql-persistent-volume-dbo" value="Save progress">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="model-calls" edge="1" parent="1" source="agent-worker-1-long-lived-contai" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2;entryX=0;entryY=0.5;dashed=0;" target="llm-gateway-model-providers" value="Model calls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="spans" edge="1" parent="1" source="agent-worker-1-long-lived-contai" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=0.9;exitY=1;entryX=0.5;entryY=0;dashed=1;" target="phoenix-opentelemetry-traces" value="Spans">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="read-write" edge="1" parent="1" source="planning-api-previews-and-decisi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=0.35;exitY=0;entryX=0.35;entryY=1;dashed=0;" target="postgresql-persistent-volume-dbo" value="Read / write">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="queue-job" edge="1" parent="1" source="planning-api-previews-and-decisi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=0;" target="redis-rq-worker-forecasting-repl" value="Queue job">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge" edge="1" parent="1" source="redis-rq-worker-forecasting-repl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.188;entryY=0;dashed=0;" target="garage-original-files-and-immuta" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" edge="1" parent="1" source="planning-api-previews-and-decisi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.792;entryY=0;dashed=0;" target="garage-original-files-and-immuta" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="planning-mcp-fastmcp-server-plan" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#17314a;fillColor=#ffffff;strokeColor=#7597b6;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:17px&quot;&gt;Planning MCP&lt;/b&gt;&lt;br&gt;&lt;br&gt;FastMCP server&lt;br&gt;Planning tools" vertex="1">
+          <mxGeometry height="110" width="164" x="900" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp-2" edge="1" parent="1" source="agent-worker-1-long-lived-contai" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=0.16923;exitY=1;entryX=0.5;entryY=0;" target="planning-mcp-fastmcp-server-plan" value="MCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="http-3" edge="1" parent="1" source="planning-mcp-fastmcp-server-plan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#48637c;strokeWidth=1.5;fontSize=12;fontColor=#203a55;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="planning-api-previews-and-decisi" value="HTTP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
