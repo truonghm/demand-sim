@@ -1,0 +1,28 @@
+[project]
+name = "planning-mcp"
+version = "0.1.0"
+description = "MCP server for the demand planning HTTP API"
+requires-python = ">=3.12"
+dependencies = [
+    "demand-common",
+    "fastmcp>=4.2.5,<5",
+    "httpx>=0.29.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+demand-common = { workspace = true }
+
+[tool.pyrefly]
+project-includes = ["src/**/*.py"]
+python-interpreter-path = "../.venv/bin/python"
+
+[tool.ruff]
+extend = "../pyproject.toml"
+
+[tool.ruff.lint.isort.sections]
+self = ["planning_mcp"]
+private = ["demand_common"]

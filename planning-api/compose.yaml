@@ -76,6 +76,91 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_started
+  agent-api:
+    build: &agent_build
+      context: ..
+      dockerfile: agent-api/Dockerfile
+      args:
+        UV_PACKAGE: agent-api
+    command: ["uv", "run", "--no-sync", "uvicorn", "agent_api.app:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment: &agent_env
+      AGENT_DATABASE_URL: postgresql://planning:planning@postgres:5432/planning
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+    depends_on:
+      postgres:
+        condition: service_healthy
+      jaeger:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "uv", "run", "--no-sync", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/openapi.json', timeout=3).close()"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+    ports:
+      - "127.0.0.1:${AGENT_API_PORT:-8001}:8001"
+  agent-worker:
+    build: *agent_build
+    command: ["uv", "run", "--no-sync", "python", "-m", "agent_api.worker"]
+    environment:
+      <<: *agent_env
+      PLANNING_MCP_URL: http://planning-mcp:8002/mcp
+      PHOENIX_OTLP_TRACES_ENDPOINT: http://phoenix:6006/v1/traces
+      PHOENIX_PROJECT: demand-planning
+    depends_on:
+      agent-api:
+        condition: service_healthy
+      planning-mcp:
+        condition: service_started
+      phoenix:
+        condition: service_healthy
+    volumes:
+      - ../agent-api/src:/app/agent-api/src:ro
+      - ../packages/agent-core/src:/app/packages/agent-core/src:ro
+      - ../packages/common/src:/app/packages/common/src:ro
+    develop:
+      watch:
+        - action: restart
+          path: ../agent-api/src
+        - action: restart
+          path: ../packages/agent-core/src
+        - action: restart
+          path: ../packages/common/src
+  planning-mcp:
+    build:
+      context: ..
+      dockerfile: agent-api/Dockerfile
+      args:
+        UV_PACKAGE: planning-mcp
+    command: ["uv", "run", "--no-sync", "python", "-m", "planning_mcp"]
+    environment:
+      PLANNING_API_URL: http://api:8000
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+    depends_on:
+      api:
+        condition: service_healthy
+      jaeger:
+        condition: service_started
+  phoenix:
+    image: arizephoenix/phoenix:version-23.2.0
+    environment:
+      PHOENIX_DISABLE_AGENT_ASSISTANT: "True"
+      PHOENIX_ENABLE_AUTH: "False"
+      PHOENIX_TELEMETRY_ENABLED: "False"
+      PHOENIX_WORKING_DIR: /data
+    healthcheck:
+      test: ["CMD", "/usr/bin/python3.13", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:6006/', timeout=3).close()"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+    volumes:
+      - phoenix:/data
+    ports:
+      - "127.0.0.1:${PHOENIX_PORT:-6006}:6006"
+  jaeger:
+    image: jaegertracing/jaeger:2.10.0
+    ports:
+      - "127.0.0.1:${JAEGER_PORT:-16686}:16686"
 volumes:
   postgres:
   garage:
+  phoenix:

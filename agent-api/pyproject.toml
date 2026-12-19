@@ -1,0 +1,36 @@
+[project]
+name = "agent-api"
+version = "0.1.0"
+description = "HTTP API and durable worker for the demand planning agent"
+requires-python = ">=3.12"
+dependencies = [
+    "agent-core",
+    "asyncpg>=0.32.0",
+    "dbos>=3.9.0,<4",
+    "demand-common",
+    "fastapi>=0.168.1",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pydantic-ai-harness>=0.83.0",
+    "pydantic-ai-slim[dbos]>=2.83.0,<3",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+agent-core = { workspace = true }
+demand-common = { workspace = true }
+
+[tool.pyrefly]
+project-includes = ["src/**/*.py"]
+python-interpreter-path = "../.venv/bin/python"
+
+[tool.ruff]
+extend = "../pyproject.toml"
+
+[tool.ruff.lint.isort.sections]
+self = ["agent_api"]
+private = ["agent_core", "demand_common"]

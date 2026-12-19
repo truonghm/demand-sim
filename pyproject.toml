@@ -16,7 +16,15 @@ dev = [
 ]
 
 [tool.uv.workspace]
-members = ["planning-api", "packages/forecasting", "packages/simulation"]
+members = [
+    "agent-api",
+    "packages/agent-core",
+    "packages/common",
+    "packages/forecasting",
+    "packages/simulation",
+    "planning-api",
+    "planning-mcp",
+]
 
 [tool.ruff]
 line-length = 120
