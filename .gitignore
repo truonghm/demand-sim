@@ -1,3 +1,5 @@
+*.drawio.lock
+
 /fixtures/
 /data/
 /artifacts/

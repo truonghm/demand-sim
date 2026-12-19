@@ -875,7 +875,7 @@ wheels = [
 [[package]]
 name = "planning-api"
 version = "0.1.0"
-source = { editable = "api" }
+source = { editable = "planning-api" }
 dependencies = [
     { name = "boto3" },
     { name = "charset-normalizer" },

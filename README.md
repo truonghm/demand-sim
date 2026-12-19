@@ -14,7 +14,7 @@ It's a planning backend for a supply chain team. It turns a client's raw files i
 
 | Part | Role |
 |---|---|
-| `api/` | The FastAPI web service, data checks, approvals, storage and background worker |
+| `planning-api/` | The FastAPI web service, data checks, approvals, storage and background worker |
 | `packages/forecasting/` | Demand preparation, forecasting, accuracy checks and allocation |
 | `packages/simulation/` | Daily stock, orders, shortages and costs |
 

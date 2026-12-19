@@ -7,7 +7,7 @@ The API stores original uploads and immutable Parquet versions in Garage. Postgr
 You need Docker Compose and uv. Run these commands from the workspace root.
 
 ```sh
-docker compose -f api/compose.yaml up -d --build --wait
+docker compose -f planning-api/compose.yaml up -d --build --wait
 ```
 
 Open [API documentation](http://127.0.0.1:8000/docs) for the `/v1` routes and request schemas. Local requests use `X-Client-Id: demo`. Approval routes use `X-Reviewer-Id: technical` for technical approval and `X-Reviewer-Id: planner` for changes in meaning. The Compose credentials and identities are for local synthetic data.
@@ -32,7 +32,7 @@ Compare the two sample replenishment policies against the clean baseline.
 uv run --package planning-api planning-demo compare /tmp/planning-baseline.json
 ```
 
-Use `docker compose -f api/compose.yaml stop` to stop services. PostgreSQL and Garage data remain in named volumes. A separate Compose project name and `PLANNING_PORT` provide a fresh stack without changing the previous project's state. Use `PLANNING_API_URL` when the API uses a different port.
+Use `docker compose -f planning-api/compose.yaml stop` to stop services. PostgreSQL and Garage data remain in named volumes. A separate Compose project name and `PLANNING_PORT` provide a fresh stack without changing the previous project's state. Use `PLANNING_API_URL` when the API uses a different port.
 
 ## Forecast request
 
