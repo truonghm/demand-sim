@@ -11,6 +11,7 @@ from opentelemetry.trace import TracerProvider
 from pydantic_ai import (
     AgentRunResult,
     AgentStreamEvent,
+    Conversation,
     DeferredToolRequests,
     DeferredToolResults,
     FunctionToolCallEvent,
@@ -29,6 +30,8 @@ from agent_core import PlanningAgent, build_agent
 from agent_core.scripted import dummy_action, recover, scripted_model
 from agent_core.tracing import record_streamed_text
 from demand_common.tracing import configure_agent_tracing, configure_operational_tracing, isolated_agent_trace
+
+from agent_api import storage
 
 QUEUE_NAME = "agent-runs"
 WORKFLOW_NAME = "run_agent"
@@ -80,6 +83,18 @@ def worker_agent(mcp_url: str, tracer_provider: TracerProvider | None = None) ->
 def register_workflow(agent: PlanningAgent) -> None:
     """Bind the queued workflow to this worker's agent."""
 
+    database_url = os.environ["AGENT_DATABASE_URL"]
+
+    @DBOS.step()
+    async def load_run(run_id: str, conversation_id: str) -> tuple[storage.Run, Conversation]:
+        """Checkpoint the input and history before executing any agent steps."""
+        return await storage.load_run(database_url, run_id, conversation_id)
+
+    @DBOS.step()
+    async def save_run(previous: Conversation, result: AgentRunResult[str | DeferredToolRequests]) -> None:
+        """Commit the result before the workflow returns."""
+        await storage.save_run(database_url, previous, result)
+
     @DBOS.workflow(name=WORKFLOW_NAME)
     async def run_agent(
         conversation_id: str,
@@ -89,15 +104,28 @@ def register_workflow(agent: PlanningAgent) -> None:
     ) -> AgentRunResult[str | DeferredToolRequests]:
         """Execute a new message or a review decision in the original conversation."""
         run_id = DBOS.workflow_id
+        if run_id is None:
+            raise RuntimeError("The agent requires a DBOS workflow ID")
+        run, previous = await load_run(run_id, conversation_id)
+        if message != run.message or (message_history is not None and message_history != previous.messages):
+            raise storage.Conflict("Queued input differs from the stored conversation")
+        if run.tool_call_id is None:
+            if deferred_tool_results is not None:
+                raise storage.Conflict("The run has no review decision")
+        elif deferred_tool_results is None or deferred_tool_results.approvals != {
+            run.tool_call_id: run.decision == "approve"
+        }:
+            raise storage.Conflict("Queued approval differs from the stored decision")
         with isolated_agent_trace():
             result = await agent.run(
-                message,
+                run.message,
                 conversation_id=conversation_id,
                 run_id=run_id,
                 metadata={"approvals": deferred_tool_results.approvals} if deferred_tool_results else None,
-                message_history=message_history,
+                message_history=previous.messages,
                 deferred_tool_results=deferred_tool_results,
             )
+        await save_run(previous, result)
         return result
 
 
