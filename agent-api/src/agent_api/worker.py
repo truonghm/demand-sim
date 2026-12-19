@@ -27,6 +27,8 @@ from pydantic_ai.durable_exec.dbos import DBOSDurability
 
 from agent_core import PlanningAgent, build_agent
 from agent_core.scripted import dummy_action, recover, scripted_model
+from agent_core.tracing import record_streamed_text
+from demand_common.tracing import configure_agent_tracing, configure_operational_tracing, isolated_agent_trace
 
 QUEUE_NAME = "agent-runs"
 WORKFLOW_NAME = "run_agent"
@@ -42,6 +44,7 @@ async def live_events(ctx: RunContext[None], events: AsyncIterable[AgentStreamEv
     async for event in events:
         match event:
             case PartStartEvent(part=TextPart(content=text)) | PartDeltaEvent(delta=TextPartDelta(content_delta=text)):
+                record_streamed_text(text)
                 await emit({"kind": "text_delta", "text": text})
             case FunctionToolCallEvent(part=call):
                 await emit({
@@ -86,14 +89,16 @@ def register_workflow(agent: PlanningAgent) -> None:
     ) -> AgentRunResult[str | DeferredToolRequests]:
         """Execute a new message or a review decision in the original conversation."""
         run_id = DBOS.workflow_id
-        return await agent.run(
-            message,
-            conversation_id=conversation_id,
-            run_id=run_id,
-            metadata={"run_id": run_id},
-            message_history=message_history,
-            deferred_tool_results=deferred_tool_results,
-        )
+        with isolated_agent_trace():
+            result = await agent.run(
+                message,
+                conversation_id=conversation_id,
+                run_id=run_id,
+                metadata={"approvals": deferred_tool_results.approvals} if deferred_tool_results else None,
+                message_history=message_history,
+                deferred_tool_results=deferred_tool_results,
+            )
+        return result
 
 
 def main() -> None:
@@ -101,8 +106,14 @@ def main() -> None:
     stopped = Event()
     signal.signal(signal.SIGTERM, lambda *_: stopped.set())
     signal.signal(signal.SIGINT, lambda *_: stopped.set())
-    DBOS(config={"name": "demand-agent", "system_database_url": os.environ["AGENT_DATABASE_URL"]})
-    register_workflow(worker_agent(os.environ["PLANNING_MCP_URL"]))
+    operational_provider = configure_operational_tracing("agent-worker")
+    agent_provider = configure_agent_tracing()
+    DBOS(config={
+        "name": "demand-agent",
+        "system_database_url": os.environ["AGENT_DATABASE_URL"],
+        "enable_otlp": operational_provider is not None,
+    })
+    register_workflow(worker_agent(os.environ["PLANNING_MCP_URL"], tracer_provider=agent_provider))
     DBOS.launch()
     try:
         DBOS.register_queue(QUEUE_NAME)
