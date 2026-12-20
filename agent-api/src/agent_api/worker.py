@@ -1,6 +1,5 @@
 """Run one planning agent turn per queued DBOS workflow."""
 
-import json
 import os
 import signal
 from collections.abc import AsyncIterable
@@ -32,14 +31,12 @@ from agent_core.tracing import record_streamed_text
 from demand_common.tracing import configure_agent_tracing, configure_operational_tracing, isolated_agent_trace
 
 from agent_api import storage
-
-QUEUE_NAME = "agent-runs"
-WORKFLOW_NAME = "run_agent"
+from agent_api.workflows import EVENT_STREAM, QUEUE_NAME, WORKFLOW_NAME
 
 
 async def emit(event: dict[str, object]) -> None:
-    """Deliver a live event to the worker log until S1-06 connects the persistent stream."""
-    DBOS.logger.info("Run %s %s", DBOS.workflow_id, json.dumps(event, ensure_ascii=False))
+    """Append a live event to the current workflow's durable stream."""
+    await DBOS.write_stream_async(EVENT_STREAM, event)
 
 
 async def live_events(ctx: RunContext[None], events: AsyncIterable[AgentStreamEvent]) -> None:
