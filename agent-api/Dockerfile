@@ -1,5 +1,6 @@
+FROM ghcr.io/astral-sh/uv:0.13.5 AS uv
 FROM python:3.12-slim
-RUN pip install --no-cache-dir uv==0.13.5
+COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app
 ARG UV_PACKAGE
 COPY pyproject.toml uv.lock .python-version ./
