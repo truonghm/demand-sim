@@ -1,10 +1,13 @@
 """Start the planning MCP service over streamable HTTP."""
 
+from demand_common.tracing import configure_operational_tracing
+
 from .server import server
 
 
 def main() -> None:
     """Serve the planning tools at the Compose MCP endpoint."""
+    configure_operational_tracing("planning-mcp")
     server.run(
         transport="streamable-http",
         host="0.0.0.0",
