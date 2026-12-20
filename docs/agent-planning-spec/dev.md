@@ -47,7 +47,9 @@ For real model tests, coding agents can request and renew development keys and c
 
 Set `OPENROUTER_KEY_SERVICE_URL` in the local shell to the URL of the development key service. Keep the URL out of the repository. Pass only `OPENROUTER_API_KEY` to the application.
 
-Run the key request and the command that starts the agent worker or evaluation runner in the same shell session. If each tool call opens a new shell, combine both commands in one call and start the process only if the request succeeds.
+Reuse a valid development key across the agent worker, eval harness, and judge. Keep a shell open between runs. If the shell has no key, you can reuse the local worker's key with `export OPENROUTER_API_KEY="$(docker exec demand-sim-agent-worker-1 printenv OPENROUTER_API_KEY)"`.
+
+Request a key only when no valid key is available.
 
 ```sh
 OPENROUTER_API_KEY=$(curl -fsS -X POST "${OPENROUTER_KEY_SERVICE_URL:?Missing development key service URL}" |
@@ -56,7 +58,7 @@ OPENROUTER_API_KEY=$(curl -fsS -X POST "${OPENROUTER_KEY_SERVICE_URL:?Missing de
 
 The key is short-lived. The coding agent may see its value. Keep it out of files, commits, and reports. If the request fails, report the error and pause tests that require a live model.
 
-Pass the variable to the agent worker through its Compose environment. If the key expires, repeat the command and recreate the agent worker with the new environment. For standalone evaluations, restart the runner from the updated shell.
+Pass the variable to the agent worker through its Compose environment. If the key expires, repeat the command and recreate the agent worker with the new environment. For standalone evaluations, restart the eval harness from the updated shell.
 
 ## Live onboarding and approval
 

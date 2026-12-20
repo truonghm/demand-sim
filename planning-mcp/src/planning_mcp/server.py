@@ -97,6 +97,33 @@ def mount_api() -> None:
             operation["parameters"] = [
                 p for p in operation.get("parameters", []) if p["name"] not in {"x-client-id", "x-reviewer-id"}
             ]
+    spec["paths"]["/v1/profiles"]["post"]["description"] = (
+        "Profile complete source versions and return column names, statistics and bounded samples. "
+        "Pass inputs as a mapping from descriptive aliases to version IDs."
+    )
+    spec["paths"]["/v1/datasets/{dataset_id}/versions"]["get"]["description"] = (
+        "List committed versions of a dataset. Requires the dataset ID. If you already have a version ID, "
+        "pass it directly to profile_data or version_rows."
+    )
+    spec["paths"]["/v1/schemas/{table}"]["get"]["description"] = (
+        "Describe a canonical mapping target. To discover columns in a supplied source version, "
+        "use profile_data or version_rows."
+    )
+    spec["paths"]["/v1/versions/{version_id}/rows"]["get"]["description"] = (
+        "Read one page from a source version using cursor and limit. Use matching_rows for a filters "
+        "dictionary, including start_date and end_date, facility_id for stock, or request_id to link sales to requests."
+    )
+    spec["paths"]["/v1/mappings"]["post"]["description"] = (
+        "Suggest typed bindings to a canonical target. Set inputs['source'] to the raw version ID. "
+        "The proposed mapping is in data.mapping."
+    )
+    spec["paths"]["/v1/mappings/preview"]["post"]["description"] = (
+        "Preview typed bindings and transformations without publishing. Set inputs['source'] to the raw "
+        "version ID and supply the proposed mapping. For base-unit conversion, include canonical dim_product "
+        "and map_unit_conversion versions under their table names in inputs, and use a convert_units "
+        "transformation with columns quantity and unit and target_unit set to base in parameters. "
+        "Inspect the returned impact for before and after row counts, removals and comparable unit totals."
+    )
     client = httpx2.AsyncClient(
         base_url=url, headers={"X-Client-Id": os.getenv("PLANNING_CLIENT_ID", "demo")}, trust_env=False
     )
@@ -127,7 +154,20 @@ def rows(client: httpx.Client, version: UUID, **filters: str) -> Iterator[dict]:
 @server.tool
 def grouped_units(version_id: UUID, measure: str, dimensions: list[str], conversions: UUID | None = None,
                   filters: dict[str, str] | None = None) -> dict:
-    """Sum integer measures over backend pages. Use month for YYYY-MM and conversions for pack quantities."""
+    """Sum a measure over all matching rows. Each result row has dimension values followed by a whole-number total.
+
+    For comparisons, keep the returned rows in code and print the aggregate differences and exceptions.
+
+    Args:
+        version_id: Source version to scan.
+        measure: Exact numeric source column, such as quantity for sales, expected_quantity for controls,
+            or requested_base_units, fulfilled_base_units or lost_base_units for requests.
+        dimensions: Grouping columns in output order. Use month to group date by YYYY-MM. An empty list gives a grand total.
+        conversions: Version with base_units_per_unit by product_id and unit. Use for raw pack quantities.
+            Omit for measures already in base units, including request measures and base-unit controls.
+        filters: Exact column value filters. Use start_date and end_date with YYYY-MM-DD for inclusive
+            bounds, or group by month and select the resulting months in code.
+    """
     totals = {}
     with backend() as client:
         factors = {}
@@ -144,7 +184,13 @@ def grouped_units(version_id: UUID, measure: str, dimensions: list[str], convers
 
 @server.tool
 def matching_rows(version_id: UUID, filters: dict[str, str]) -> dict:
-    """Read up to 50 rows with exact column filters from the planning API."""
+    """Read up to 50 matching source rows, including dates and IDs for cross-source checks.
+
+    Args:
+        version_id: Source version to read.
+        filters: Exact column values such as a request ID, product, distributor or date. Use start_date
+            and end_date with YYYY-MM-DD for inclusive bounds.
+    """
     with backend() as client:
         response = client.get(f"/v1/versions/{version_id}/rows", params={**filters, "limit": 50})
         return response.raise_for_status().json()["data"]
@@ -152,7 +198,12 @@ def matching_rows(version_id: UUID, filters: dict[str, str]) -> dict:
 
 @server.tool
 def check_packs(version_id: UUID, conversions: UUID) -> dict:
-    """Compare the carton factors with the requested base units on every request."""
+    """Count carton requests whose requested base units disagree with quantity times the current carton factor.
+
+    Args:
+        version_id: Request version with quantity and requested_base_units.
+        conversions: Conversion version with each product's carton factor.
+    """
     with backend() as client:
         factors = {r["product_id"]: Decimal(r["base_units_per_unit"]) for r in rows(client, conversions, unit="carton")}
         conflicts = sum(int(r["requested_base_units"]) != int(r["quantity"]) * factors[r["product_id"]]
