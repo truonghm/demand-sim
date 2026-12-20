@@ -2,11 +2,12 @@
 
 import os
 import signal
+from asyncio import to_thread
 from collections.abc import AsyncIterable
 from threading import Event
 
 from dbos import DBOS
-from opentelemetry.trace import TracerProvider
+from opentelemetry.sdk.trace import TracerProvider
 from pydantic_ai import (
     AgentRunResult,
     AgentStreamEvent,
@@ -24,6 +25,7 @@ from pydantic_ai import (
     Tool,
 )
 from pydantic_ai.durable_exec.dbos import DBOSDurability
+from pydantic_ai.messages import repair_messages
 
 from agent_core import PlanningAgent, build_agent
 from agent_core.scripted import dummy_action, recover, scripted_model
@@ -77,7 +79,7 @@ def worker_agent(mcp_url: str, tracer_provider: TracerProvider | None = None) ->
     )
 
 
-def register_workflow(agent: PlanningAgent) -> None:
+def register_workflow(agent: PlanningAgent, tracer_provider: TracerProvider | None = None) -> None:
     """Bind the queued workflow to this worker's agent."""
 
     database_url = os.environ["AGENT_DATABASE_URL"]
@@ -92,6 +94,11 @@ def register_workflow(agent: PlanningAgent) -> None:
         """Commit the result before the workflow returns."""
         await storage.save_run(database_url, previous, result)
 
+    @DBOS.step()
+    async def fail_run(run_id: str) -> None:
+        """Checkpoint the failed outcome before DBOS closes the stream."""
+        await storage.fail_run(database_url, run_id)
+
     @DBOS.workflow(name=WORKFLOW_NAME)
     async def run_agent(
         conversation_id: str,
@@ -103,7 +110,24 @@ def register_workflow(agent: PlanningAgent) -> None:
         run_id = DBOS.workflow_id
         if run_id is None:
             raise RuntimeError("The agent requires a DBOS workflow ID")
-        run, previous = await load_run(run_id, conversation_id)
+        try:
+            run, previous = await load_run(run_id, conversation_id)
+            result = await execute(run, previous, message, message_history, deferred_tool_results)
+            await save_run(previous, result)
+            return result
+        except Exception:
+            # DBOS cancellation and loss of workflow ownership bypass Exception.
+            await fail_run(run_id)
+            raise
+
+    async def execute(
+        run: storage.Run,
+        previous: Conversation,
+        message: str | None,
+        message_history: list[ModelMessage] | None,
+        deferred_tool_results: DeferredToolResults | None,
+    ) -> AgentRunResult[str | DeferredToolRequests]:
+        """Validate the queued input and run the agent against the last committed turn."""
         if message != run.message or (message_history is not None and message_history != previous.messages):
             raise storage.Conflict("Queued input differs from the stored conversation")
         if run.tool_call_id is None:
@@ -113,17 +137,23 @@ def register_workflow(agent: PlanningAgent) -> None:
             run.tool_call_id: run.decision == "approve"
         }:
             raise storage.Conflict("Queued approval differs from the stored decision")
-        with isolated_agent_trace():
-            result = await agent.run(
-                run.message,
-                conversation_id=conversation_id,
-                run_id=run_id,
-                metadata={"approvals": deferred_tool_results.approvals} if deferred_tool_results else None,
-                message_history=previous.messages,
-                deferred_tool_results=deferred_tool_results,
-            )
-        await save_run(previous, result)
-        return result
+        # A stopped decision consumed the pending approval but left its call
+        # unanswered. Only a new prompt can abandon it without executing it.
+        history = repair_messages(previous.messages) if run.message is not None else previous.messages
+        try:
+            with isolated_agent_trace():
+                return await agent.run(
+                    run.message,
+                    conversation_id=run.conversation_id,
+                    run_id=run.run_id,
+                    metadata={"approvals": deferred_tool_results.approvals} if deferred_tool_results else None,
+                    message_history=history,
+                    deferred_tool_results=deferred_tool_results,
+                )
+        finally:
+            # A subsequent worker crash must not discard a completed run's queued spans.
+            if tracer_provider is not None:
+                await to_thread(tracer_provider.force_flush)
 
 
 def main() -> None:
@@ -138,7 +168,8 @@ def main() -> None:
         "system_database_url": os.environ["AGENT_DATABASE_URL"],
         "enable_otlp": operational_provider is not None,
     })
-    register_workflow(worker_agent(os.environ["PLANNING_MCP_URL"], tracer_provider=agent_provider))
+    agent = worker_agent(os.environ["PLANNING_MCP_URL"], tracer_provider=agent_provider)
+    register_workflow(agent, agent_provider)
     DBOS.launch()
     try:
         DBOS.register_queue(QUEUE_NAME)

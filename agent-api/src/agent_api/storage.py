@@ -199,6 +199,14 @@ class Store:
         """Acknowledge enqueue without overwriting a worker's later status."""
         await self.pool.execute("UPDATE agent_runs SET submitted = true WHERE run_id = $1", run_id)
 
+    async def cancel_run(self, run_id: str) -> bool:
+        """Claim cancellation before DBOS stops the worker, unless a save already won."""
+        return await self.pool.fetchval(
+            """UPDATE agent_runs SET status = 'cancelled'
+               WHERE run_id = $1 AND status IN ('queued', 'running') RETURNING true""",
+            run_id,
+        ) is True
+
 
 @asynccontextmanager
 async def _worker_transaction(database_url: str) -> AsyncIterator[asyncpg.Connection]:
@@ -209,6 +217,16 @@ async def _worker_transaction(database_url: str) -> AsyncIterator[asyncpg.Connec
             yield connection
     finally:
         await connection.close()
+
+
+async def fail_run(database_url: str, run_id: str) -> None:
+    """Release the conversation after a permanent error without changing its history."""
+    async with _worker_transaction(database_url) as connection:
+        await connection.execute(
+            """UPDATE agent_runs SET status = 'failed'
+               WHERE run_id = $1 AND status IN ('queued', 'running')""",
+            run_id,
+        )
 
 
 async def load_run(database_url: str, run_id: str, conversation_id: str) -> tuple[Run, Conversation]:

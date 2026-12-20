@@ -130,6 +130,14 @@ async def get_run(run: OwnedRun) -> storage.Run:
     return run
 
 
+@app.post("/v1/runs/{run_id}/cancel", status_code=202, response_model=AcceptedRun)
+async def cancel_run(run: OwnedRun, resources: Resources) -> storage.Run:
+    """Stop an owned workflow and let DBOS drain its stream for all readers."""
+    if run.status == "cancelled" or await resources.store.cancel_run(run.run_id):
+        await resources.client.cancel_workflow_async(run.run_id)
+    return run
+
+
 @app.get("/v1/conversations/{conversation_id}/pending-approval")
 async def pending_approval(
     conversation_id: str, client: ClientId, resources: Resources
