@@ -24,6 +24,14 @@ class Message(BaseModel):
     message: str = Field(min_length=1)
 
 
+class ReviewDecision(BaseModel):
+    """Approve or reject the original tool call with a stable request ID."""
+
+    request_id: str = Field(min_length=1)
+    tool_call_id: str = Field(min_length=1)
+    decision: storage.Decision
+
+
 class Conversation(BaseModel):
     """Identify a conversation owned by the client."""
 
@@ -128,6 +136,16 @@ async def pending_approval(
 ) -> storage.PendingApproval:
     """Read the saved tool call that awaits review."""
     return await resources.store.pending_approval(client, conversation_id)
+
+
+@app.post("/v1/conversations/{conversation_id}/decisions", status_code=202, response_model=AcceptedRun)
+async def decide(
+    conversation_id: str, body: ReviewDecision, client: ClientId, resources: Resources
+) -> storage.Run:
+    """Queue the continuation or return the run for a repeated decision."""
+    run = await resources.store.decide(client, conversation_id, body.request_id, body.tool_call_id, body.decision)
+    await enqueue(resources.client, resources.store, run)
+    return run
 
 
 @app.get("/v1/runs/{run_id}/events", response_class=EventSourceResponse)
