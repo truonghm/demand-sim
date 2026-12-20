@@ -1915,6 +1915,7 @@ dependencies = [
     { name = "demand-common" },
     { name = "fastmcp" },
     { name = "httpx" },
+    { name = "httpx2" },
 ]
 
 [package.metadata]
@@ -1922,6 +1923,7 @@ requires-dist = [
     { name = "demand-common", editable = "packages/common" },
     { name = "fastmcp", specifier = ">=4.2.5,<5" },
     { name = "httpx", specifier = ">=0.29.0" },
+    { name = "httpx2", specifier = ">=2.18.1" },
 ]
 
 [[package]]

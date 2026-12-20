@@ -2,12 +2,13 @@
 
 from demand_common.tracing import configure_operational_tracing
 
-from .server import server
+from .server import mount_api, server
 
 
 def main() -> None:
     """Serve the planning tools at the Compose MCP endpoint."""
     configure_operational_tracing("planning-mcp")
+    mount_api()
     server.run(
         transport="streamable-http",
         host="0.0.0.0",
