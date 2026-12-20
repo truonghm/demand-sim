@@ -16,6 +16,10 @@ from . import storage
 from .api_tracing import configure_api_tracing
 from .workflows import EVENT_STREAM, enqueue, open_client
 
+# DBOS 3.9.0 binds both ends of a 100-event batch as PostgreSQL integers.
+# The first batch starts one event after the client's last offset.
+MAX_LAST_OFFSET = (2**31 - 1) - 100 - 1
+
 
 class Message(BaseModel):
     """Submit one message with a stable request ID for retries."""
@@ -160,8 +164,8 @@ async def decide(
 async def events(
     run: OwnedRun,
     resources: Resources,
-    after_offset: Annotated[int, Query(ge=-1, le=2**31 - 1)] = -1,
-    last_event_id: Annotated[int | None, Header(ge=0, le=2**31 - 1)] = None,
+    after_offset: Annotated[int, Query(ge=-1, le=MAX_LAST_OFFSET)] = -1,
+    last_event_id: Annotated[int | None, Header(ge=0, le=MAX_LAST_OFFSET)] = None,
 ) -> AsyncIterator[ServerSentEvent]:
     """Send events after the last received offset, starting at zero by default.
 

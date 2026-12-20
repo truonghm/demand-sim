@@ -18,6 +18,6 @@ PLANNING_PORT=28000 AGENT_API_PORT=28001 PHOENIX_PORT=26006 JAEGER_PORT=26686 \
   docker compose -p planning-agent-dev -f planning-api/compose.yaml up -d --build --wait
 ```
 
-The service code must provide `agent_api.app:app`, `python -m agent_api.worker`, and `python -m planning_mcp`. The MCP module must listen on `0.0.0.0:8002` with the streamable HTTP endpoint at `/mcp`. The workspace skeletons do not implement these entrypoints.
+Compose runs `agent_api.app:app` with Uvicorn and starts the DBOS worker with `python -m agent_api.worker`. The worker uses the local scripted model and calls planning tools through `planning-mcp`. That service runs `python -m planning_mcp` and serves streamable HTTP at `/mcp` on port 8002.
 
-The worker mounts its source and the two shared packages read-only. Once the service code is in place, `docker compose -p planning-agent-dev -f planning-api/compose.yaml watch agent-worker` restarts the worker when that source changes. Use the same port variables as at startup. During recovery tests, keep the source unchanged.
+The agent worker mounts its source and the two shared packages read-only. You can use `docker compose -p planning-agent-dev -f planning-api/compose.yaml watch agent-worker` to restart the worker when that source changes. Use the same port variables as at startup. During recovery tests, keep the source unchanged.
