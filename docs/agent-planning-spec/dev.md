@@ -35,7 +35,7 @@ docker compose -f planning-api/compose.yaml logs --tail 100
 
 ## Agent services in Sprint 1
 
-[Sprint 1](sprint-1/sprint-1-plan.md) adds the Agent API, the agent worker, the planning tool server, Phoenix, and Jaeger. The Agent API accepts run requests. The agent worker executes them. The existing `worker` service in `planning-api/compose.yaml` runs planning jobs.
+[Sprint 1](sprint-1/sprint-1-plan.md) adds the Agent API, the agent worker, the planning tool server, Phoenix, and Jaeger. The Agent API accepts run requests. The agent worker executes them. The `planning-worker` service in `planning-api/compose.yaml` runs planning jobs.
 
 Use Pydantic AI's `FunctionModel` for every Sprint 1 run. It produces scripted tool calls and responses locally. Do not request model keys or call OpenRouter in Sprint 1.
 

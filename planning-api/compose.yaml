@@ -1,3 +1,5 @@
+name: demand-sim
+
 x-s3: &s3_env
   PLANNING_S3_ACCESS_KEY: ${PLANNING_S3_ACCESS_KEY:-GK0123456789abcdef01234567}
   PLANNING_S3_SECRET_KEY: ${PLANNING_S3_SECRET_KEY:-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
@@ -38,7 +40,7 @@ services:
       - ./init-garage.sh:/init-garage.sh:ro
     depends_on:
       - garage
-  api:
+  planning-api:
     build:
       context: ..
       dockerfile: planning-api/Dockerfile
@@ -63,7 +65,7 @@ services:
       retries: 20
     ports:
       - "127.0.0.1:${PLANNING_PORT:-8000}:8000"
-  worker:
+  planning-worker:
     build:
       context: ..
       dockerfile: planning-api/Dockerfile
@@ -133,10 +135,10 @@ services:
         UV_PACKAGE: planning-mcp
     command: ["uv", "run", "--no-sync", "python", "-m", "planning_mcp"]
     environment:
-      PLANNING_API_URL: http://api:8000
+      PLANNING_API_URL: http://planning-api:8000
       OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
     depends_on:
-      api:
+      planning-api:
         condition: service_healthy
       jaeger:
         condition: service_started

@@ -1,6 +1,6 @@
 # Sprint 1 development summary
 
-Sprint 1 runs the data onboarding agent against synthetic planning data. The Agent API queues runs in DBOS. The `agent-worker` runs Pydantic AI with a local `FunctionModel` and calls the planning API through `planning-mcp`. PostgreSQL stores workflow state, event streams, and conversation history. The separate `worker` service runs planning jobs. Phoenix receives agent traces, and Jaeger receives operational traces.
+Sprint 1 runs the data onboarding agent against synthetic planning data. The Agent API queues runs in DBOS. The `agent-worker` runs Pydantic AI with a local `FunctionModel` and calls the planning API through `planning-mcp`. PostgreSQL stores workflow state, event streams, and conversation history. The `planning-worker` service runs planning jobs. Phoenix receives agent traces, and Jaeger receives operational traces.
 
 ## Start a fresh stack
 

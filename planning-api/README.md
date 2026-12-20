@@ -10,6 +10,8 @@ You need Docker Compose and uv. Run these commands from the workspace root.
 docker compose -f planning-api/compose.yaml up -d --build --wait
 ```
 
+The default Compose project is `demand-sim`. The `planning-api` service handles HTTP requests, and `planning-worker` runs planning jobs.
+
 Open [API documentation](http://127.0.0.1:8000/docs) for the `/v1` routes and request schemas. Local requests use `X-Client-Id: demo`. Approval routes use `X-Reviewer-Id: technical` for technical approval and `X-Reviewer-Id: planner` for changes in meaning. The Compose credentials and identities are for local synthetic data.
 
 The fixture suite uses `fixtures/seed-42/clean`, `fixtures/seed-42/E10` and `fixtures/seed-42/E11`. The prepared fixture inputs are read-only. Verify them with `(cd fixtures && sha256sum -c --quiet SHA256SUMS)`. For a new synthetic fixture directory, the generator and its preparation commands are in the [generator README](../packages/demand-data-synth/README.md).

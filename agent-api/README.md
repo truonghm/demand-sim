@@ -1,10 +1,10 @@
 # Local agent services
 
-The agent services share [`planning-api/compose.yaml`](../planning-api/compose.yaml) with the planning backend. The existing `worker` runs planning jobs. `agent-worker` runs agent workflows. PostgreSQL stores durable workflow and conversation data in the `postgres` volume. Phoenix stores traces in the `phoenix` volume.
+The agent services share [`planning-api/compose.yaml`](../planning-api/compose.yaml) with the planning backend. The `planning-worker` service runs planning jobs. `agent-worker` runs agent workflows. PostgreSQL stores durable workflow and conversation data in the `postgres` volume. Phoenix stores traces in the `phoenix` volume.
 
 | Compose service | Host port variable | Default host port |
 |---|---|---|
-| `api` | `PLANNING_PORT` | 8000 |
+| `planning-api` | `PLANNING_PORT` | 8000 |
 | `agent-api` | `AGENT_API_PORT` | 8001 |
 | `phoenix` | `PHOENIX_PORT` | 6006 |
 | `jaeger` | `JAEGER_PORT` | 16686 |
