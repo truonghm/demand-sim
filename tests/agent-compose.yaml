@@ -1,0 +1,6 @@
+services:
+  agent-worker:
+    environment:
+      AGENT_TEST_CONTROL_DIR: /sprint1-test-controls
+    volumes:
+      - "${AGENT_TEST_HOST_CONTROL_DIR:?set by the integration suite}:/sprint1-test-controls"
