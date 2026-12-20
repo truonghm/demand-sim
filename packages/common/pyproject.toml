@@ -1,0 +1,26 @@
+[project]
+name = "demand-common"
+version = "0.1.0"
+description = "Shared tracing for the demand planning agent services"
+requires-python = ">=3.12"
+dependencies = [
+    "openinference-instrumentation-pydantic-ai>=0.1.44",
+    "opentelemetry-api>=1.46.2",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.2",
+    "opentelemetry-sdk>=1.46.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pyrefly]
+project-includes = ["src/**/*.py"]
+python-interpreter-path = "../../.venv/bin/python"
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint.isort.sections]
+self = ["demand_common"]
+private = []
