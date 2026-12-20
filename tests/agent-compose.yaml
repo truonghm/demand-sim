@@ -1,6 +1,7 @@
 services:
   agent-worker:
     environment:
+      OPENROUTER_API_KEY: ""
       AGENT_TEST_CONTROL_DIR: /sprint1-test-controls
     volumes:
       - "${AGENT_TEST_HOST_CONTROL_DIR:?set by the integration suite}:/sprint1-test-controls"

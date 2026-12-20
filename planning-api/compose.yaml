@@ -87,6 +87,7 @@ services:
     command: ["uv", "run", "--no-sync", "uvicorn", "agent_api.app:app", "--host", "0.0.0.0", "--port", "8001"]
     environment: &agent_env
       AGENT_DATABASE_URL: postgresql://planning:planning@postgres:5432/planning
+      PLANNING_API_URL: http://planning-api:8000
       OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
     depends_on:
       postgres:
@@ -106,6 +107,8 @@ services:
     environment:
       <<: *agent_env
       PLANNING_MCP_URL: http://planning-mcp:8002/mcp
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openai/gpt-6-luna}
       PHOENIX_OTLP_TRACES_ENDPOINT: http://phoenix:6006/v1/traces
       PHOENIX_PROJECT: demand-planning
     depends_on:

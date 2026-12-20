@@ -156,6 +156,15 @@ def preview_transformation(body: changes.TransformPreview, store: Scope) -> Resu
     return envelope(result, checked(result["preview_id"], str))
 
 
+@router.get("/changes/{change_id}")
+def inspect_change(change_id: UUID, store: Scope) -> Result:
+    """Read the stored preview, its review requirements and publication status."""
+    change = store.record("change", str(change_id))
+    return envelope({k: change[k] for k in (
+        "preview_hash", "parameters", "impact", "meaning", "decisions", "applied"
+    )}, str(change_id))
+
+
 @router.post("/changes/{change_id}/decisions", status_code=201)
 def decide(
     change_id: UUID,

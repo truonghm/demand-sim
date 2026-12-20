@@ -8,6 +8,7 @@ dependencies = [
     "asyncpg>=0.32.0",
     "dbos>=3.9.0,<4",
     "demand-common",
+    "httpx>=0.29.0",
     "fastapi>=0.168.1",
     "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
