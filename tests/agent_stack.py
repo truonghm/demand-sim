@@ -58,7 +58,7 @@ class AgentStack:
 
     def seed(self) -> dict[str, str]:
         """Publish the clean fixture and return the accepted version IDs from setup."""
-        self.env["PLANNING_API_URL"] = self.url("api", 8000)
+        self.env["PLANNING_API_URL"] = self.url("planning-api", 8000)
         self.env["PLANNING_CLIENT_ID"] = "demo"
         self.env["PLANNING_TECHNICAL_REVIEWER_ID"] = "technical"
         result = self.command(
@@ -104,7 +104,7 @@ class AgentStack:
         services = set(self.command(
             "docker", "compose", "-p", self.project, "-f", "planning-api/compose.yaml", "config", "--services",
         ).split())
-        expected = {"api", "worker", "agent-api", "agent-worker", "planning-mcp", "phoenix", "jaeger"}
+        expected = {"planning-api", "planning-worker", "agent-api", "agent-worker", "planning-mcp", "phoenix", "jaeger"}
         assert not (expected - services), f"Sprint 1 Compose services missing: {sorted(expected - services)}"
         try:
             self.compose("up", "--detach", "--build", "--wait", "--wait-timeout", "180", timeout=900)
