@@ -74,6 +74,19 @@ _RUN_FIELDS = "run_id, conversation_id, message, status, output, submitted, tool
 
 
 @dataclass(frozen=True)
+class HistoryEntry:
+    """One client-visible submission, including decisions and interrupted runs."""
+
+    run_id: str
+    conversation_id: str
+    message: str | None
+    status: str
+    output: str | None
+    tool_call_id: str | None
+    decision: Decision | None
+
+
+@dataclass(frozen=True)
 class PendingApproval:
     """The action and evidence awaiting a human decision."""
 
@@ -139,6 +152,24 @@ class Store:
         if row is None:
             raise NotFound("Run not found")
         return Run(**row)
+
+    async def history(self, client_id: str, conversation_id: str | None) -> list[HistoryEntry]:
+        """Read owned runs for display without loading the model's private history.
+
+        The conversation list only needs title excerpts and run identifiers.
+        An owned conversation can be empty before its first submission.
+        """
+        rows = await self.pool.fetch(
+            """SELECT run_id, conversation_id, status, tool_call_id, decision,
+                      CASE WHEN $2::text IS NULL THEN left(message, 120) ELSE message END AS message,
+                      CASE WHEN $2 IS NOT NULL THEN output END AS output
+               FROM agent_conversations LEFT JOIN agent_runs USING (conversation_id)
+               WHERE client_id = $1 AND ($2 IS NULL OR conversation_id = $2)""",
+            client_id, conversation_id,
+        )
+        if conversation_id is not None and not rows:
+            raise NotFound("Conversation not found")
+        return [HistoryEntry(**row) for row in rows if row["run_id"] is not None]
 
     async def pending_approval(self, client_id: str, conversation_id: str) -> PendingApproval:
         """Read the original tool call and arguments until a decision consumes them."""

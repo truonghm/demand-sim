@@ -55,6 +55,13 @@ class RunStatus(AcceptedRun):
     output: str | None
 
 
+class ConversationSummary(AcceptedRun):
+    """The first message excerpt and latest run for a conversation in the sidebar."""
+
+    title: str
+    status: str
+
+
 @dataclass(frozen=True)
 class Services:
     """Resources shared by requests during one API lifespan."""
@@ -112,6 +119,46 @@ async def lookup_run(run_id: str, client: ClientId, resources: Resources) -> sto
 
 
 OwnedRun = Annotated[storage.Run, Depends(lookup_run)]
+
+
+async def ordered_history(
+    client: str, resources: Services, conversation_id: str | None = None,
+) -> list[storage.HistoryEntry]:
+    """Use DBOS creation order for the client's runs without deserializing workflow payloads.
+
+    A newly reserved run can still be waiting for enqueue. Keep it at the end
+    of its conversation until DBOS has registered it.
+    """
+    runs = await resources.store.history(client, conversation_id)
+    if not runs:
+        return []
+    by_id = {run.run_id: run for run in runs}
+    workflows = await resources.client.list_workflows_async(
+        workflow_ids=list(by_id), load_input=False, load_output=False, sort_desc=False,
+    )
+    ordered = [by_id.pop(workflow.workflow_id) for workflow in workflows]
+    return [*ordered, *by_id.values()]
+
+
+@app.get("/v1/conversations")
+async def list_conversations(client: ClientId, resources: Resources) -> list[ConversationSummary]:
+    """List nonempty conversations for the configured client, most recent first."""
+    summaries: dict[str, ConversationSummary] = {}
+    for run in await ordered_history(client, resources):
+        previous = summaries.pop(run.conversation_id, None)
+        summaries[run.conversation_id] = ConversationSummary(
+            conversation_id=run.conversation_id,
+            title=previous.title if previous else run.message or "",
+            run_id=run.run_id,
+            status=run.status,
+        )
+    return list(reversed(summaries.values()))
+
+
+@app.get("/v1/conversations/{conversation_id}/runs")
+async def list_runs(conversation_id: str, client: ClientId, resources: Resources) -> list[storage.HistoryEntry]:
+    """Restore the visible turns and the identifiers needed to replay their durable streams."""
+    return await ordered_history(client, resources, conversation_id)
 
 
 @app.post("/v1/conversations", status_code=201)
