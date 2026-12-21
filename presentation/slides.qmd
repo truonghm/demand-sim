@@ -285,3 +285,7 @@ The demo shows that the approach works. It is not ready for production yet:
 | Q9. Data preparation and preview | Fail | Fail |
 | Q10. New monthly delivery | Fail | Fail |
 | Overall | 2/10 | 6/10 |
+
+## Local demo architecture
+
+![](images/agent-architecture.png){width="100%" fig-align="center" fig-alt="The Agent API queues work through PostgreSQL. The agent worker calls the model gateway and Planning MCP, and sends traces to Phoenix."}
