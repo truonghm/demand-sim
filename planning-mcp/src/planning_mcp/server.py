@@ -25,22 +25,12 @@ class Inspection(TypedDict):
 
 @server.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
 async def inspect_client_data(version_id: UUID, product_id: str, cursor: str | None = None) -> Inspection:
-    """Read one page of up to 50 matching rows from a version with a product_id column.
-
-    Omit the cursor for the first page. To read the next page, pass the returned
-    next_cursor with the same version and product ID. A null next_cursor marks
-    the last page.
+    """Read up to 50 rows for a product. Continue with the same version and product until next_cursor is null.
 
     Args:
         version_id: The planning API dataset version ID.
         product_id: The product identifier to match.
-        cursor: The continuation cursor returned by the preceding page.
-
-    Returns:
-        The matching rows on this page and the next cursor, if any.
-
-    Raises:
-        ToolError: The planning API request failed or returned invalid rows.
+        cursor: Omit initially, then pass next_cursor.
     """
     params: dict[str, str | int] = {"product_id": product_id, "limit": PAGE_SIZE}
     if cursor is not None:
@@ -97,6 +87,42 @@ def mount_api() -> None:
             operation["parameters"] = [
                 p for p in operation.get("parameters", []) if p["name"] not in {"x-client-id", "x-reviewer-id"}
             ]
+    spec["paths"]["/v1/profiles"]["post"]["description"] = (
+        "Profile full versions by alias. inputs maps aliases to version IDs. data.reports[alias] has "
+        "row_count, key_columns, duplicate_key_rows (only meaningful with keys), examples and columns "
+        "with minimum, maximum, null_count and distinct_count. String extrema use text order."
+    )
+    spec["paths"]["/v1/datasets/{dataset_id}/versions"]["get"]["description"] = (
+        "List committed versions by dataset ID. Pass version IDs directly to profile_data or version_rows."
+    )
+    spec["paths"]["/v1/schemas/{table}"]["get"]["description"] = (
+        "Read canonical keys and fields for one registered target such as dim_*, map_* or fact_*. "
+        "A source alias may have no target. Use profile_data for source fields."
+    )
+    spec["paths"]["/v1/versions/{version_id}/rows"]["get"]["description"] = (
+        "Read data.rows and data.next_cursor (limit up to 500). Use matching_rows to filter or grouped_units "
+        "to aggregate large tables."
+    )
+    spec["paths"]["/v1/mappings"]["post"]["description"] = (
+        "Suggest bindings from inputs['source'] (raw version) to a registered target. "
+        "Check data.mapping, unmet_dependencies and unmapped source fields."
+    )
+    spec["paths"]["/v1/mappings/preview"]["post"]["description"] = (
+        "Store a preview from raw inputs['source'] and data.mapping from propose_mapping. For convert_units, "
+        "supply typed canonical dim_product and map_unit_conversion versions under those input names. "
+        "Use columns quantity and unit and parameters target_unit='base' in mapping.transformations. "
+        "Check data.impact for counts, validation and totals."
+    )
+    spec["paths"]["/v1/transformations/preview"]["post"]["description"] = (
+        "Store a preview on an existing typed table. inputs[target] is its version ID. "
+        "For raw source files use preview_mapping."
+    )
+    spec["paths"]["/v1/profiles/coverage"]["post"]["description"] = (
+        "Check periods in mapped inputs['history']. For raw files use grouped_units."
+    )
+    spec["paths"]["/v1/grains/analyze"]["post"]["description"] = (
+        "Compare grains on mapped inputs['history']. For raw files use grouped_units."
+    )
     client = httpx2.AsyncClient(
         base_url=url, headers={"X-Client-Id": os.getenv("PLANNING_CLIENT_ID", "demo")}, trust_env=False
     )
@@ -127,7 +153,15 @@ def rows(client: httpx.Client, version: UUID, **filters: str) -> Iterator[dict]:
 @server.tool
 def grouped_units(version_id: UUID, measure: str, dimensions: list[str], conversions: UUID | None = None,
                   filters: dict[str, str] | None = None) -> dict:
-    """Sum integer measures over backend pages. Use month for YYYY-MM and conversions for pack quantities."""
+    """Sum a numeric measure over all matching rows. Access result['rows'] for lists of [*dimensions, integer_sum].
+
+    Args:
+        version_id: Source version to scan.
+        measure: Numeric field such as quantity or expected_quantity. This sums values, never counts rows.
+        dimensions: Ordered columns. Use month for date as YYYY-MM, [] for a grand total.
+        conversions: Factor version keyed by product_id and unit. Required to combine packs. Omit for base units.
+        filters: Exact column values or inclusive start_date and end_date (YYYY-MM-DD).
+    """
     totals = {}
     with backend() as client:
         factors = {}
@@ -144,7 +178,12 @@ def grouped_units(version_id: UUID, measure: str, dimensions: list[str], convers
 
 @server.tool
 def matching_rows(version_id: UUID, filters: dict[str, str]) -> dict:
-    """Read up to 50 rows with exact column filters from the planning API."""
+    """Return rows and next_cursor directly. Narrow the filters if there are more than 50 matches.
+
+    Args:
+        version_id: Source version to read.
+        filters: Exact strings such as request_id or facility_id, or inclusive start_date and end_date (YYYY-MM-DD).
+    """
     with backend() as client:
         response = client.get(f"/v1/versions/{version_id}/rows", params={**filters, "limit": 50})
         return response.raise_for_status().json()["data"]
@@ -152,7 +191,12 @@ def matching_rows(version_id: UUID, filters: dict[str, str]) -> dict:
 
 @server.tool
 def check_packs(version_id: UUID, conversions: UUID) -> dict:
-    """Compare the carton factors with the requested base units on every request."""
+    """Count carton requests whose requested base units disagree with quantity times the current carton factor.
+
+    Args:
+        version_id: Request version with quantity and requested_base_units.
+        conversions: Conversion version with each product's carton factor.
+    """
     with backend() as client:
         factors = {r["product_id"]: Decimal(r["base_units_per_unit"]) for r in rows(client, conversions, unit="carton")}
         conflicts = sum(int(r["requested_base_units"]) != int(r["quantity"]) * factors[r["product_id"]]

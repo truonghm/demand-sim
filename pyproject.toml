@@ -14,6 +14,10 @@ dev = [
     "python-dotenv>=1.2.4",
     "ruff>=0.17.7",
 ]
+eval = [
+    "arize-phoenix-client==5.1.1",
+    "pydantic-evals==2.83.0",
+]
 
 [tool.uv.workspace]
 members = [
