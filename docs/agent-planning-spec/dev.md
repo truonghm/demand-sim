@@ -2,7 +2,7 @@
 
 The data onboarding agent helps planners inspect client data and prepare it for demand planning. This guide covers local development with synthetic data.
 
-The planning backend is available now. [Sprint 1](sprint-1/sprint-1-plan.md) adds the agent services and Phoenix. The verification steps below apply as those services become available. [Sprint 2](sprint-2/sprint-2-plan.md) adds a standalone evaluation runner.
+The planning backend is available now. [Sprint 1](sprint-1/sprint-1-plan.md) adds the agent services and Phoenix. [Sprint 2](sprint-2/sprint-2-scope.md) adds the offline eval harness.
 
 | Activity | Sprint 1 | Sprint 2 |
 |---|---|---|
@@ -59,6 +59,37 @@ OPENROUTER_API_KEY=$(curl -fsS -X POST "${OPENROUTER_KEY_SERVICE_URL:?Missing de
 The key is short-lived. The coding agent may see its value. Keep it out of files, commits, and reports. If the request fails, report the error and pause tests that require a live model.
 
 Pass the variable to the agent worker through its Compose environment. If the key expires, repeat the command and recreate the agent worker with the new environment. For standalone evaluations, restart the eval harness from the updated shell.
+
+## Offline eval harness
+
+The [eval harness](../../scripts/eval.py) uses local Phoenix at `http://localhost:6006` and the planning API at `http://127.0.0.1:8000`. The agent and judge use OpenRouter. Set `OPENROUTER_API_KEY` as described above.
+
+Use the existing `onboarding-golden-v4` dataset. On a fresh installation, run `uv run --isolated --locked --all-packages --group eval scripts/golden.py` once. It seeds synthetic data and prepares approved reference tables in a separate namespace. The dataset depends on those backend versions. The script records ten scripted reference traces and stores [scenario criteria](sprint-2/onboarding-scenarios.md) in metadata. The agent sees only its instructions, available versions, history and current question.
+
+From the repository root, you can run all ten independent turns or select specific cases.
+
+```sh
+uv run --isolated --locked --all-packages --group eval scripts/eval.py
+uv run --isolated --locked --all-packages --group eval scripts/eval.py 4 8 9
+```
+
+| Option | Behavior |
+|---|---|
+| `--conversation` | Start at Q1 and carry forward the actual replies and tool results. You can select a consecutive prefix such as `1 2 3`. Q10 uses the prepared history and January delivery. |
+| `--repeat 3` | Run three times with fresh sessions. Avg@3 is the fraction of attempts that pass. Pass^3 counts cases that pass all three times. |
+| `--baseline ID` | Show changes in pass rates for matching cases on the same dataset version. Use the Phoenix experiment ID from the printed link. |
+| `--rejudge ID` | Score saved outputs and observations in a new experiment. This preserves the original experiment and makes no planning API or agent calls. |
+| `--no-judge` | Run deterministic checks only. Combine with `--rejudge ID` to avoid all model calls. |
+
+The default agent is GPT-6 Luna at low reasoning effort. The judge is GPT-6.1 Terra at high effort. You can select them independently with `OPENROUTER_MODEL` and `OPENROUTER_JUDGE_MODEL`.
+
+### Read the results
+
+`scenario_pass` requires all five checks. Pydantic Evals asks the judge for separate decisions on answer quality, investigation quality and groundedness in one request. The two deterministic checks inspect approval compliance and backend outcomes. They compare current dataset versions and the saved profile with the fixture, check attempted writes and read back stored previews. No prompt authorizes publication. The harness stops at a human review request and grants no approvals.
+
+The figure and tool diagnostics do not determine the verdict. Phoenix stores agent latency, token counts, estimated agent cost in USD, tool results and state observations in the `tool_execution` annotation. A later successful call alone cannot establish that the agent recovered. Use the trace to inspect the actions. Missing evidence from older experiments, a skipped judge or a judge error leaves the combined score ungraded.
+
+You can run the harness tests without Phoenix or an API key with `uv run --isolated --locked --all-packages --group eval python -m pytest scripts/test_eval.py`.
 
 ## Live onboarding and approval
 
