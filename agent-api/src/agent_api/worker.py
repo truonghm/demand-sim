@@ -27,7 +27,7 @@ from pydantic_ai import (
 from pydantic_ai.durable_exec.dbos import DBOSDurability
 from pydantic_ai.messages import repair_messages
 
-from agent_core import PlanningAgent, build_agent, reviewing_evidence
+from agent_core import PlanningAgent, build_agent
 from agent_core.scripted import dummy_action, recover, scripted_model
 from agent_core.tracing import record_streamed_text
 from demand_common.tracing import configure_agent_tracing, configure_operational_tracing, isolated_agent_trace
@@ -42,8 +42,8 @@ async def emit(event: dict[str, object]) -> None:
 
 
 async def live_events(ctx: RunContext[None], events: AsyncIterable[AgentStreamEvent]) -> None:
-    """Forward text and tool events inside the steps that produce them."""
-    draft = reviewing_evidence(ctx)
+    """Forward tool events immediately. Hold drafts until goal verification finishes."""
+    draft = "goal" in ctx.active_capability_ids
     async for event in events:
         match event:
             case PartStartEvent(part=TextPart(content=text)) | PartDeltaEvent(delta=TextPartDelta(content_delta=text)):
@@ -101,6 +101,7 @@ def register_workflow(agent: PlanningAgent, tracer_provider: TracerProvider | No
     """Bind the queued workflow to this worker's agent."""
 
     database_url = os.environ["AGENT_DATABASE_URL"]
+    verify_answer = any(cap.id == "goal" for cap in agent.root_capability.capabilities)
 
     @DBOS.step()
     async def load_run(run_id: str, conversation_id: str) -> tuple[storage.Run, Conversation]:
@@ -160,7 +161,7 @@ def register_workflow(agent: PlanningAgent, tracer_provider: TracerProvider | No
         history = repair_messages(previous.messages) if run.message is not None else previous.messages
         try:
             with isolated_agent_trace():
-                return await agent.run(
+                result = await agent.run(
                     run.message,
                     conversation_id=run.conversation_id,
                     run_id=run.run_id,
@@ -168,6 +169,9 @@ def register_workflow(agent: PlanningAgent, tracer_provider: TracerProvider | No
                     message_history=history,
                     deferred_tool_results=deferred_tool_results,
                 )
+                if verify_answer and isinstance(result.output, str):
+                    await emit({"kind": "text_delta", "text": result.output})
+                return result
         finally:
             # A subsequent worker crash must not discard a completed run's queued spans.
             if tracer_provider is not None:
