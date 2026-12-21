@@ -27,7 +27,7 @@ from pydantic_ai import (
 from pydantic_ai.durable_exec.dbos import DBOSDurability
 from pydantic_ai.messages import repair_messages
 
-from agent_core import PlanningAgent, build_agent
+from agent_core import PlanningAgent, build_agent, reviewing_evidence
 from agent_core.scripted import dummy_action, recover, scripted_model
 from agent_core.tracing import record_streamed_text
 from demand_common.tracing import configure_agent_tracing, configure_operational_tracing, isolated_agent_trace
@@ -43,11 +43,13 @@ async def emit(event: dict[str, object]) -> None:
 
 async def live_events(ctx: RunContext[None], events: AsyncIterable[AgentStreamEvent]) -> None:
     """Forward text and tool events inside the steps that produce them."""
+    draft = reviewing_evidence(ctx)
     async for event in events:
         match event:
             case PartStartEvent(part=TextPart(content=text)) | PartDeltaEvent(delta=TextPartDelta(content_delta=text)):
                 record_streamed_text(text)
-                await emit({"kind": "text_delta", "text": text})
+                if not draft:
+                    await emit({"kind": "text_delta", "text": text})
             case FunctionToolCallEvent(part=call):
                 await emit({
                     "kind": "tool_call",
