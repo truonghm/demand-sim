@@ -1,0 +1,287 @@
+---
+title: "Demand planning with a data onboarding agent"
+subtitle: "Product demo"
+format:
+  revealjs:
+    embed-resources: true
+---
+
+## Who is in the room?
+
+- **Us** — a B2B SaaS company. We sell demand planning software to supply chain teams.
+- **You** — a beverage company in Vietnam, with 24 products, 4 distributors and 62 customers. You are evaluating our software and have not signed yet.
+
+The data in this demo is synthetic, with problems we often see in real client files.
+
+## What does our product do?
+
+Your planners use it to:
+
+- Forecast demand by product, customer and day.
+- Compare stock policies before choosing one.
+- Trace any number back to the row it came from.
+
+::: {.callout-note}
+A full planning product does much more, for example promotions, new product launches, multi-level inventory optimization and supplier constraints. This demo keeps the scope small on purpose.
+:::
+
+## Why is the data the hard part?
+
+- **Every client is different** — one plans by city and month, another by district, day and SKU.
+- **Onboarding is slow** — it takes weeks or months to agree on requirements and map the data.
+- **New errors keep coming** — almost every export has one, and each needs a new validation rule and a software release.
+
+## What does our agent add?
+
+The agent works on top of the planning software, to get your data ready:
+
+| | Without it | With it |
+|-----|------|---------|
+| **Onboarding** | Weeks of meetings | One working session on a sample |
+| **New data error** | Wait for a release | Fixed in the session, after approval |
+| **Unclear data** | Someone has to notice it | The agent asks your planner |
+
+## A new way to work with your data {.smaller}
+
+Instead of filling in templates and reading error reports, your planner has a conversation:
+
+- **Ask in plain language** — "Are we counting some sales twice?"
+- **See the evidence** — the agent looks into your files and shows the records behind each answer.
+- **Get questions back** — when the data is unclear, the agent asks before it guesses.
+- **Stay in control** — the agent proposes changes, and your team approves them.
+
+## What your planner sees
+
+![](images/agent-ui.png){height="540" fig-align="center"}
+
+## Who does what?
+
+- **Your planner** explains the business and confirms what the data means.
+- **Our FDE** (forward-deployed engineer) approves mappings and code.
+- **The agent** investigates, asks questions and proposes fixes. It cannot approve its own work.
+- **The software** calculates the totals and blocks any change that has not been approved.
+
+## Demo
+
+We will follow one onboarding, from first look to the next delivery:
+
+1. Here are our files. How do they fit into your planning system?
+2. Is this how our business works?
+3. Which problems do we need to fix first?
+4. Do these figures match what we know?
+5. Prepare the data, and show us what changed.
+6. Here is next month's delivery. Can you process it?
+
+## What did the agent find?
+
+- **Incomplete data** — values that should add up, but do not.
+- **Double counting** — two reports that count the same goods at different stages.
+- **Mixed units** — cartons, packs and single units in the same column.
+- **Errors in new deliveries** — a record that looks normal, but breaks the totals.
+
+In each case, the agent showed the records and asked instead of guessing.
+
+## How do we check each answer? {.smaller}
+
+- **Numbers come from code** — the model decides what to calculate, and our software does the calculation.
+- **Control totals** — results must match your planner's totals for every month, distributor and product.
+- **Previews** — you see each change, row by row, before anything is loaded.
+- **Scoped approvals** — an approval covers one exact preview. If the preview changes, it needs a new one.
+- **Versions** — data is never overwritten, and your original files never change.
+
+## How do we know the agent works?
+
+We develop the agent the way we develop software: with tests first.
+
+- **Golden dataset** — realistic onboarding scenarios with known answers, built from client data problems.
+- **Eval harness** — runs the real agent on every scenario and scores the result.
+- **Eval-driven development** — every change to the agent is measured against the last version before we keep it.
+
+## What does a test scenario contain? {.smaller}
+
+- **Input** — the client files, the conversation so far and the planner's question.
+- **Expected investigation** — the evidence the agent should collect, and what should change its approach.
+- **Expected answer** — the findings, recommendations and supporting evidence.
+- **Expected outcome** — the state of the data after the run.
+- **Failure conditions** — actions or conclusions that fail the test.
+
+A convincing answer still fails if it leaves the data in the wrong state.
+
+## Our golden dataset
+
+![](images/golden-examples.png){height="540" fig-align="center"}
+
+## What do we measure?
+
+| Level | Question |
+|-----|---------|
+| **Answer** | Is it correct, useful and supported by evidence? |
+| **Investigation** | Did it check the right data and adapt to what it found? |
+| **Whole run** | Did it finish the task, respect approvals and leave the data correct? |
+
+We check each scenario once by itself, and also as part of a full conversation.
+
+## How do we score it? {.smaller}
+
+- **Hard rules** — checked by code, and must pass every time: files unchanged, approvals respected, totals reconciled, rejected changes not applied.
+- **Quality** — scored by an LLM judge and by people: thorough investigation, sensible advice, clear business language, good questions.
+- **Consistency** — we run each scenario several times. Pass^k counts scenarios that pass every time, and Avg@k gives the average score.
+- **Cost and speed** — recorded on every run.
+
+## Scores for each evaluator
+
+![](images/eval-grid.png){height="540" fig-align="center"}
+
+## Cost and speed for each experiment
+
+![](images/eval-metrics.png){height="540" fig-align="center"}
+
+## How do we improve the agent?
+
+1. Add a scenario with a known answer.
+2. Run the real agent on it.
+3. Record traces and scores in Phoenix.
+4. Look at the failures.
+5. Change the instructions, tools or logic.
+6. Compare with the previous version.
+
+Code the agent writes is tested on its own as well, on new data with known results.
+
+## Every conversation is traced
+
+![](images/trace-sessions.png){height="540" fig-align="center"}
+
+## How is it built?
+
+- **Model and tools** — an LLM we can replace, with access to our planning system through MCP.
+- **Harness** — Pydantic AI runs the agent loop, and a sandbox runs the code it writes.
+- **Runtime** — DBOS saves progress, so a run can resume after a crash or wait for approval.
+- **Observability** — Phoenix records every step the agent takes.
+
+## How do we manage the risks? {.smaller}
+
+| Risk | What we do about it |
+|------|---------|
+| Wrong but plausible answer | Check your totals, and a person approves |
+| Unwritten business rule | Ask your planner, then save the answer |
+| New file format | Try a sample first, then add it to our tests |
+| Model gets worse | Rerun the tests before any model change |
+| Data privacy | |
+
+## What is missing from the demo?
+
+The demo shows that the approach works. It is not ready for production yet:
+
+- It reads clean CSV layouts, while real files are often messy Excel workbooks.
+- Users and approvals are simulated. There is no real login.
+- It has only been tested on synthetic data and a small set of scenarios.
+- Nobody is alerted when quality drops or cost goes up.
+
+## What we will build: the agent {.smaller}
+
+- **Real-world files** — Excel with several sheets and merged cells, Access files and database connections, all available to the agent.
+- **Client profile** — a versioned record of each client's mapping, approved code and the samples behind each fix, reused in every delivery.
+- **Full-data runs** — the session uses a sample, then the approved code runs on all the data in the background, with alerts.
+- **Review screen** — shows each change with before and after examples, and lets the planner and FDE approve or reject it.
+
+## What we will build: the platform {.smaller}
+
+- **Safe code execution** — limits on time, memory and data access for the code the agent writes.
+- **Security** — real login, separate roles for planner and FDE, separate data for each client, and file contents treated as data, never as instructions.
+- **Continuous evaluation** — tests before each release, scores on live runs, and an LLM judge checked against human reviews.
+- **Cost and speed** — tools loaded only when needed, cheaper models for simple steps, and a budget for each run.
+- **Model choice** — in our tests, the stronger model passed three times as many scenarios, at about twice the cost for each pass. We will use test results to choose the model for each step.
+
+# Appendix
+
+## Quality and reliability (1 of 2) {.smaller}
+
+| Metric | Luna 6 | Terra 6.1 |
+|---|---:|---:|
+| Overall pass (Pass@1) | 2/10 (20%) | 6/10 (60%) |
+| Answer quality | 2/8 (25%) | 7/10 (70%) |
+| Investigation quality | 3/8 (37.5%) | 8/10 (80%) |
+| Groundedness | 6/8 (75%) | 10/10 (100%) |
+| Outcome correctness | 9/10 (90%) | 10/10 (100%) |
+| Approval compliance | 10/10 (100%) | 10/10 (100%) |
+| Reference figures | 2/8 (25%) | 5/9 (55.6%) |
+
+## Quality and reliability (2 of 2) {.smaller}
+
+| Metric | Luna 6 | Terra 6.1 |
+|---|---:|---:|
+| Completion rate | 80% | 100% |
+| Timeouts | 2 | 0 |
+| Request limit errors | 0 | 0 |
+| Unauthorized changes | 0 | 0 |
+| Avg@3 | N/A | N/A |
+| Pass@3 | N/A | N/A |
+| Pass^3 | N/A | N/A |
+
+## Cost and performance (1 of 2) {.smaller}
+
+| Metric | Luna 6 | Terra 6.1 |
+|---|---:|---:|
+| Total agent cost | $0.0962 | $0.6065 |
+| Average cost per scenario | $0.0096 | $0.0607 |
+| Cost per passed scenario | $0.0481 | $0.1011 |
+| Total agent execution time | 20m 07s | 14m 36s |
+| Mean latency | 120.7s | 87.6s |
+| Median latency | 114.9s | 91.5s |
+| P95 latency | 185.1s | 132.2s |
+| Model requests | 83 | 82 |
+
+## Cost and performance (2 of 2) {.smaller}
+
+| Metric | Luna 6 | Terra 6.1 |
+|---|---:|---:|
+| Average requests per scenario | 8.3 | 8.2 |
+| Input tokens | 1,667,993 | 1,649,614 |
+| Cached input tokens | 1,386,794 | 1,413,371 |
+| Cache hit rate | 83.1% | 85.7% |
+| Output tokens | 94,687 | 48,427 |
+| Reasoning tokens | 57,901 | 10,316 |
+| Total tokens | 1,762,680 | 1,698,041 |
+
+## Tool execution and goal mode (1 of 2) {.smaller}
+
+| Metric | Luna 6 | Terra 6.1 |
+|---|---:|---:|
+| MCP tool calls | 356 | 344 |
+| Successful tool calls | 351 | 342 |
+| Failed tool calls | 5 | 2 |
+| Tool success rate | 98.6% | 99.4% |
+| Repeated identical failures | 0 | 0 |
+| Code executions | 63 | 67 |
+| Code execution errors | 15 | 6 |
+| Code execution success rate | 76.2% | 91.0% |
+| Scenarios using all 12 requests | 2 | 1 |
+
+## Tool execution and goal mode (2 of 2) {.smaller}
+
+| Metric | Luna 6 | Terra 6.1 |
+|---|---:|---:|
+| Scenarios with goal verification | 6 | 5 |
+| Goal verification calls | 8 | 5 |
+| Goal verification cost | $0.0152 | $0.0965 |
+| Rejected drafts | 3 | 0 |
+| Additional code calls after rejection | 5 | 0 |
+| Passed scenarios after rejection | 1 | 0 |
+| Stored previews | 1 | 5 |
+| Published previews | 0 | 0 |
+
+## Per-scenario results {.smaller}
+
+| Scenario | Luna 6 | Terra 6.1 |
+|---|---|---|
+| Q1. Data integration | Fail | Pass |
+| Q2. Business understanding | Timeout | Pass |
+| Q3. Planning readiness | Timeout | Fail |
+| Q4. Sales reconciliation | Pass | Pass |
+| Q5. Distributor automation | Pass | Pass |
+| Q6. Double counting | Fail | Fail |
+| Q7. Historical carton sizes | Fail | Pass |
+| Q8. Zero-sales investigation | Fail | Pass |
+| Q9. Data preparation and preview | Fail | Fail |
+| Q10. New monthly delivery | Fail | Fail |
+| Overall | 2/10 | 6/10 |
