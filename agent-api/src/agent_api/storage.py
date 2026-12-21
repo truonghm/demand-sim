@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
@@ -10,6 +11,7 @@ from typing import Literal
 from uuid import uuid4
 
 import asyncpg
+import httpx
 from pydantic_ai import AgentRunResult, Conversation, DeferredToolRequests
 from pydantic_ai_harness.conversation_store import PostgresConversationStore
 
@@ -73,11 +75,32 @@ _RUN_FIELDS = "run_id, conversation_id, message, status, output, submitted, tool
 
 @dataclass(frozen=True)
 class PendingApproval:
-    """The single dummy action awaiting review in a Sprint 1 conversation."""
+    """The action and evidence awaiting a human decision."""
 
     run_id: str
     tool_call_id: str
     arguments: dict[str, object]
+
+
+async def record_review(client_id: str, reviewer: str | None, args: dict, decision: Decision, request_id: str) -> None:
+    """Submit only the saved preview and scope, retaining the pending call if the backend refuses."""
+    if not reviewer:
+        raise Conflict("A planning decision requires X-Reviewer-Id.")
+    async with httpx.AsyncClient(
+        base_url=os.environ["PLANNING_API_URL"],
+        headers={"X-Client-Id": client_id, "X-Reviewer-Id": reviewer},
+        trust_env=False,
+    ) as client:
+        try:
+            response = await client.post(
+                f"/v1/changes/{args['preview_id']}/decisions",
+                json={"scope": args["scope"], "preview_hash": args["preview_hash"],
+                      "decision": decision, "notes": f"Agent review {request_id}"},
+            )
+        except httpx.RequestError as error:
+            raise Conflict("Review status unknown. Check the planning backend before retrying.") from error
+        if response.is_error:
+            raise Conflict(f"Planning review failed ({response.status_code}). Check the reviewer and preview.")
 
 
 @asynccontextmanager
@@ -134,10 +157,11 @@ class Store:
         return await self._reserve(client_id, conversation_id, request_id, message, None, None)
 
     async def decide(
-        self, client_id: str, conversation_id: str, request_id: str, tool_call_id: str, decision: Decision
+        self, client_id: str, conversation_id: str, request_id: str, tool_call_id: str, decision: Decision,
+        reviewer: str | None = None,
     ) -> Run:
         """Consume the pending approval and reserve its continuation in one transaction."""
-        return await self._reserve(client_id, conversation_id, request_id, None, tool_call_id, decision)
+        return await self._reserve(client_id, conversation_id, request_id, None, tool_call_id, decision, reviewer)
 
     async def _reserve(
         self,
@@ -147,6 +171,7 @@ class Store:
         message: str | None,
         tool_call_id: str | None,
         decision: Decision | None,
+        reviewer: str | None = None,
     ) -> Run:
         """Serialize submissions and check request identity before checking current state."""
         async with self.pool.acquire() as connection, connection.transaction():
@@ -172,7 +197,7 @@ class Store:
             ):
                 raise Conflict("This conversation has an active run")
             pending = await connection.fetchrow(
-                """SELECT run_id, p.tool_call_id FROM agent_pending_approvals p
+                """SELECT run_id, p.tool_call_id, p.arguments FROM agent_pending_approvals p
                    JOIN agent_runs USING (run_id) WHERE conversation_id = $1""",
                 conversation_id,
             )
@@ -182,6 +207,9 @@ class Store:
             else:
                 if pending["tool_call_id"] != tool_call_id:
                     raise Conflict("A decision for the pending tool call is required")
+                args = json.loads(pending["arguments"])
+                if "preview_id" in args and decision is not None:
+                    await record_review(client_id, reviewer, args, decision, request_id)
                 await connection.execute("DELETE FROM agent_pending_approvals WHERE run_id = $1", pending["run_id"])
             row = await connection.fetchrow(
                 f"""INSERT INTO agent_runs (run_id, conversation_id, request_id, message, tool_call_id, decision)
@@ -280,8 +308,9 @@ async def save_run(
         await history.save(conversation, scope=client_id)
         if isinstance(output, DeferredToolRequests):
             call, = output.approvals
+            arguments = output.metadata[call.tool_call_id] if call.tool_name == "request_review" else call.args_as_dict()
             await connection.execute(
                 """INSERT INTO agent_pending_approvals (run_id, tool_call_id, arguments)
                    VALUES ($1, $2, $3)""",
-                result.run_id, call.tool_call_id, json.dumps(call.args_as_dict()),
+                result.run_id, call.tool_call_id, json.dumps(arguments),
             )

@@ -152,10 +152,13 @@ async def pending_approval(
 
 @app.post("/v1/conversations/{conversation_id}/decisions", status_code=202, response_model=AcceptedRun)
 async def decide(
-    conversation_id: str, body: ReviewDecision, client: ClientId, resources: Resources
+    conversation_id: str, body: ReviewDecision, client: ClientId, resources: Resources,
+    x_reviewer_id: Annotated[str | None, Header()] = None,
 ) -> storage.Run:
     """Queue the continuation or return the run for a repeated decision."""
-    run = await resources.store.decide(client, conversation_id, body.request_id, body.tool_call_id, body.decision)
+    run = await resources.store.decide(
+        client, conversation_id, body.request_id, body.tool_call_id, body.decision, x_reviewer_id
+    )
     await enqueue(resources.client, resources.store, run)
     return run
 

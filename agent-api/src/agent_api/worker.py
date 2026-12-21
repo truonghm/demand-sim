@@ -70,6 +70,22 @@ def worker_agent(mcp_url: str, tracer_provider: TracerProvider | None = None) ->
         event_stream_handler=live_events,
         model_step_config={"preemptible": True, "retries_allowed": False},
     )
+    if os.getenv("OPENROUTER_API_KEY"):
+        from pydantic_ai.models.openrouter import OpenRouterModel, OpenRouterModelSettings
+
+        from agent_core.review import request_review
+
+        return build_agent(
+            OpenRouterModel(
+                os.getenv("OPENROUTER_MODEL", "openai/gpt-6-luna"),
+                settings=OpenRouterModelSettings(openrouter_reasoning={"effort": "low"}, parallel_tool_calls=False),
+            ),
+            mcp_url,
+            onboarding=True,
+            tools=[Tool(DBOS.step()(request_review))],
+            capabilities=[durability],
+            tracer_provider=tracer_provider,
+        )
     return build_agent(
         scripted_model(),
         mcp_url,

@@ -7,6 +7,7 @@ dependencies = [
     "demand-common",
     "fastmcp>=4.2.5,<5",
     "httpx>=0.29.0",
+    "httpx2>=2.18.1",
 ]
 
 [build-system]

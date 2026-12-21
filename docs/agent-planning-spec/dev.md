@@ -58,6 +58,39 @@ The key is short-lived. The coding agent may see its value. Keep it out of files
 
 Pass the variable to the agent worker through its Compose environment. If the key expires, repeat the command and recreate the agent worker with the new environment. For standalone evaluations, restart the runner from the updated shell.
 
+## Live onboarding and approval
+
+With `OPENROUTER_API_KEY` set, the worker uses `openai/gpt-6-luna` with low reasoning effort. Set `OPENROUTER_MODEL` to select another available model. An empty key selects the Sprint 1 scripted worker. Start a fresh conversation when switching modes.
+
+```sh
+docker compose -f planning-api/compose.yaml up -d --build --wait
+agent_url=http://127.0.0.1:8001/v1
+conversation=$(curl -fsS -X POST -H 'X-Client-Id: demo' "$agent_url/conversations" | jq -r .conversation_id)
+url="$agent_url/conversations/$conversation"
+version=$(jq -r .versions.map_distributor_allocation /tmp/planning-baseline.json)
+curl -fsS -H 'X-Client-Id: demo' "$url/runs" --json "$(jq -nc --arg id "$(uuidgen)" --arg v "$version" \
+  '{request_id:$id,message:("Check the distributor shares for LOC-001 and SKU-002 in version " + $v)}')"
+```
+
+Use `GET /v1/runs/{run_id}` to check the result. Reply to clarification questions with another message in the same conversation. For a proposed change, ask for a preview first. Request publication when ready.
+
+When a run returns `awaiting_approval`, inspect the stored preview before submitting a decision.
+
+```sh
+pending=$(curl -fsS -H 'X-Client-Id: demo' "$url/pending-approval")
+echo "$pending" | jq .
+```
+
+The demo uses `X-Reviewer-Id: technical` for technical approval and `X-Reviewer-Id: planner` for a change in meaning. These headers simulate reviewer identities locally. Each decision covers the displayed preview hash and scope. The example below rejects a technical proposal.
+
+```sh
+curl -fsS -H 'X-Client-Id: demo' -H 'X-Reviewer-Id: technical' "$url/decisions" \
+  --json "$(jq -nc --arg id "$(uuidgen)" --arg call "$(echo "$pending" | jq -r .tool_call_id)" \
+    '{request_id:$id,tool_call_id:$call,decision:"reject"}')"
+```
+
+Use `approve` to accept a preview. Check the new run for a second pending decision when the change affects meaning. A rejected preview cannot be applied. Ask for a revised preview if needed. A reviewer error leaves the decision pending. If publication fails or the result is unclear, check `GET /v1/changes/{preview_id}` on the planning API with the client header. Its `data.applied` field identifies the published version, if any.
+
 ## Verify a change
 
 Run the [four scripted workflows](sprint-1/testing.md) against the local services. From the repository root, the following command selects all integration tests, including the existing planning backend suite.
