@@ -23,6 +23,7 @@ from pydantic_ai import (
     TextPart,
     TextPartDelta,
     Tool,
+    ToolReturnPart,
 )
 from pydantic_ai.durable_exec.dbos import DBOSDurability
 from pydantic_ai.messages import repair_messages
@@ -41,6 +42,34 @@ async def emit(event: dict[str, object]) -> None:
     await DBOS.write_stream_async(EVENT_STREAM, event)
 
 
+def tool_result_event(result: ToolReturnPart) -> dict[str, object]:
+    """Expose tool outcomes and the calls recorded by CodeMode in invocation order.
+
+    A nested result is available only when run_code returns. Keep that evidence
+    on the parent event, without inventing live progress or completion times.
+    """
+    event: dict[str, object] = {
+        "kind": "tool_result",
+        "tool_call_id": result.tool_call_id,
+        "tool_name": result.tool_name,
+        "result": result.content,
+        "outcome": result.outcome,
+    }
+    if result.tool_name == "run_code" and result.metadata and result.metadata.get("code_mode"):
+        nested: list[dict[str, object]] = []
+        for call_id, call in result.metadata["tool_calls"].items():
+            entry: dict[str, object] = {
+                "tool_call_id": call_id,
+                "tool_name": call.tool_name,
+                "arguments": call.args_as_dict(),
+            }
+            if returned := result.metadata["tool_returns"].get(call_id):
+                entry.update(result=returned.content, outcome=returned.outcome)
+            nested.append(entry)
+        event["nested_calls"] = nested
+    return event
+
+
 async def live_events(ctx: RunContext[None], events: AsyncIterable[AgentStreamEvent]) -> None:
     """Forward tool events immediately. Hold drafts until goal verification finishes."""
     draft = "goal" in ctx.active_capability_ids
@@ -50,20 +79,16 @@ async def live_events(ctx: RunContext[None], events: AsyncIterable[AgentStreamEv
                 record_streamed_text(text)
                 if not draft:
                     await emit({"kind": "text_delta", "text": text})
-            case FunctionToolCallEvent(part=call):
+            case FunctionToolCallEvent(part=call, args_valid=valid):
                 await emit({
                     "kind": "tool_call",
                     "tool_call_id": call.tool_call_id,
                     "tool_name": call.tool_name,
                     "arguments": call.args_as_dict(),
+                    "args_valid": valid,
                 })
             case FunctionToolResultEvent(part=result):
-                await emit({
-                    "kind": "tool_result",
-                    "tool_call_id": result.tool_call_id,
-                    "tool_name": result.tool_name,
-                    "result": result.content,
-                })
+                await emit(tool_result_event(result))
 
 
 def worker_agent(mcp_url: str, tracer_provider: TracerProvider | None = None) -> PlanningAgent:
